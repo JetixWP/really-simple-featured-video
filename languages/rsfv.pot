@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T14:02:31+00:00\n"
+"POT-Creation-Date: 2026-11-25T14:16:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: rsfv\n"
@@ -241,6 +241,7 @@ msgid "RSFV PRO adds 20 more Video Studio templates, full video analytics, WooCo
 msgstr ""
 
 #: includes/class-upgrade-card.php:101
+#: includes/Settings/Views/html-admin-settings-upgrade.php:82
 msgid "See PRO plans"
 msgstr ""
 
@@ -1151,46 +1152,38 @@ msgid "Ask for a refund within 14 days of purchase and you get your money back, 
 msgstr ""
 
 #: includes/Settings/Views/html-admin-settings-upgrade.php:79
-msgid "Black Friday deal · up to 50% off for a limited time"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-settings-upgrade.php:80
 msgid "Get more out of every featured video with RSFV PRO"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:81
+#: includes/Settings/Views/html-admin-settings-upgrade.php:80
 msgid "Auto generate richer featured videos from templates with Video Studio PRO, know which videos people watch, control exactly how they show up in your WooCommerce store, and get help directly from the developer when you need it."
 msgstr ""
 
 #: includes/Settings/Views/html-admin-settings-upgrade.php:83
-msgid "Get PRO from $59"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-settings-upgrade.php:84
 msgid "Compare free vs PRO"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:87
+#: includes/Settings/Views/html-admin-settings-upgrade.php:86
 msgid "One-time payment"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:88
+#: includes/Settings/Views/html-admin-settings-upgrade.php:87
 msgid "Lifetime updates"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:89
+#: includes/Settings/Views/html-admin-settings-upgrade.php:88
 msgid "14-day money-back guarantee"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:94
+#: includes/Settings/Views/html-admin-settings-upgrade.php:93
 msgid "What you unlock"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:109
+#: includes/Settings/Views/html-admin-settings-upgrade.php:108
 msgid "Common questions"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:121
+#: includes/Settings/Views/html-admin-settings-upgrade.php:120
 msgid "Still unsure? Email %1$skrishna@jetixwp.com%2$s and I will personally get back to you."
 msgstr ""
 
@@ -2186,13 +2179,8 @@ msgid "%1$s and %2$d more"
 msgstr ""
 
 #: assets/js/studio/studio.js:5
-#: src/studio/components/TemplateStrip.js:213
-msgid "Black Friday: up to 50% off, ends December 2"
-msgstr ""
-
-#: assets/js/studio/studio.js:5
-#: src/studio/components/TemplateStrip.js:221
-msgid "Get the PRO deal"
+#: src/studio/components/TemplateStrip.js:215
+msgid "See PRO templates"
 msgstr ""
 
 #: assets/js/studio/studio.js:5

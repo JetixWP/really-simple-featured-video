@@ -264,6 +264,7 @@ Video Studio uses these libraries and fonts:
 = 1.6.0 =
 * Improvement: New plugin name and readme, written around the questions people ask about product video for WooCommerce
 * Improvement: The PRO upgrade box is now one small card in the Settings and Video Tools sidebars, with no prices, deadlines or checkout links. Dismiss it and it stays hidden for your user account. It no longer shows on the Video Studio page
+* Improvement: Removed the Black Friday deal text and prices from the Upgrade tab and the Video Studio PRO templates card
 * Fix: Compatibility engines check that WooCommerce, the theme or the builder they work with is loaded, and that there is a product, before using them. A missing class, function or product no longer stops the site. Covers WooCommerce, Astra Pro, Elementor, Bricks, Divi, TP Product Image Flipper, Electro, The7, Hestia, Flatsome and Woostify
 * Fix: A missing or broken compatibility engine, including one added by another plugin, falls back to the Default engine
 * Fix: PHP warning with the Hestia theme when videos on Shop/Category pages are turned off
