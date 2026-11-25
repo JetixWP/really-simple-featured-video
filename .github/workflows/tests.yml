@@ -1,0 +1,142 @@
+name: Tests
+
+# Tests only. This workflow never deploys, never talks to WordPress.org SVN,
+# and needs no secrets. Releases stay in deploy-to-wpdotorg.yml.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  versions:
+    name: Find current WordPress and WooCommerce versions
+    runs-on: ubuntu-latest
+    outputs:
+      wp: ${{ steps.find.outputs.wp }}
+      woo: ${{ steps.find.outputs.woo }}
+    steps:
+      - id: find
+        run: |
+          newest_two='group_by(split(".")[0:2] | join(".")) | map(max_by(split(".") | map(tonumber))) | sort_by(split(".") | map(tonumber)) | reverse | .[0:2]'
+          # Latest release of the two newest WordPress branches, e.g. 7.1.5 and 7.0.9.
+          wp=$(curl -fsSL https://api.wordpress.org/core/version-check/1.7/ \
+            | jq -c "[.offers[].version | select(test(\"^[0-9]+\\\\.[0-9]+\"))] | unique | $newest_two | map({label: (\"WP \" + .), zip: (\"https://wordpress.org/wordpress-\" + . + \".zip\")})")
+          # Latest release of the two newest WooCommerce minors, e.g. 11.3.1 and 11.2.2.
+          woo=$(curl -fsSL 'https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=woocommerce&request%5Bfields%5D%5Bversions%5D=1' \
+            | jq -c "[.versions | keys[] | select(test(\"^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\"))] | $newest_two | map({label: (\"Woo \" + .), zip: (\"https://downloads.wordpress.org/plugin/woocommerce.\" + . + \".zip\")})")
+          echo "wp=$wp" >> "$GITHUB_OUTPUT"
+          echo "woo=$woo" >> "$GITHUB_OUTPUT"
+          echo "WordPress: $wp"
+          echo "WooCommerce: $woo"
+
+  lint:
+    name: PHP lint and coding standards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: '8.4'
+          tools: composer
+          coverage: none
+      - name: Syntax check on PHP 8.4
+        run: find . -name '*.php' -not -path './vendor/*' -not -path './freemius/*' -not -path './node_modules/*' -not -path './tests/vendor/*' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+      - name: Live Preview blueprint matches the demo folder
+        run: node tests/blueprint/check.js
+      - run: composer install -d tests --no-interaction --no-progress
+      - name: WordPress Coding Standards on changed lines
+        if: github.event_name == 'pull_request'
+        run: |
+          base="origin/${{ github.base_ref }}"
+          files=$(git diff --name-only --diff-filter=AM "$base"...HEAD -- '*.php' | grep -v -e '^vendor/' -e '^freemius/' -e '\.asset\.php$' || true)
+          if [ -n "$files" ]; then
+            echo "$files" | xargs tests/vendor/bin/phpcs-changed --git --git-base "$base" --standard=phpcs.xml.dist
+          fi
+
+  phpunit:
+    name: PHPUnit · PHP ${{ matrix.php }} · ${{ matrix.wp.label }} · ${{ matrix.woo.label }}
+    needs: versions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.0', '8.3', '8.4' ]
+        wp: ${{ fromJSON(needs.versions.outputs.wp) }}
+        woo: ${{ fromJSON(needs.versions.outputs.woo) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: '8.0'
+          tools: composer
+          coverage: none
+      - run: npm ci
+      - run: composer install -d tests --no-interaction --no-progress
+      - name: Pick versions
+        run: |
+          jq -n --arg core '${{ matrix.wp.zip }}' --arg php '${{ matrix.php }}' --arg woo '${{ matrix.woo.zip }}' \
+            '{core: $core, phpVersion: $php, plugins: [".", $woo]}' > .wp-env.override.json
+          cat .wp-env.override.json
+      - run: npx wp-env start
+      - run: npm run test:php
+
+  e2e:
+    name: E2E · ${{ matrix.theme }}
+    needs: versions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [ twentytwentyfive, storefront, astra, kadence, blocksy, oceanwp ]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx wp-env start
+      - run: npm run test:e2e
+        env:
+          RSFV_E2E_THEMES: ${{ matrix.theme }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-${{ matrix.theme }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  upgrade:
+    name: Upgrade from the WordPress.org release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx wp-env start
+      - run: npm run test:upgrade
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upgrade-html
+          path: artifacts/upgrade
+          retention-days: 7
