@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Really Simple Featured Video
+ * Plugin Name: Really Simple Featured Video for WooCommerce, Posts & Pages – Product Video
  * Plugin URI:  https://jetixwp.com/plugins/really-simple-featured-video
  * Description: Adds featured videos to WordPress posts, pages & WooCommerce products, shows them with a block or shortcode, and auto generates them from templates with Video Studio.
- * Version:     1.5.0
+ * Version:     1.6.0
  * Author:      JetixWP Plugins
  * Author URI:  https://jetixwp.com
  * License:     GPLv2 or later
@@ -12,13 +12,14 @@
  * Domain Path: /languages/
  * Requires at least: 6.3
  * Requires PHP: 8.0
+ * WC tested up to: 11.3
  *
  * @package RSFV
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RSFV_VERSION', '1.5.0' );
+define( 'RSFV_VERSION', '1.6.0' );
 define( 'RSFV_PLUGIN_FILE', __FILE__ );
 define( 'RSFV_PLUGIN_URL', plugin_dir_url( RSFV_PLUGIN_FILE ) );
 define( 'RSFV_PLUGIN_DIR', plugin_dir_path( RSFV_PLUGIN_FILE ) );
@@ -96,6 +97,20 @@ register_deactivation_hook(
 	static function () {
 		require_once RSFV_PLUGIN_DIR . 'includes/Analytics/class-install.php';
 		\RSFV\Analytics\Install::deactivate();
+	}
+);
+
+/**
+ * RSFV does not read or write orders, carts or checkouts, so it works with
+ * WooCommerce order storage (HPOS) and the Cart and Checkout blocks.
+ */
+add_action(
+	'before_woocommerce_init',
+	static function () {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', RSFV_PLUGIN_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', RSFV_PLUGIN_FILE, true );
+		}
 	}
 );
 

@@ -2,24 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Really Simple Featured Video 1.5.0\n"
+"Project-Id-Version: Really Simple Featured Video for WooCommerce, Posts & Pages – Product Video 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/really-simple-featured-video\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T15:06:22+00:00\n"
+"POT-Creation-Date: 2026-11-25T14:02:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: rsfv\n"
 
 #. Plugin Name of the plugin
 #: really-simple-featured-video.php
-#: includes/Compatibility/Plugins/Bricks/elements/really-simple-featured-video.php:57
-#: includes/Compatibility/Plugins/Elementor/widgets/class-rsfv-video-widget.php:49
-#: includes/Settings/Views/html-admin-settings.php:28
-msgid "Really Simple Featured Video"
+msgid "Really Simple Featured Video for WooCommerce, Posts & Pages – Product Video"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -217,13 +214,13 @@ msgstr ""
 msgid "Set & Manage Videos from One Place"
 msgstr ""
 
-#: includes/class-plugin.php:257
+#: includes/class-plugin.php:258
 #: assets/js/tools/index.js:30
 #: src/tools/App.js:25
 msgid "Manage Featured Videos"
 msgstr ""
 
-#: includes/class-plugin.php:258
+#: includes/class-plugin.php:259
 msgid "Settings"
 msgstr ""
 
@@ -233,6 +230,28 @@ msgstr ""
 
 #: includes/class-shortcode.php:105
 msgid "Post not found!"
+msgstr ""
+
+#: includes/class-upgrade-card.php:99
+msgid "Want more from RSFV?"
+msgstr ""
+
+#: includes/class-upgrade-card.php:100
+msgid "RSFV PRO adds 20 more Video Studio templates, full video analytics, WooCommerce gallery order and thumbnail controls, more supported themes and priority support."
+msgstr ""
+
+#: includes/class-upgrade-card.php:101
+msgid "See PRO plans"
+msgstr ""
+
+#: includes/class-upgrade-card.php:102
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-upgrade-card.php:130
+#: assets/js/tools/index.js:30
+#: src/tools/components/Sidebar.js:94
+msgid "(opens in a new tab)"
 msgstr ""
 
 #: includes/Compatibility/class-theme-provider.php:56
@@ -319,68 +338,76 @@ msgstr ""
 msgid "Woostify"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:207
+#: includes/Compatibility/class-theme-provider.php:208
+#: includes/Compatibility/class-theme-provider.php:224
 msgid "Failed at registration"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:208
+#: includes/Compatibility/class-theme-provider.php:209
+#: includes/Compatibility/class-theme-provider.php:225
 msgid "Unregistered"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:244
+#: includes/Compatibility/class-theme-provider.php:280
 msgid "Disabled (Legacy)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:245
+#: includes/Compatibility/class-theme-provider.php:281
 msgid "Auto (Do it for me)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:277
+#: includes/Compatibility/class-theme-provider.php:313
 msgid "OceanWP (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:278
+#: includes/Compatibility/class-theme-provider.php:314
 msgid "Jupiter X (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:279
+#: includes/Compatibility/class-theme-provider.php:315
 msgid "Flatsome (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:280
+#: includes/Compatibility/class-theme-provider.php:316
 msgid "Wellco (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:281
+#: includes/Compatibility/class-theme-provider.php:317
 msgid "Avanam (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:282
+#: includes/Compatibility/class-theme-provider.php:318
 msgid "Divi Builder (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:283
+#: includes/Compatibility/class-theme-provider.php:319
 msgid "Avada (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:284
+#: includes/Compatibility/class-theme-provider.php:320
 msgid "Konte (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:285
+#: includes/Compatibility/class-theme-provider.php:321
 msgid "Lay (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:286
+#: includes/Compatibility/class-theme-provider.php:322
 msgid "Uncode (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:287
+#: includes/Compatibility/class-theme-provider.php:323
 msgid "Bravada (PRO)"
 msgstr ""
 
-#: includes/Compatibility/class-theme-provider.php:288
+#: includes/Compatibility/class-theme-provider.php:324
 msgid "Lodestar (PRO)"
+msgstr ""
+
+#: includes/Compatibility/Plugins/Bricks/elements/really-simple-featured-video.php:57
+#: includes/Compatibility/Plugins/Elementor/widgets/class-rsfv-video-widget.php:49
+#: includes/Settings/Views/html-admin-settings.php:28
+msgid "Really Simple Featured Video"
 msgstr ""
 
 #: includes/Compatibility/Plugins/Bricks/elements/really-simple-featured-video.php:78
@@ -484,7 +511,7 @@ msgstr ""
 msgid "Products"
 msgstr ""
 
-#: includes/Compatibility/Plugins/WooCommerce/class-compatibility.php:661
+#: includes/Compatibility/Plugins/WooCommerce/class-compatibility.php:672
 msgid "Product video - tap to play"
 msgstr ""
 
@@ -1060,9 +1087,6 @@ msgid "Tick products or posts on the Video Studio page and auto generate all the
 msgstr ""
 
 #: includes/Settings/Views/html-admin-settings-upgrade.php:35
-#: includes/Settings/Views/html-admin-sidebar-promo.php:62
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:91
 msgid "Full video analytics"
 msgstr ""
 
@@ -1174,128 +1198,6 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-sidebar-promo.php:28
-msgid "Black Friday"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:29
-msgid "Up to 50% off"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:31
-msgid "RSFV PRO for life, from $59"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:32
-msgid "Ends December 2"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:37
-msgid "Unlimited sites"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:38
-msgid "Best value · save 50%"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:40
-#: includes/Settings/Views/html-admin-sidebar-promo.php:49
-msgid "Regular price"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:40
-#: includes/Settings/Views/html-admin-sidebar-promo.php:49
-msgid "Black Friday price"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:46
-msgid "Single site"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:47
-msgid "Save 34%"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:53
-msgid "Claim 50% off"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:54
-msgid "One-time payment · lifetime updates · no renewals"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:55
-msgid "Secure checkout · 14-day money-back guarantee"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:58
-msgid "What PRO adds"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:60
-#: assets/js/studio/studio.js:5
-#: assets/js/tools/index.js:30
-#: src/studio/components/StudioModal.js:562
-#: src/tools/components/Sidebar.js:80
-msgid "Video Studio PRO"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:60
-msgid "auto generate videos from 20 more templates, in vertical and 4K sizes, with music, a brand kit, every Google Font, and for many entries at once"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:61
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:135
-msgid "Priority support"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:61
-msgid "direct help from the developer"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:62
-msgid "history beyond 14 days, watch time, completion, CSV export"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:63
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:102
-msgid "WooCommerce controls"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:63
-msgid "gallery order, thumbnails, aspect ratios"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:64
-#: assets/blocks/featured-video/index.js:1
-#: assets/js/tools/index.js:30
-#: src/blocks/featured-video/edit.js:426
-#: src/tools/components/Sidebar.js:113
-msgid "Autoplay on hover"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:64
-msgid "extended controls for listings and shops"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:65
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:124
-msgid "Premium and custom themes"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:65
-msgid "more supported, compatibility on request"
-msgstr ""
-
-#: includes/Settings/Views/html-admin-sidebar-promo.php:67
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:165
-msgid "Compare free vs PRO →"
-msgstr ""
-
 #: includes/Studio/class-admin-page.php:58
 msgid "New"
 msgstr ""
@@ -1390,7 +1292,7 @@ msgid "Images"
 msgstr ""
 
 #: includes/Studio/class-registry.php:164
-#: includes/Tools/class-admin-tools.php:145
+#: includes/Tools/class-admin-tools.php:146
 #: assets/js/studio/studio.js:9
 #: assets/js/tools/index.js:29
 #: src/studio/components/StudioPage.js:394
@@ -1691,21 +1593,21 @@ msgstr ""
 msgid "The video is larger than this site allows."
 msgstr ""
 
-#: includes/Tools/class-admin-tools.php:140
+#: includes/Tools/class-admin-tools.php:141
 msgid "Thumbnail"
 msgstr ""
 
-#: includes/Tools/class-admin-tools.php:150
+#: includes/Tools/class-admin-tools.php:151
 msgid "Video Status & Type"
 msgstr ""
 
-#: includes/Tools/class-admin-tools.php:155
+#: includes/Tools/class-admin-tools.php:156
 #: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:398
 msgid "Action"
 msgstr ""
 
-#: includes/Tools/class-admin-tools.php:160
+#: includes/Tools/class-admin-tools.php:161
 #: assets/js/tools/index.js:24
 #: assets/js/tools/index.js:29
 #: assets/js/tools/index.js:30
@@ -1992,6 +1894,11 @@ msgstr ""
 #: assets/blocks/featured-video/index.js:1
 #: src/blocks/featured-video/edit.js:421
 msgid "Global player settings"
+msgstr ""
+
+#: assets/blocks/featured-video/index.js:1
+#: src/blocks/featured-video/edit.js:426
+msgid "Autoplay on hover"
 msgstr ""
 
 #: assets/blocks/featured-video/index.js:1
@@ -2340,6 +2247,11 @@ msgstr ""
 #: assets/js/studio/studio.js:5
 #: src/studio/components/StudioModal.js:541
 msgid "Music & Brand Kit"
+msgstr ""
+
+#: assets/js/studio/studio.js:5
+#: src/studio/components/StudioModal.js:562
+msgid "Video Studio PRO"
 msgstr ""
 
 #: assets/js/studio/studio.js:5
@@ -3799,127 +3711,77 @@ msgid "Available in Pro."
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:24
+#: src/tools/components/Sidebar.js:30
 msgid "Important Note"
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:27
+#: src/tools/components/Sidebar.js:33
 msgid "If Featured Videos are not working with your theme, try selecting a supported"
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:32
+#: src/tools/components/Sidebar.js:38
 msgid "Theme Compatibility Engine"
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:34
+#: src/tools/components/Sidebar.js:40
 msgid "in Settings."
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:38
+#: src/tools/components/Sidebar.js:44
 msgid "If your theme is not listed and the issue persists, submit a request on our GitHub repository. Please note that PRO subscribers receive priority support over GitHub requests, which supports the continuous development of the plugin."
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:49
+#: src/tools/components/Sidebar.js:55
 msgid "Go to Settings"
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:57
+#: src/tools/components/Sidebar.js:63
 msgid "File a Request"
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:69
-msgid "Ready to go beyond?"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:72
-msgid "RSFV PRO lets Video Studio auto generate videos from more templates, adds deeper WooCommerce control, full video analytics, wider theme support, and direct help from the developer."
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:83
-msgid "Auto generate videos from 20 more templates, vertical and 4K sizes, music, brand kit, every Google Font, videos in bulk"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:94
-msgid "History beyond 14 days, watch time, completion, CSV export"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:105
-msgid "Gallery order, thumbnails, aspect ratios"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:116
-msgid "Extended controls for listings and shops"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:127
-msgid "More supported, compatibility on request"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:138
-msgid "Direct help from the developer"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:151
-msgid "See PRO plans"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:154
-msgid "One-time payment · lifetime updates · 14-day money-back guarantee"
-msgstr ""
-
-#: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:173
+#: src/tools/components/Sidebar.js:103
 msgid "Quick Tips"
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:177
+#: src/tools/components/Sidebar.js:107
 msgid "Click on a thumbnail to set or change the featured image."
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:183
+#: src/tools/components/Sidebar.js:113
 msgid "Use the video type dropdown to switch between self-hosted and embed videos."
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:189
+#: src/tools/components/Sidebar.js:119
 msgid "Set a poster image for self-hosted videos to display before playback."
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:195
+#: src/tools/components/Sidebar.js:125
 msgid "Search for posts by title using the search field above."
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:205
+#: src/tools/components/Sidebar.js:135
 msgid "Keyboard Shortcuts"
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:210
+#: src/tools/components/Sidebar.js:140
 msgid "Submit search"
 msgstr ""
 
 #: assets/js/tools/index.js:30
-#: src/tools/components/Sidebar.js:214
+#: src/tools/components/Sidebar.js:144
 msgid "Close media modal"
 msgstr ""
 
