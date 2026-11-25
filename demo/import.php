@@ -159,7 +159,7 @@ if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Product_Simple' ) ) {
 			'alt'    => 'Pour-over brewing kit',
 			'source' => 'self',
 			'how'    => array( 'Self', 'upload an MP4 from the media library and pick a poster image' ),
-			'credit' => 'Video: “Pour Over” by Lev Lazinskiy, <a href="https://commons.wikimedia.org/wiki/File:Pour_Over.ogv">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, trimmed and muted. Photos: CC0.',
+			'credit' => 'Video: “Pour Over” by Lev Lazinskiy, <a href="https://commons.wikimedia.org/wiki/File:Pour_Over.ogv">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, trimmed, sound removed. Photos: CC0.',
 		),
 		array(
 			'name'   => 'Handmade Stoneware Mug',
@@ -272,7 +272,7 @@ $rsfv_demo_posts = array(
 			'Good pour-over needs no fancy kit: a dripper, a paper filter, fresh coffee and a kettle.',
 			'<ol><li>Rinse the filter with hot water and pour that water away.</li><li>Add 15 g of medium-fine coffee for 250 ml of water.</li><li>Pour about 40 ml of water and wait 30 seconds while the coffee blooms.</li><li>Pour the rest slowly in small circles.</li><li>Let it drain. The whole brew takes about three minutes.</li></ol>',
 			'<em>About this demo: the video above takes the place of the featured image. It is a self-hosted MP4 from the media library, set in the Featured Video box with Self, plus a poster image.</em>',
-			'<small>Video: “Pour Over” by Lev Lazinskiy, <a href="https://commons.wikimedia.org/wiki/File:Pour_Over.ogv">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, trimmed and muted. Photo: CC0.</small>',
+			'<small>Video: “Pour Over” by Lev Lazinskiy, <a href="https://commons.wikimedia.org/wiki/File:Pour_Over.ogv">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, trimmed, sound removed. Photo: CC0.</small>',
 		),
 	),
 );
