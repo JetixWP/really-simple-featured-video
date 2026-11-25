@@ -143,7 +143,7 @@ class Admin_Settings {
 		// Enqueue RSFV settings scripts.
 		wp_enqueue_script( 'rsfv_settings_select2', RSFV_PLUGIN_URL . 'assets/js/select2/select2' . $suffix . '.js', array( 'jquery' ), filemtime( RSFV_PLUGIN_DIR . 'assets/js/select2/select2.js' ), true );
 
-		wp_enqueue_script( 'rsfv_settings', RSFV_PLUGIN_URL . 'assets/js/admin-settings.js', array( 'jquery', 'wp-util', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'rsfv_settings_select2', 'wp-api-fetch' ), filemtime( RSFV_PLUGIN_DIR . 'assets/js/admin-settings.js' ), true );
+		wp_enqueue_script( 'rsfv_settings', RSFV_PLUGIN_URL . 'assets/js/admin-settings.js', array( 'jquery', 'utils', 'wp-util', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'rsfv_settings_select2', 'wp-api-fetch' ), filemtime( RSFV_PLUGIN_DIR . 'assets/js/admin-settings.js' ), true );
 
 		do_action( 'rsfv_settings_after_scripts' );
 

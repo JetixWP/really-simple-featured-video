@@ -189,6 +189,20 @@
 
 		updateCompatibilityEngineStatus();
 
+		// PRO upgrade card: hide it for this user for good.
+		$( '.rsfv-upgrade-card__dismiss' ).on(
+			'click',
+			function() {
+				const card = $( this ).closest( '.rsfv-upgrade-card' );
+
+				if ( 'function' === typeof window.setUserSetting ) {
+					window.setUserSetting( card.data( 'rsfv-setting' ), card.data( 'rsfv-hidden' ) );
+				}
+
+				card.remove();
+			}
+		);
+
 		}
 	);
 }( jQuery, rsfv_settings_data ) );

@@ -198,6 +198,7 @@ final class Plugin {
 		require_once RSFV_PLUGIN_DIR . 'includes/Settings/class-register.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Tools/class-register.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-metabox.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/class-upgrade-card.php';
 
 		// Core overrides.
 		require_once RSFV_PLUGIN_DIR . 'includes/class-filterable-scripts.php';

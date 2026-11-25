@@ -75,7 +75,7 @@ class Admin_Tools {
 		wp_enqueue_script(
 			'rsfv-tools',
 			RSFV_PLUGIN_URL . 'assets/js/tools/index.js',
-			$asset['dependencies'],
+			array_merge( $asset['dependencies'], array( 'utils' ) ),
 			filemtime( RSFV_PLUGIN_DIR . 'assets/js/tools/index.js' ),
 			true
 		);
@@ -117,6 +117,7 @@ class Admin_Tools {
 			'upgradeUrl'  => RSFV_PLUGIN_PRO_URL . '/#pricing',
 			'settingsUrl' => admin_url( 'admin.php?page=rsfv-settings' ),
 			'studioUrl'   => admin_url( 'admin.php?page=rsfv-studio' ),
+			'upgradeCard' => \RSFV\Upgrade_Card::get_data( 'tools-sidebar' ),
 		);
 
 		/**
