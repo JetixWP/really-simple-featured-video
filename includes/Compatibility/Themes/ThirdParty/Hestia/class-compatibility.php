@@ -60,7 +60,8 @@ class Compatibility extends Base_Compatibility {
 	 * @return void
 	 */
 	public function woo_setup() {
-		if ( ! class_exists( 'WooCommerce' ) ) {
+		// The Woo engine is only loaded when WooCommerce is active and its engine is registered.
+		if ( ! class_exists( 'WooCommerce' ) || ! class_exists( BaseWooCompatibility::class, false ) ) {
 			return;
 		}
 
@@ -81,7 +82,10 @@ class Compatibility extends Base_Compatibility {
 		}
 
 		// Update support for single product.
-		remove_filter( 'woocommerce_single_product_image_thumbnail_html', array( $base_woo_compatibility, 'woo_get_video' ), 10, 2 );
+		// 1.5.0 only removed the base filter when archive support was on (the variable was undefined otherwise).
+		if ( isset( $base_woo_compatibility ) ) {
+			remove_filter( 'woocommerce_single_product_image_thumbnail_html', array( $base_woo_compatibility, 'woo_get_video' ), 10, 2 );
+		}
 		add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'woo_get_video' ), 10, 2 );
 	}
 
@@ -123,6 +127,10 @@ class Compatibility extends Base_Compatibility {
 	public function woo_get_video( $html, $post_thumbnail_id ) {
 		global $product;
 		$base_woo_compatibility = BaseWooCompatibility::get_instance();
+
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+			return $html;
+		}
 
 		$has_post_thumbnail = ! empty( get_the_post_thumbnail_url( $product->get_id() ) );
 

@@ -72,7 +72,7 @@ class Compatibility extends Base_Compatibility {
 	 */
 	public function register_settings( $settings ) {
 		// Settings.
-		$settings[] = include 'class-settings.php';
+		$settings[] = include __DIR__ . '/class-settings.php';
 
 		return $settings;
 	}

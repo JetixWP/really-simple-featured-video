@@ -60,7 +60,8 @@ class Compatibility extends Base_Compatibility {
 	 * @return void
 	 */
 	public function override_woo_templates() {
-		if ( ! class_exists( 'WooCommerce' ) ) {
+		// The Woo engine is only loaded when WooCommerce is active and its engine is registered.
+		if ( ! class_exists( 'WooCommerce' ) || ! class_exists( BaseWooCompatibility::class, false ) ) {
 			return;
 		}
 
@@ -80,7 +81,9 @@ class Compatibility extends Base_Compatibility {
 			add_action(
 				'rsfv_woo_archives_product_thumbnails',
 				function () {
-					flatsome_woocommerce_get_alt_product_thumbnail();
+					if ( function_exists( 'flatsome_woocommerce_get_alt_product_thumbnail' ) ) {
+						flatsome_woocommerce_get_alt_product_thumbnail();
+					}
 				}
 			);
 		}

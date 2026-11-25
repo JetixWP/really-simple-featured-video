@@ -51,7 +51,7 @@ class Compatibility extends Base_Compatibility {
 				add_action(
 					'init',
 					function() {
-						if ( ! class_exists( 'Bricks\Element' ) ) {
+						if ( ! class_exists( 'Bricks\Element' ) || ! class_exists( 'Bricks\Elements' ) || ! method_exists( 'Bricks\Elements', 'register_element' ) ) {
 							return;
 						}
 

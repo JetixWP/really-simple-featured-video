@@ -60,7 +60,8 @@ class Compatibility extends Base_Compatibility {
 	 * @return void
 	 */
 	public function override_woo_templates() {
-		if ( ! class_exists( 'WooCommerce' ) ) {
+		// The Woo engine is only loaded when WooCommerce is active and its engine is registered.
+		if ( ! class_exists( 'WooCommerce' ) || ! class_exists( BaseWooCompatibility::class, false ) ) {
 			return;
 		}
 

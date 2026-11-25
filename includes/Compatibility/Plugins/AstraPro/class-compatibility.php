@@ -53,7 +53,12 @@ class Compatibility extends Base_Compatibility {
 	 */
 	public function woo_single_product_layouts() {
 		// Exit early if WooCommerce addon isn't active.
-		if ( ! class_exists( 'ASTRA_Ext_WooCommerce_Markup' ) ) {
+		if ( ! class_exists( 'ASTRA_Ext_WooCommerce_Markup' ) || ! class_exists( 'WooCommerce' ) || ! function_exists( 'is_product' ) || ! function_exists( 'astra_get_option' ) ) {
+			return;
+		}
+
+		// Older Astra Pro releases do not have this property; reading it would be a fatal error.
+		if ( ! property_exists( 'ASTRA_Ext_WooCommerce_Markup', 'wc_layout_built_with_themer' ) ) {
 			return;
 		}
 

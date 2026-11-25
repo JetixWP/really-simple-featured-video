@@ -23,6 +23,13 @@ abstract class Base_Compatibility {
 	public $id = '';
 
 	/**
+	 * Compatibility title.
+	 *
+	 * @var string $title
+	 */
+	public $title = '';
+
+	/**
 	 * Class instance.
 	 *
 	 * @var $instance
