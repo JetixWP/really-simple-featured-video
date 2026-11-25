@@ -1,0 +1,170 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Really Simple Featured Video demo store",
+		"description": "WooCommerce demo store: three products with a self-hosted, a YouTube and a Vimeo product video, and two blog posts with featured videos.",
+		"author": "JetixWP",
+		"categories": [
+			"WooCommerce",
+			"Media"
+		]
+	},
+	"landingPage": "/product/pour-over-brewing-kit/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "really-simple-featured-video"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/rsfv-demo/media"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/import.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/import.php"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/dripper-1.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/dripper-1.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/dripper-2.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/dripper-2.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/dripper-3.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/dripper-3.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/kit-1.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/kit-1.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/kit-2.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/kit-2.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/kit-3.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/kit-3.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/mug-1.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/mug-1.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/mug-2.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/mug-2.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/mug-3.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/mug-3.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/post-brew-guide.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/post-brew-guide.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/post-mugs.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/post-mugs.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/pour-over-poster.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/pour-over-poster.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/pour-over.mp4",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/pour-over.mp4"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/rsfv-demo/import.php';"
+		},
+		{
+			"step": "rmdir",
+			"path": "/wordpress/wp-content/rsfv-demo"
+		},
+		{
+			"step": "login",
+			"username": "admin"
+		}
+	]
+}
