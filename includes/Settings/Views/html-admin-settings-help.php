@@ -71,7 +71,7 @@ namespace RSFV\Settings\views;
 		?>
 	</p>
 
-	<h2 id="rsfv-not-shown"><?php esc_html_e( 'Featured video not shown by your theme', 'rsfv' ); ?></h2>
+	<h2 id="rsfv-not-shown"><?php esc_html_e( 'Featured video not shown', 'rsfv' ); ?></h2>
 	<p><?php esc_html_e( 'You see this note because you can edit this post and it has a featured video, but the page finished loading without it. Only people who can edit the post see the note. Visitors don\'t, and the check runs in your browser without sending anything anywhere.', 'rsfv' ); ?></p>
 	<p><?php esc_html_e( 'Try these in order:', 'rsfv' ); ?></p>
 	<ol>

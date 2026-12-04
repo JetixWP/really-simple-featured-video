@@ -158,6 +158,18 @@ test.describe( 'as an editor', () => {
 			const node = page.locator( '#wp-admin-bar-rsfv-diagnostics' );
 			await expect( node ).toBeVisible();
 			await expect( node ).toContainText( 'Featured video off for Pages' );
+
+			// Keyboard: Tab reaches the item, Enter opens it, the next Tab lands on its link.
+			let reached = false;
+			for ( let i = 0; i < 60 && ! reached; i++ ) {
+				await page.keyboard.press( 'Tab' );
+				reached = await page.evaluate( () => !! document.activeElement?.closest( '#wp-admin-bar-rsfv-diagnostics' ) );
+			}
+			expect( reached, 'Tab reaches the diagnostics item' ).toBe( true );
+			await page.keyboard.press( 'Enter' );
+			await expect( node.locator( '.ab-sub-wrapper' ) ).toBeVisible();
+			await page.keyboard.press( 'Tab' );
+			expect( await page.evaluate( () => ( document.activeElement?.closest( '#wp-admin-bar-rsfv-diagnostics .ab-sub-wrapper' ) ? document.activeElement.tagName : '' ) ) ).toBe( 'A' );
 		} finally {
 			wp( [ 'post', 'delete', id.split( '\n' ).pop(), '--force' ] );
 		}

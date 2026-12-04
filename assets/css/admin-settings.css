@@ -547,7 +547,8 @@ body.jetixwp_page_rsfv-settings #wpbody-content > *:not(.wrap.rsfv):not(#screen-
 	line-height: 30px;
 }
 .rsfv.upgrade .upgrade-content p,
-.rsfv.help .help-content p {
+.rsfv.help .help-content p,
+.rsfv.help .help-content ol {
 	font-size: 15px;
 }
 
@@ -818,8 +819,9 @@ body.jetixwp_page_rsfv-settings #wpbody-content > *:not(.wrap.rsfv):not(#screen-
 	transition: all .1s ease-in-out;
 }
 
+/* Links: a darker green than the brand, for AA contrast on the #f0f0f0 settings background (5.19:1). */
 .rsfv .tab-content a {
-	color: var(--jwp-wtc__color-brand);
+	color: #00750d;
 }
 
 .rsfv a:hover,
@@ -863,7 +865,7 @@ body.jetixwp_page_rsfv-settings #wpbody-content > *:not(.wrap.rsfv):not(#screen-
 
 /* Video Studio has no .tab-content wrapper, so set the link colour here too. */
 .rsfv .sidebar .upgrade-box a:not(.button) {
-	color: var(--jwp-wtc__color-brand);
+	color: #00750d;
 }
 
 .rsfv .sidebar .upgrade-box .button-primary {
