@@ -23,7 +23,7 @@
 .rsfv-consent__btn svg{width:12px;height:12px}
 .rsfv-consent__btn:hover{background:#f0f0f1;color:#1d2327}
 .rsfv-consent__btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.rsfv-consent__btn[disabled]{color:#50575e;cursor:progress;opacity:1}
+.rsfv-consent__btn[disabled]{color:#50575e;cursor:progress;opacity:1!important}
 .rsfv-consent__btn[disabled] svg{display:none}
 .rsfv-consent__btn[disabled]::before{content:"";display:block;box-sizing:border-box;flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #c3c4c7;border-top-color:#1d2327;animation:rsfv-ctl-spin .8s linear infinite}
 @container (max-width:359px){.rsfv-consent__text,.rsfv-consent__title .long{display:none}.rsfv-consent__title .short{display:inline}.rsfv-consent__title{font-size:15px}.rsfv-consent__btn{min-height:40px;padding:0 16px;font-size:14px;margin-top:4px}}
