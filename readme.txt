@@ -8,7 +8,7 @@ Tags: product video, woocommerce, featured video, video gallery, video
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free product video for WooCommerce. Add YouTube, Vimeo or self-hosted video to product galleries, shop pages, posts and pages.
+Add featured video & product video to WooCommerce product gallery, posts & pages. Product video gallery for WooCommerce.
 
 == Description ==
 

@@ -6,7 +6,7 @@
 
 # Featured Video & Product Video for WooCommerce, Posts & Pages (RSFV)
 
-Free product video for WooCommerce. Add YouTube, Vimeo or self-hosted video to product galleries, shop pages, posts and pages.
+Add featured video & product video to WooCommerce product gallery, posts & pages. Product video gallery for WooCommerce.
 
 ## Description
 Show a video where your product image or featured image goes. Really Simple Featured Video adds a video to the WooCommerce product gallery and shop pages, and a featured video to posts, pages and custom post types. It is free, works with most themes, and needs no outside service.
