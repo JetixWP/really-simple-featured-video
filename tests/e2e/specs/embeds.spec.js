@@ -108,6 +108,63 @@ test( 'click-to-load: poster first, player after the click, no shift', async ( {
 	}
 } );
 
+test( 'no poster (download blocked): a play card with the host chip, same size, still plays', async ( { context } ) => {
+	// A product whose poster download fails, as on hosts that block outgoing requests or in Playground.
+	const out = wp( [
+		'eval',
+		`$p = new WC_Product_Simple();
+		$p->set_name( 'RSFV No Poster Product' );
+		$p->set_slug( 'rsfv-noposter-product' );
+		$p->set_status( 'publish' );
+		$id = $p->save();
+		update_post_meta( $id, '_rsfv_e2e', 1 );
+		update_post_meta( $id, RSFV_SOURCE_META_KEY, 'embed' );
+		update_post_meta( $id, RSFV_EMBED_META_KEY, 'https://vimeo.com/76979871' );
+		add_filter( 'pre_http_request', function ( $pre, $args, $url ) {
+			return false !== strpos( $url, 'vimeocdn.com' ) ? new WP_Error( 'blocked', 'Blocked for the test.' ) : $pre;
+		}, 10, 3 );
+		do_action( \\RSFV\\Embeds\\Meta_Cache::CRON, $id );
+		wp_clear_scheduled_hook( \\RSFV\\Embeds\\Meta_Cache::CRON, array( $id ) );
+		echo $id . ' ' . \\RSFV\\Embeds\\Meta_Cache::get( $id )['error'];`,
+	] ).split( '\n' ).pop();
+	const [ id, cacheError ] = out.split( ' ' );
+	try {
+		expect( cacheError ).toBe( 'poster-failed' );
+
+		const page = await context.newPage();
+		const hosts = [];
+		page.on( 'request', ( r ) => VIDEO_HOSTS.test( new URL( r.url() ).host ) && hosts.push( r.url() ) );
+		await watchShifts( page );
+		await page.goto( '/product/rsfv-noposter-product/', { waitUntil: 'load' } );
+		await page.waitForFunction( () => {
+			const gallery = document.querySelector( '.woocommerce-product-gallery' );
+			return ! gallery || '1' === getComputedStyle( gallery ).opacity;
+		} );
+
+		const box = page.locator( '.rsfv-ctl.no-poster' ).first();
+		await expect( box ).toBeVisible();
+		await expect( box.locator( 'img' ) ).toHaveCount( 0 );
+		await expect( box.getByRole( 'button', { name: /^Play video: / } ) ).toBeVisible();
+		await expect( box.locator( '.rsfv-ctl__host' ) ).toHaveText( 'Vimeo video' );
+		await expect( box.locator( '.rsfv-ctl__host' ) ).toBeVisible();
+		// A card, not a black hole: a light neutral background.
+		const bg = await box.evaluate( ( el ) => getComputedStyle( el ).backgroundColor );
+		expect( bg ).toBe( 'rgb(240, 240, 241)' );
+		const before = await box.boundingBox();
+		expect( before.width / before.height ).toBeCloseTo( 16 / 9, 1 );
+		expect( hosts ).toEqual( [] );
+
+		await box.getByRole( 'button', { name: /^Play video: / } ).click();
+		await expect( box.locator( 'iframe' ) ).toBeAttached();
+		const after = await box.boundingBox();
+		expect( Math.abs( after.height - before.height ) ).toBeLessThan( 1 );
+		expect( await page.evaluate( () => window.rsfvShifts.reduce( ( a, b ) => a + b, 0 ) ) ).toBe( 0 );
+		await page.close();
+	} finally {
+		wp( [ 'post', 'delete', id, '--force' ] );
+	}
+} );
+
 test( 'shop: titles under video cards line up with image cards', async ( { page, theme } ) => {
 	test.skip( ! TITLE_THEMES.includes( theme ), `${ theme } lays out shop cards differently` );
 

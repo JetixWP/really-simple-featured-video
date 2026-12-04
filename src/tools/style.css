@@ -2032,3 +2032,8 @@ body.jetixwp_page_rsfv-tools #wpcontent {
 .rsfv-fvp-msg.is-error {
 	border-left-color: #d63638;
 }
+
+/* Focus lands here when an import or undo finishes; the heading pattern of the undo panel. */
+.rsfv-fvp-msg:focus {
+	outline: none;
+}

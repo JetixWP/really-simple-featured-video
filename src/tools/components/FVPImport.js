@@ -145,8 +145,11 @@ const FVPImport = () => {
 	const [ filter, setFilter ] = useState( 'all' );
 	const [ error, setError ] = useState( '' );
 	const [ undo, setUndo ] = useState( null );
+	const [ importTotal, setImportTotal ] = useState( 0 );
 	const stop = useRef( false );
 	const undoHeading = useRef( null );
+	const resultMsg = useRef( null );
+	const prevStage = useRef( stage );
 
 	const loadSummary = () =>
 		apiFetch( { path: '/rsfv/v1/fvp/summary' } )
@@ -161,6 +164,12 @@ const FVPImport = () => {
 		if ( 'confirm' === stage && undoHeading.current ) {
 			undoHeading.current.focus();
 		}
+		// The Stop or Undo button that had focus is gone: move focus to the outcome, which is also announced.
+		const finished = ( 'result' === stage && 'importing' === prevStage.current ) || 'undone' === stage;
+		if ( finished && resultMsg.current ) {
+			resultMsg.current.focus();
+		}
+		prevStage.current = stage;
 	}, [ stage ] );
 
 	const runCheck = async () => {
@@ -192,6 +201,7 @@ const FVPImport = () => {
 		stop.current = false;
 		setError( '' );
 		setResults( [] );
+		setImportTotal( ids.length );
 		setStage( 'importing' );
 		const batch = config.batch || 25;
 		let done = [];
@@ -357,13 +367,13 @@ const FVPImport = () => {
 				{ header }
 				<Progress
 					done={ results.length }
-					total={ ready.length }
-					label={ sprintf( /* translators: 1: done, 2: total. */ __( 'Importing %1$d of %2$d', 'rsfv' ), results.length, ready.length ) }
+					total={ importTotal }
+					label={ sprintf( /* translators: 1: done, 2: total. */ __( 'Importing %1$d of %2$d', 'rsfv' ), results.length, importTotal ) }
 				/>
 				<div className="rsfv-bulk-counts">
 					<span>{ STATUS.imported } { imported }</span>
 					<span>{ STATUS.failed } { results.length - imported }</span>
-					<span>{ __( 'Left', 'rsfv' ) } { ready.length - results.length }</span>
+					<span>{ __( 'Left', 'rsfv' ) } { importTotal - results.length }</span>
 				</div>
 				<button type="button" className="button" onClick={ () => ( stop.current = true ) }>
 					{ __( 'Stop', 'rsfv' ) }
@@ -401,7 +411,7 @@ const FVPImport = () => {
 				{ header }
 				{ errorNotice }
 				{ results.length > 0 && (
-					<div className="rsfv-fvp-msg is-success">
+					<div className="rsfv-fvp-msg is-success" role="status" tabIndex="-1" ref={ resultMsg }>
 						<p>
 							<strong>{ sprintf( /* translators: %d: number of videos. */ _n( 'Imported %d video.', 'Imported %d videos.', imported, 'rsfv' ), imported ) }</strong>{ ' ' }
 							{ sprintf(
@@ -466,7 +476,7 @@ const FVPImport = () => {
 	return (
 		<div className="rsfv-bulk rsfv-fvp">
 			{ header }
-			<div className="rsfv-fvp-msg is-success" role="status">
+			<div className="rsfv-fvp-msg is-success" role="status" tabIndex="-1" ref={ resultMsg }>
 				<p>
 					<strong>{ sprintf( /* translators: %d: number of videos. */ _n( 'Removed %d imported video.', 'Removed %d imported videos.', undo.removed, 'rsfv' ), undo.removed ) }</strong>{ ' ' }
 					{ sprintf(

@@ -67,6 +67,7 @@ class Load {
 			'aria-label'       => array(),
 			'aria-describedby' => array(),
 			'disabled'         => array(),
+			'data-loading'     => array(),
 		);
 		$allowed['svg']      = array(
 			'viewbox'     => array(),

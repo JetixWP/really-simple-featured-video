@@ -167,7 +167,12 @@ class Embeds_Card {
 			} );
 			toggle.addEventListener( 'click', function () {
 				var mode = toggle.getAttribute( 'data-mode' );
+				var failed = false;
 				toggle.disabled = true;
+				// A retry starts clean: no red border or error line next to "Turning on…".
+				card.classList.remove( 'is-error' );
+				card.removeAttribute( 'role' );
+				err.hidden = true;
 				card.setAttribute( 'aria-busy', 'true' );
 				toggle.textContent = 'on' === mode ? s.busy : s.busyOff;
 				var body = new FormData();
@@ -199,11 +204,13 @@ class Embeds_Card {
 						err.textContent = s.error;
 						err.hidden = false;
 						toggle.textContent = s.tryAgain;
-						toggle.focus();
+						failed = true;
 					} )
 					.then( function () {
 						toggle.disabled = false;
 						card.removeAttribute( 'aria-busy' );
+						// Focus can only move to the button once it is enabled again.
+						if ( failed ) { toggle.focus(); }
 					} );
 			} );
 		}() );

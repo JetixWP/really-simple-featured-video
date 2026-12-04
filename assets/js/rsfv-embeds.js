@@ -89,6 +89,9 @@
 				// The click is consent for this video only.
 				button.disabled = true;
 				box.setAttribute( 'aria-busy', 'true' );
+				if ( button.dataset.loading && button.lastChild && 3 === button.lastChild.nodeType ) {
+					button.lastChild.nodeValue = button.dataset.loading;
+				}
 			}
 
 			load( box, true );

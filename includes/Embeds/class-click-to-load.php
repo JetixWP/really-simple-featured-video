@@ -310,9 +310,10 @@ class Click_To_Load {
 				esc_html( sprintf( __( 'Playing it loads content from %s, which may set cookies. Only this video will load.', 'rsfv' ), $label ) )
 			);
 			$html .= sprintf(
-				'<button type="button" class="rsfv-consent__btn" aria-describedby="%1$s"><svg viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>%2$s</button>',
+				'<button type="button" class="rsfv-consent__btn" aria-describedby="%1$s" data-loading="%3$s"><svg viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>%2$s</button>',
 				esc_attr( $text_id ),
-				esc_html__( 'Load video', 'rsfv' )
+				esc_html__( 'Load video', 'rsfv' ),
+				esc_attr__( 'Loading…', 'rsfv' )
 			);
 			$html .= '</div>';
 		}
