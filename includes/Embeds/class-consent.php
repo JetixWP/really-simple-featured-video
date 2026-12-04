@@ -9,6 +9,7 @@ namespace RSFV\Embeds;
 
 defined( 'ABSPATH' ) || exit;
 
+use RSFV\Install_State;
 use RSFV\Options;
 
 /**
@@ -33,14 +34,24 @@ class Consent {
 	}
 
 	/**
-	 * Whether the setting is on. On by default.
+	 * Whether the setting is on. New installs (2.1.0+) start with it on, existing installs off,
+	 * so an update never changes how embeds load on a live site.
 	 *
 	 * @return bool
 	 */
 	public static function is_enabled() {
 		$options = Options::get_instance();
 
-		return $options->has( self::OPTION ) ? (bool) $options->get( self::OPTION ) : true;
+		return $options->has( self::OPTION ) ? (bool) $options->get( self::OPTION ) : self::default_value();
+	}
+
+	/**
+	 * Default for the setting.
+	 *
+	 * @return bool
+	 */
+	public static function default_value() {
+		return Install_State::is_new_install_since( '2.1.0' );
 	}
 
 	/**

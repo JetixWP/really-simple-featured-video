@@ -142,7 +142,7 @@ class Global_Settings extends Settings_Page {
 					'title'   => __( 'Wait for cookie consent', 'rsfv' ),
 					'desc'    => $consent_desc,
 					'id'      => Consent::OPTION,
-					'default' => true,
+					'default' => Consent::default_value(),
 					'type'    => 'checkbox',
 				),
 				array(

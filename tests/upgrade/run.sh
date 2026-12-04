@@ -12,6 +12,7 @@
 # 5. Diffs the two sets after removing asset versions, nonces and the plugin folder name.
 #
 # Env: RSFV_UPGRADE_FROM (default 1.6.0), RSFV_UPGRADE_THEMES, WP_BASE_URL,
+# RSFV_UPGRADE_PLUGINS (extra plugins kept active in both phases, e.g. wp-consent-api; must be installed),
 # RSFV_WP_ENV_ROOT (folder whose wp-env is running; defaults to this checkout).
 # A zip in tests/upgrade/.cache/rsfv-<FROM>.zip is used instead of downloading.
 #
@@ -27,6 +28,7 @@ wpenv() { ( cd "$ENV_ROOT" && npx wp-env "$@" ); }
 FROM="${RSFV_UPGRADE_FROM:-1.6.0}"
 BASE="${WP_BASE_URL:-http://localhost:8888}"
 THEMES="${RSFV_UPGRADE_THEMES:-twentytwentyfive,storefront,astra,kadence,blocksy,oceanwp}"
+EXTRA="${RSFV_UPGRADE_PLUGINS:-}"
 CACHE="tests/upgrade/.cache"
 IN_ENV="wp-content/plugins/really-simple-featured-video"
 OUT="artifacts/upgrade"
@@ -69,6 +71,9 @@ restore() {
 	wp plugin delete rsfv-old >/dev/null || true
 	wp plugin activate really-simple-featured-video >/dev/null || true
 	settle
+	for plugin in ${EXTRA//,/ }; do
+		wp plugin deactivate "$plugin" >/dev/null || true
+	done
 }
 trap restore EXIT
 
@@ -89,10 +94,16 @@ settle
 wp plugin deactivate really-simple-featured-video >/dev/null || true
 wp option delete rsfv_options >/dev/null || true
 wp option delete rsfv_db_version >/dev/null || true
+wp option delete rsfv_install_version >/dev/null || true # 2.1.0+: an updated site never has it.
 wp plugin install "$IN_ENV/$CACHE/rsfv-old.zip" --force --activate >/dev/null
 settle
 wp plugin activate woocommerce >/dev/null
 settle
+for plugin in ${EXTRA//,/ }; do
+	wp plugin activate "$plugin" >/dev/null
+	settle
+	must_be_active "$plugin"
+done
 must_be_active rsfv-old
 must_be_active woocommerce
 wp eval '\RSFV\Plugin::get_instance()->self_updater->init();' >/dev/null
@@ -154,6 +165,9 @@ wp plugin activate really-simple-featured-video >/dev/null
 settle
 must_be_active really-simple-featured-video
 must_be_active woocommerce
+for plugin in ${EXTRA//,/ }; do
+	must_be_active "$plugin"
+done
 if wp plugin is-active rsfv-old; then echo "✘ rsfv-old is still active" >&2; exit 1; fi
 wp eval '\RSFV\Plugin::get_instance()->self_updater->init();' >/dev/null
 

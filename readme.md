@@ -49,7 +49,7 @@ Pick the shape of your featured videos and product videos under JetixWP > Featur
 
 YouTube, Vimeo and other video players are heavy. With **click-to-load**, RSFV shows the video's poster and a play button, and loads the player only when someone clicks. The space for the video is kept, so the page doesn't jump. It's on for new sites. On existing sites, turn it on under JetixWP > Featured Video > Global > **Click to load embedded videos**.
 
-If you use a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent. Visitors see a **Load video** button; clicking it loads that one video. Self-hosted videos play as usual.
+If you use a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent. Visitors see a **Load video** button; clicking it loads that one video. Self-hosted videos play as usual. It's on for new sites. On existing sites, turn it on under JetixWP > Featured Video > Global > **Wait for cookie consent**.
 
 ### Video schema for Google
 
@@ -229,7 +229,7 @@ Self-hosted videos load only their size, duration and first frame until someone 
 That's click-to-load: the video site's player loads only when someone clicks, which keeps your pages fast. To load players right away, turn it off under JetixWP > Featured Video > Global > Click to load embedded videos. Videos set to autoplay or autoplay on hover still load right away.
 
 ### Does RSFV work with cookie consent plugins?
-Yes, with consent plugins that support the WP Consent API. Embedded videos wait for marketing consent, and visitors can load a single video with the Load video button. Self-hosted videos don't need consent because they're served from your own site. Without a consent plugin that asks for consent, videos load as usual.
+Yes, with consent plugins that support the WP Consent API. On sites that update from an earlier version, turn it on under Global > Wait for cookie consent. Embedded videos wait for marketing consent, and visitors can load a single video with the Load video button. Self-hosted videos don't need consent because they're served from your own site. Without a consent plugin that asks for consent, videos load as usual.
 
 ### Will my product videos show in Google?
 RSFV adds the video schema Google reads. Whether Google shows a video result is up to Google, and it often skips videos on product pages.

@@ -160,6 +160,20 @@ class Test_RSFV_Embeds extends RSFV_TestCase {
 		$this->assertFalse( Click_To_Load::is_enabled(), 'A saved choice wins over the default.' );
 	}
 
+	public function test_consent_off_for_existing_on_for_new_installs() {
+		$this->assertFalse( Consent::is_enabled(), 'An update must not start gating embeds.' );
+
+		add_option( Install_State::OPTION, '2.1.0' );
+		$this->assertTrue( Consent::is_enabled() );
+
+		Options::get_instance()->set( Consent::OPTION, false );
+		$this->assertFalse( Consent::is_enabled(), 'A saved choice wins over the default.' );
+
+		delete_option( Install_State::OPTION );
+		Options::get_instance()->set( Consent::OPTION, true );
+		$this->assertTrue( Consent::is_enabled(), 'Existing sites can turn it on.' );
+	}
+
 	public function test_wrap_leaves_iframe_alone_when_off() {
 		add_filter( 'rsfv_consent_mode', '__return_false' );
 
