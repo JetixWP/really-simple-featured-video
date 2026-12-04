@@ -145,6 +145,8 @@ normalize() {
 		s#(id="[A-Za-z_-]*nonce[A-Za-z_-]*"[^>]*value=")[0-9a-f]{10}"#${1}X"#g;
 		s#quantity_[0-9a-f]{13}#quantity_X#g;
 		s#(ct-search-(?:results|status)-)[0-9a-f]+#${1}X#g;
+		# Storefront links the previous and next product by date; seeded products share a date, so the pick varies.
+		s#<nav class="storefront-product-pagination".*?</nav>#<nav class="storefront-product-pagination"></nav>#gs;
 		# Intended since 2.1.0 (covered by the PHPUnit and e2e tests): VideoObject JSON-LD,
 		# and display:block on Shop iframes so card titles line up.
 		s#\n<script type="application/ld\+json" class="rsfv-video-schema">.*?</script>\n##gs;
