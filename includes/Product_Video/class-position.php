@@ -363,7 +363,7 @@ class Position {
 	public static function engine_note( $engine ) {
 		return sprintf(
 			/* translators: %s: compatibility engine name, e.g. Electro. */
-			__( 'Your theme\'s engine (%s) always shows the video first; position is coming in a later update.', 'rsfv' ),
+			__( 'Your theme\'s engine (%s) always shows the video first, so the position setting doesn\'t apply to it.', 'rsfv' ),
 			$engine
 		);
 	}

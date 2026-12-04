@@ -102,6 +102,7 @@ class Settings extends Settings_Page {
 							'id'      => Position::OPTION,
 							'default' => 'first',
 							'type'    => 'select',
+							'css'     => 'min-width: 16em;',
 							'options' => array(
 								'first'  => __( 'First (default)', 'rsfv' ),
 								'second' => __( 'Second, after the main image', 'rsfv' ),

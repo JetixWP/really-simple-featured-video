@@ -234,7 +234,10 @@ class Diagnostics {
 					/* translators: %s: post type plural name, e.g. Pages. */
 					'title' => $icon . '<span class="ab-label">' . esc_html( sprintf( __( 'Featured video off for %s', 'rsfv' ), $plural ) ) . '</span>',
 					'href'  => false,
-					'meta'  => array( 'class' => 'rsfv-diag' ),
+					'meta'  => array(
+						'class'    => 'rsfv-diag',
+						'tabindex' => 0, // No link, so core prints a div: let keyboard users reach the dropdown.
+					),
 				)
 			);
 			$this->add_text(
@@ -260,10 +263,13 @@ class Diagnostics {
 					'id'    => self::NODE,
 					'title' => $icon . '<span class="ab-label">' . esc_html__( 'Video position not applied', 'rsfv' ) . '</span>',
 					'href'  => false,
-					'meta'  => array( 'class' => 'rsfv-diag' ),
+					'meta'  => array(
+						'class'    => 'rsfv-diag',
+						'tabindex' => 0, // No link, so core prints a div: let keyboard users reach the dropdown.
+					),
 				)
 			);
-			$this->add_text( $wp_admin_bar, 'header', Position::engine_note( Position::engine_without_position() ), 'rsfv-diag-header' );
+			$this->add_text( $wp_admin_bar, 'header', __( 'Your theme always shows the video first', 'rsfv' ), 'rsfv-diag-header' );
 			$this->add_text( $wp_admin_bar, 'meta', $meta, 'rsfv-diag-meta' );
 			$this->add_link( $wp_admin_bar, 'forum', __( 'Ask on the support forum', 'rsfv' ), self::FORUM_URL );
 			return;
@@ -275,8 +281,9 @@ class Diagnostics {
 				'title' => $icon . '<span class="ab-label">' . esc_html__( 'Featured video not shown', 'rsfv' ) . '</span>',
 				'href'  => false,
 				'meta'  => array(
-					'class' => 'rsfv-diag rsfv-diag-hidden',
-					'title' => __( 'This post has a featured video, but it isn\'t on this page. Only you and other editors see this note.', 'rsfv' ),
+					'class'    => 'rsfv-diag rsfv-diag-hidden',
+					'tabindex' => 0,
+					'title'    => __( 'This post has a featured video, but it isn\'t on this page. Only you and other editors see this note.', 'rsfv' ),
 				),
 			)
 		);

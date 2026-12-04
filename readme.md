@@ -33,7 +33,7 @@ Want your main product image first and the video right after it? Pick where the 
 
 If a product has no gallery images, "second" and "last" both put the video right after the main product image.
 
-Since 2.1.0 this also works with Woostify and Product Gallery Slider by Codeixer (in its main slider; its thumbnail strip has no video thumbnail). Electro and Blocksy still always show the video first. The setting tells you when that applies.
+Since 2.1.0 this also works with Woostify and Product Gallery Slider by Codeixer (in its main slider; its thumbnail strip has no video thumbnail). Blocksy, and Electro without RSFV PRO, still always show the video first. The setting tells you when that applies.
 
 ### Featured video instead of featured image
 Posts are turned on by default. To use featured videos on pages or custom post types, turn them on under JetixWP > Featured Video > General > Enable Post Types Support. Any post type that supports featured images can be turned on.
@@ -191,7 +191,9 @@ You can still show the video:
 Then tell us your theme in the support forum, so we can look at adding an engine for it.
 
 ### What is "Featured video not shown" in my admin bar?
-RSFV checks, in your browser after the page loads, whether the featured video of the post you're viewing is on the page. If it isn't, you see this note. Only users who can edit that post see it; visitors don't, and nothing is sent anywhere. The note shows the theme engine in use and links to the steps that fix it: try another engine, check the post type and display settings, clear caches, or place the video with the Featured Video block or `[rsfv]`.
+RSFV checks, in your browser after the page loads, whether the featured video of the post you're viewing is on the page. If it isn't, you see this note. Only users who can edit that post see it; visitors don't, and nothing is sent anywhere. The note shows your theme and the theme engine in use, and links to the steps that fix it: try another engine, check the post type and display settings, clear caches, or place the video with the Featured Video block or `[rsfv]`.
+
+Two other notes can show in the same place. **Featured video off for** a post type means the post has a video, but that post type is off under JetixWP > Featured Video > General > Enable Post Types Support. **Video position not applied** means your store's video position is second or last, but your theme's engine always shows the video first.
 
 ### Which themes and page builders are supported?
 Free engines: Twenty Twenty to Twenty Twenty-Five, Storefront, Astra, Kadence, GeneratePress, Neve, Hestia, Go, Ollie, Flatsome, Divi, The7, Savoy, Electro and Woostify.
@@ -233,7 +235,7 @@ Yes, with consent plugins that support the WP Consent API. Embedded videos wait 
 RSFV adds the video schema Google reads. Whether Google shows a video result is up to Google, and it often skips videos on product pages.
 
 ### Does updating change how videos look on my site?
-Updates keep your existing videos and settings. Version 2.0.0 makes video position and aspect ratio presets free, but doesn't change them: the video stays first and keeps its current shape until you pick something else. Version 2.1.0 adds click-to-load, which stays off on sites that update until you turn it on. If you use RSFV PRO, your order and aspect ratio settings carry over as they are. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
+Updates keep your existing videos and settings. Version 2.0.0 makes video position and aspect ratio presets free, but doesn't change them: the video stays where it is and keeps its current shape until you pick something else. If you use RSFV PRO, your order and aspect ratio settings carry over as they are. One exception: on the Blocksy theme with RSFV PRO 1.42.0, a video set to second or last now shows first, inside the gallery, and the position setting tells you why. Version 2.1.0 adds click-to-load and consent mode, which stay off on sites that update until you turn them on. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
 
 ### Which video sites can I embed from?
 YouTube (including Shorts), Vimeo (including unlisted links), Dailymotion, PeerTube (any instance), Bunny Stream, Wistia and Loom. Paste the link you copy from the video page or its share button. Autoplay, loop, mute and controls follow your settings where the site supports them. Loom always shows its own controls. Autoplay on hover works with self hosted videos and YouTube, Vimeo and Dailymotion embeds.
