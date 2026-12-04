@@ -11,13 +11,15 @@ Demo content for the wp.org Live Preview (WordPress Playground). Not part of the
 | Product: Pour-Over Brewing Kit (landing page) | Self-hosted MP4 + poster | `/product/pour-over-brewing-kit/` |
 | Product: Handmade Stoneware Mug | YouTube | `/product/handmade-stoneware-mug/` |
 | Product: Ceramic Pour-Over Dripper | Vimeo | `/product/ceramic-pour-over-dripper/` |
+| Product: Latte Cup & Saucer (variable: Glaze Teal / Rose / Sage, each variation has its own image) | YouTube | `/product/latte-cup-and-saucer/` |
+| Product: Wheel-Thrown Clay Pitcher | Self-hosted vertical 9:16 MP4 + poster | `/product/wheel-thrown-clay-pitcher/` |
 | Post: How a stoneware mug is made | YouTube | `/how-a-stoneware-mug-is-made/` |
 | Post: Pour-over at home in five steps | Self-hosted MP4 (same file) | `/pour-over-at-home-in-five-steps/` |
 
-Each product has a product image and 2 gallery images. It also sets the site title, `/%postname%/` permalinks, a Shop / Journal / Cart menu, opens the store (no "coming soon"), and removes "Hello world!" and "Sample Page".
+Each product has a product image and gallery images (the latte cup has 1 gallery image plus 3 variation images, so picking a glaze swaps the main image, which is the case the variation fix in 2.0.0 covers). It also sets the site title, `/%postname%/` permalinks, a Shop / Journal / Cart menu, opens the store (no "coming soon"), and removes "Hello world!" and "Sample Page".
 Video meta uses the same 1.5.0 keys as the Featured Video box (`rsfv_source`, `rsfv_featured_video`, `rsfv_featured_embed_video`, `rsfv_featured_poster`). No new keys.
 
-Media: 13 files, about 2.8 MB. Licences and authors are in [CREDITS.md](CREDITS.md).
+Media: 22 files, about 4.2 MB. Licences and authors are in [CREDITS.md](CREDITS.md).
 
 ## Files
 

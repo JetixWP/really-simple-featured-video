@@ -2,8 +2,9 @@
 /**
  * RSFV Live Preview demo content.
  *
- * Creates a small demo store: 3 WooCommerce products (self-hosted MP4,
- * YouTube, Vimeo), each with a gallery, and 2 blog posts with featured videos.
+ * Creates a small demo store: 5 WooCommerce products (self-hosted MP4,
+ * YouTube, Vimeo, a variable product with variation images, and a vertical
+ * 9:16 MP4), each with a gallery, and 2 blog posts with featured videos.
  * Meant for a fresh WordPress Playground site only. Never run it on a real site.
  *
  * Usage (Playground blueprint runPHP step, after WooCommerce and RSFV are active):
@@ -55,6 +56,12 @@ wp_set_current_user( $rsfv_demo_author );
  * @return int Attachment ID, 0 on failure.
  */
 $rsfv_demo_add_media = static function ( $file, $title ) use ( $rsfv_demo_media_dir ) {
+	// One attachment per file, also when a file is used twice (main image and variation image).
+	static $added = array();
+	if ( isset( $added[ $file ] ) ) {
+		return $added[ $file ];
+	}
+
 	$source = $rsfv_demo_media_dir . $file;
 	if ( ! is_readable( $source ) ) {
 		error_log( 'RSFV demo: missing media file ' . $file ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
@@ -84,6 +91,8 @@ $rsfv_demo_add_media = static function ( $file, $title ) use ( $rsfv_demo_media_
 		update_post_meta( $id, '_wp_attachment_image_alt', $title );
 	}
 
+	$added[ $file ] = (int) $id;
+
 	return (int) $id;
 };
 
@@ -107,9 +116,19 @@ update_option( 'blogdescription', 'A demo store for Really Simple Featured Video
 // set_permalink_structure() also reloads the rewrite object, so the flush at the end builds post rules.
 $GLOBALS['wp_rewrite']->set_permalink_structure( '/%postname%/' );
 
-// Media shared by several entries.
+// Self-hosted videos and their posters. The pour-over video is used by a product and a post.
 $rsfv_demo_mp4    = $rsfv_demo_add_media( 'pour-over.mp4', 'Pour-over coffee brewing' );
 $rsfv_demo_poster = $rsfv_demo_add_media( 'pour-over-poster.jpg', 'Coffee dripping into a glass' );
+$rsfv_demo_videos = array(
+	'pour-over' => array(
+		'video'  => $rsfv_demo_mp4,
+		'poster' => $rsfv_demo_poster,
+	),
+	'pitcher'   => array(
+		'video'  => $rsfv_demo_add_media( 'pitcher.mp4', 'A potter throwing a clay pitcher on the wheel' ),
+		'poster' => $rsfv_demo_add_media( 'pitcher-poster.jpg', 'Hands shaping clay on a potter’s wheel' ),
+	),
+);
 
 $rsfv_demo_result = array(
 	'products' => array(),
@@ -158,6 +177,7 @@ if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Product_Simple' ) ) {
 			'images' => array( 'kit-1.jpg', 'kit-2.jpg', 'kit-3.jpg' ),
 			'alt'    => 'Pour-over brewing kit',
 			'source' => 'self',
+			'video'  => 'pour-over',
 			'how'    => array( 'Self', 'upload an MP4 from the media library and pick a poster image' ),
 			'credit' => 'Video: “Pour Over” by Lev Lazinskiy, <a href="https://commons.wikimedia.org/wiki/File:Pour_Over.ogv">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, trimmed, sound removed. Photos: CC0.',
 		),
@@ -189,6 +209,55 @@ if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Product_Simple' ) ) {
 			'how'    => array( 'Embed', 'paste a Vimeo link' ),
 			'credit' => 'Video: “Pour over coffee preparation” by matvey_p, <a href="https://vimeo.com/45686616">Vimeo</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Photos: CC0.',
 		),
+		array(
+			'name'       => 'Latte Cup & Saucer',
+			'slug'       => 'latte-cup-and-saucer',
+			'type'       => 'variable',
+			'price'      => '32.00',
+			'sku'        => 'BC-LATTE-01',
+			'short'      => 'A wide 250 ml latte cup on a long saucer, in three glazes.',
+			'desc'       => '<p>Wide enough for latte art and heavy enough to keep it warm. The long saucer has room for a biscuit or a spoon.</p><ul><li>250 ml / 8 oz</li><li>Glazes: Teal, Rose, Sage</li><li>Dishwasher safe</li></ul>',
+			'images'     => array( 'latte-teal.jpg', 'latte-detail.jpg' ),
+			'alt'        => 'Latte cup and saucer',
+			'attribute'  => 'Glaze',
+			'variations' => array(
+				array(
+					'option' => 'Teal',
+					'sku'    => 'BC-LATTE-TEAL',
+					'image'  => 'latte-teal.jpg',
+				),
+				array(
+					'option' => 'Rose',
+					'sku'    => 'BC-LATTE-ROSE',
+					'image'  => 'latte-rose.jpg',
+				),
+				array(
+					'option' => 'Sage',
+					'sku'    => 'BC-LATTE-SAGE',
+					'image'  => 'latte-sage.jpg',
+				),
+			),
+			'source'     => 'embed',
+			'embed'      => 'https://www.youtube.com/watch?v=HgfjZ4SWJxk',
+			'how'        => array( 'Embed', 'paste a YouTube link' ),
+			'extra'      => '<p>This is a variable product: each glaze is a variation with its own image. Pick a glaze above and WooCommerce shows that glaze’s photo, while the video stays in the gallery.</p>',
+			'credit'     => 'Video: “Latte art heart skills” by Baristahaus, <a href="https://www.youtube.com/watch?v=HgfjZ4SWJxk">YouTube</a>, CC BY. Photos: CC0, Rose and Sage glazes recoloured from the Teal photo.',
+		),
+		array(
+			'name'   => 'Wheel-Thrown Clay Pitcher',
+			'slug'   => 'wheel-thrown-clay-pitcher',
+			'price'  => '46.00',
+			'sku'    => 'BC-PITCH-01',
+			'short'  => 'A one-litre earthenware pitcher, thrown by hand on the wheel.',
+			'desc'   => '<p>For cold brew, water or milk on the table. Each pitcher is thrown, pulled into a spout and fired once, so the clay stays porous and keeps water cool.</p><ul><li>1 l / 34 oz</li><li>Unglazed outside, food-safe glaze inside</li><li>Hand wash only</li></ul>',
+			'images' => array( 'pitcher-1.jpg', 'pitcher-2.jpg', 'pitcher-3.jpg' ),
+			'alt'    => 'Clay pitcher on the potter’s wheel',
+			'source' => 'self',
+			'video'  => 'pitcher',
+			'how'    => array( 'Self', 'upload an MP4 from the media library and pick a poster image' ),
+			'extra'  => '<p>This video was filmed upright on a phone, so it is vertical (9:16), like a Short or a Reel.</p>',
+			'credit' => 'Video and first photo: “Грнчарско колце” by Lili Arsova, <a href="https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%BD%D1%87%D0%B0%D1%80%D1%81%D0%BA%D0%BE_%D0%BA%D0%BE%D0%BB%D1%86%D0%B5.webm">Wikimedia Commons</a>, CC0, trimmed, sound removed. Other photos: CC0.',
+		),
 	);
 
 	foreach ( $rsfv_demo_products as $rsfv_demo_i => $rsfv_demo_data ) {
@@ -198,12 +267,16 @@ if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Product_Simple' ) ) {
 		}
 		$rsfv_demo_image_ids = array_values( array_filter( $rsfv_demo_image_ids ) );
 
-		$rsfv_demo_product = new WC_Product_Simple();
+		$rsfv_demo_variable = isset( $rsfv_demo_data['type'] ) && 'variable' === $rsfv_demo_data['type'] && class_exists( 'WC_Product_Variable' );
+
+		$rsfv_demo_product = $rsfv_demo_variable ? new WC_Product_Variable() : new WC_Product_Simple();
 		$rsfv_demo_product->set_name( $rsfv_demo_data['name'] );
 		$rsfv_demo_product->set_slug( $rsfv_demo_data['slug'] );
 		$rsfv_demo_product->set_status( 'publish' );
 		$rsfv_demo_product->set_catalog_visibility( 'visible' );
-		$rsfv_demo_product->set_regular_price( $rsfv_demo_data['price'] );
+		if ( ! $rsfv_demo_variable ) {
+			$rsfv_demo_product->set_regular_price( $rsfv_demo_data['price'] );
+		}
 		$rsfv_demo_product->set_sku( $rsfv_demo_data['sku'] );
 		$rsfv_demo_product->set_manage_stock( false );
 		$rsfv_demo_product->set_stock_status( 'instock' );
@@ -211,8 +284,19 @@ if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Product_Simple' ) ) {
 		$rsfv_demo_product->set_description(
 			$rsfv_demo_data['desc']
 			. sprintf( $rsfv_demo_note, $rsfv_demo_data['how'][0], $rsfv_demo_data['how'][1] )
+			. ( isset( $rsfv_demo_data['extra'] ) ? $rsfv_demo_data['extra'] : '' )
 			. '<p><small>' . $rsfv_demo_data['credit'] . '</small></p>'
 		);
+		if ( $rsfv_demo_variable ) {
+			$rsfv_demo_attribute = new WC_Product_Attribute();
+			$rsfv_demo_attribute->set_id( 0 );
+			$rsfv_demo_attribute->set_name( $rsfv_demo_data['attribute'] );
+			$rsfv_demo_attribute->set_options( wp_list_pluck( $rsfv_demo_data['variations'], 'option' ) );
+			$rsfv_demo_attribute->set_position( 0 );
+			$rsfv_demo_attribute->set_visible( true );
+			$rsfv_demo_attribute->set_variation( true );
+			$rsfv_demo_product->set_attributes( array( $rsfv_demo_attribute ) );
+		}
 		$rsfv_demo_product->set_menu_order( $rsfv_demo_i );
 		if ( $rsfv_demo_cat ) {
 			$rsfv_demo_product->set_category_ids( array( $rsfv_demo_cat ) );
@@ -223,15 +307,24 @@ if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Product_Simple' ) ) {
 		}
 		$rsfv_demo_id = $rsfv_demo_product->save();
 
+		// One variation per option, each with its own image and no default, so the main image shows first.
+		if ( $rsfv_demo_variable ) {
+			foreach ( $rsfv_demo_data['variations'] as $rsfv_demo_var ) {
+				$rsfv_demo_variation = new WC_Product_Variation();
+				$rsfv_demo_variation->set_parent_id( $rsfv_demo_id );
+				$rsfv_demo_variation->set_attributes( array( sanitize_title( $rsfv_demo_data['attribute'] ) => $rsfv_demo_var['option'] ) );
+				$rsfv_demo_variation->set_regular_price( $rsfv_demo_data['price'] );
+				$rsfv_demo_variation->set_sku( $rsfv_demo_var['sku'] );
+				$rsfv_demo_variation->set_manage_stock( false );
+				$rsfv_demo_variation->set_stock_status( 'instock' );
+				$rsfv_demo_variation->set_image_id( $rsfv_demo_add_media( $rsfv_demo_var['image'], $rsfv_demo_data['alt'] . ', ' . $rsfv_demo_var['option'] ) );
+				$rsfv_demo_variation->save();
+			}
+			WC_Product_Variable::sync( $rsfv_demo_id );
+		}
+
 		if ( 'self' === $rsfv_demo_data['source'] ) {
-			$rsfv_demo_set_video(
-				$rsfv_demo_id,
-				'self',
-				array(
-					'video'  => $rsfv_demo_mp4,
-					'poster' => $rsfv_demo_poster,
-				)
-			);
+			$rsfv_demo_set_video( $rsfv_demo_id, 'self', $rsfv_demo_videos[ $rsfv_demo_data['video'] ] );
 		} else {
 			$rsfv_demo_set_video( $rsfv_demo_id, 'embed', array( 'embed' => $rsfv_demo_data['embed'] ) );
 		}
