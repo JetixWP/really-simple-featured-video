@@ -46,17 +46,7 @@ class Options {
 	public function has( $option ) {
 		$options = get_option( self::OPTION_KEY );
 
-		/**
-		 * Filters whether a value is set for an option when it is read.
-		 *
-		 * Read-only: never used when settings are saved.
-		 *
-		 * @since 2.0.0
-		 *
-		 * @param bool   $has    Whether a value is stored.
-		 * @param string $option Option name.
-		 */
-		return (bool) apply_filters( 'rsfv_option_has', isset( $options[ $option ] ), $option );
+		return isset( $options[ $option ] );
 	}
 
 	/**
@@ -74,21 +64,7 @@ class Options {
 		}
 
 		if ( false !== $key ) {
-			$value = isset( $options[ $key ] ) ? $options[ $key ] : $default;
-
-			/**
-			 * Filters a single option value when it is read.
-			 *
-			 * Read-only: set() reads the stored options without this filter, so a
-			 * filtered value is never written back.
-			 *
-			 * @since 2.0.0
-			 *
-			 * @param mixed  $value   Stored value, or the default.
-			 * @param string $key     Option key.
-			 * @param mixed  $default Default passed by the caller.
-			 */
-			return apply_filters( 'rsfv_option_value', $value, $key, $default );
+			return isset( $options[ $key ] ) ? $options[ $key ] : $default;
 		}
 
 		return $options;

@@ -71,7 +71,7 @@ class Global_Settings extends Settings_Page {
 			),
 		);
 
-		if ( Pro_Gate::free_owns_layout() ) {
+		if ( Pro_Gate::free_owns_presets() ) {
 			$settings = array_merge(
 				$settings,
 				array(

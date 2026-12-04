@@ -37,8 +37,8 @@ $rsfv_pro_features = array(
 	),
 	array(
 		'icon'  => 'dashicons-cart',
-		'title' => __( 'Custom aspect ratio and gallery thumbnail', 'rsfv' ),
-		'desc'  => __( 'Set any aspect ratio, such as 21/9 or 4/5, and use your own image as the video\'s thumbnail in the product gallery. Video position and the 16:9, 9:16, 1:1, 4:3 and 3:2 presets are free.', 'rsfv' ),
+		'title' => __( 'WooCommerce gallery control', 'rsfv' ),
+		'desc'  => __( 'Pick where the video sits in the product gallery, use your own image as its gallery thumbnail, and set any aspect ratio, such as 21/9 or 4/5. The 16:9, 9:16, 1:1, 4:3 and 3:2 presets are free.', 'rsfv' ),
 	),
 	array(
 		'icon'  => 'dashicons-admin-appearance',

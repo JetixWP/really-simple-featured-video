@@ -51,7 +51,7 @@ class Aspect_Ratio {
 	 * Constructor.
 	 */
 	public function __construct() {
-		if ( ! Pro_Gate::free_owns_layout() ) {
+		if ( ! Pro_Gate::free_owns_presets() ) {
 			return;
 		}
 
@@ -153,7 +153,7 @@ class Aspect_Ratio {
 	 * @return bool
 	 */
 	public static function is_natural() {
-		if ( ! Pro_Gate::free_owns_layout() ) {
+		if ( ! Pro_Gate::free_owns_presets() ) {
 			return false;
 		}
 
