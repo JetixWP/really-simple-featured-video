@@ -96,6 +96,7 @@ RSFV PRO adds engines for more premium themes: Avada, OceanWP, Jupiter X, Uncode
 * **Video Analytics** - Views and plays for the last 14 days. Counts stay on your site and no cookie is set.
 * **Page builders** - Elementor and Elementor Pro, Bricks, Astra Pro WooCommerce module, and Salient's WPBakery Post Loop Builder.
 * **Rollbacks** - Go back to an earlier version of the plugin from JetixWP > Featured Video > Rollbacks.
+* **Works with AI agents** - On WordPress 6.9 or newer, AI tools connected to your site (for example through the WordPress MCP Adapter plugin) can find posts with no video, add or remove one, and check why a video doesn't show, with the same rights as the user they sign in as.
 
 ### Video Studio
 Video Studio auto generates short featured videos from templates, without any outside service. Open it from the Featured Video box on any post, page or product, or from the Video Studio page (under Video Tools): pick the post type and the entry, then make its video.
@@ -236,6 +237,17 @@ YouTube (including Shorts), Vimeo (including unlisted links), Dailymotion, PeerT
 ### Can I upload many videos at once?
 Yes. Open Video Tools and use the Bulk upload tab. You can add files or embed links by hand, or import a CSV or TXT file. Each row needs a post. A row without a post is discarded, and its file is not uploaded.
 
+### Can AI agents manage featured videos?
+Yes, on WordPress 6.9 or newer. RSFV adds five abilities to the WordPress Abilities API, so AI tools connected to your site can:
+
+* get the featured video of a post or product
+* list posts and products that have no featured video, from the post types you turned on
+* set a video: one from your Media Library, or an https link from YouTube, Vimeo, Dailymotion, Bunny Stream, PeerTube, Loom or Wistia
+* remove a video (the file stays in your Media Library)
+* check why a video doesn't show
+
+AI tools reach them through the WordPress MCP Adapter plugin, which you install separately, or through WordPress's REST API and AI client. RSFV doesn't include an MCP server. Each call runs as the WordPress user the tool signs in as, with the same rights as editing that post by hand, so a subscriber or another author's account is refused. The abilities can't change RSFV's settings. A link is saved as given and nothing is downloaded. On WordPress older than 6.9 nothing is added. To hide the abilities from AI tools and the REST API, return false from the `rsfv_abilities_public` filter.
+
 ### Is the Featured Video block added to my site automatically?
 No. Updating the plugin does not change any post or template. Add the block yourself where you want it, or keep using the featured image spot, shortcodes or your builder as before.
 
@@ -264,6 +276,8 @@ RSFV PRO users can open a ticket from the [account page](https://jetixwp.com/acc
 
 ## Privacy
 Analytics stores anonymous view and play totals in your own database. It does not set a cookie, does not store IP addresses or user ids, and does not send counts to JetixWP. Free keeps 14 days of those totals. A browser tab may remember, in sessionStorage, which video was already counted during that visit.
+
+The abilities send nothing on their own. When an AI tool you connected calls one, it gets the answer, for example a post's title and its video link or Media Library ID, the same way any app signed in to your site's REST API would. What that tool does with it is up to the tool and its terms.
 
 Video Studio runs entirely in your browser and your site. Templates, fonts and scripts are bundled with the plugin and nothing is loaded from or sent to outside servers.
 

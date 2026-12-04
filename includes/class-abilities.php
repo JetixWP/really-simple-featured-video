@@ -275,7 +275,7 @@ class Abilities {
 			self::DIAGNOSE,
 			array(
 				'label'         => __( 'Diagnose featured video', 'rsfv' ),
-				'description'   => __( 'Explains why a featured video may not show on a post: no video saved, its post type is off in RSFV settings, or videos are hidden on single posts. When none applies, the theme may be hiding it: open the post while signed in and check the Featured Video item in the admin bar.', 'rsfv' ),
+				'description'   => __( 'Explains why a featured video may not show on a post: no video saved, its post type is off in RSFV settings, or videos are hidden on single posts. When none applies, the theme may be hiding it: open the post while signed in. If the admin bar shows "Featured video not shown", it lists what to try.', 'rsfv' ),
 				'input_schema'  => $post_id_only,
 				'output_schema' => array(
 					'type'       => 'object',
@@ -692,7 +692,7 @@ class Abilities {
 			$result,
 			array(
 				'status'  => 'check_page',
-				'message' => __( 'The video is saved and its post type is on. If it still doesn\'t show, the theme may be hiding it: open the post while signed in and check the Featured Video item in the admin bar.', 'rsfv' ),
+				'message' => __( 'The video is saved and its post type is on. If it still doesn\'t show, the theme may be hiding it: open the post while signed in. If the admin bar shows "Featured video not shown", it lists what to try.', 'rsfv' ),
 				'fix_url' => (string) get_permalink( $post ),
 			)
 		);
