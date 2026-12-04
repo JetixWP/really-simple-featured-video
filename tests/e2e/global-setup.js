@@ -10,7 +10,25 @@ const { wp, shell } = require( './wp' );
 module.exports = async ( config ) => {
 	const { baseURL, storageState } = config.projects[ 0 ].use;
 
-	wp( [ 'plugin', 'activate', 'woocommerce', 'really-simple-featured-video' ] );
+	// Freemius (in RSFV) redirects once after an activation, on admin_init. WP-CLI's plugin
+	// commands run admin_init, so the next one exits early, with code 0, and does nothing.
+	// "plugin list" takes that exit; "is-active" throws until both plugins really are active.
+	let active = false;
+	for ( let attempt = 0; attempt < 3 && ! active; attempt++ ) {
+		wp( [ 'plugin', 'list', '--field=name' ] );
+		wp( [ 'plugin', 'activate', 'woocommerce', 'really-simple-featured-video' ] );
+		wp( [ 'plugin', 'list', '--field=name' ] );
+		try {
+			wp( [ 'plugin', 'is-active', 'woocommerce' ] );
+			wp( [ 'plugin', 'is-active', 'really-simple-featured-video' ] );
+			active = true;
+		} catch ( e ) {
+			// Try again.
+		}
+	}
+	if ( ! active ) {
+		throw new Error( 'WooCommerce and RSFV could not be activated.' );
+	}
 	wp( [ 'eval-file', 'wp-content/plugins/really-simple-featured-video/tests/e2e/seed.php' ] );
 
 	// Fresh state for the upgrade card and the PHP log.

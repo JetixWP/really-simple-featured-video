@@ -93,6 +93,9 @@ $rsfv_blue  = rsfv_e2e_media( 'rsfv-blue.jpg' );
 $rsfv_green = rsfv_e2e_media( 'rsfv-green.jpg' );
 
 // Products.
+if ( ! class_exists( 'WC_Product_Simple' ) ) {
+	WP_CLI::error( 'WooCommerce is not active, so there are no products to test.' );
+}
 if ( class_exists( 'WC_Product_Simple' ) ) {
 	$rsfv_products = array(
 		'rsfv-self-hosted-product' => array( 'RSFV Self Hosted Product', 'self', $rsfv_video ),

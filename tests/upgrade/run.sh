@@ -38,11 +38,32 @@ wp() {
 	rm -f "$log"
 }
 
+# Freemius (in RSFV) redirects once after an activation, on admin_init. WP-CLI's plugin and
+# theme commands run admin_init, so the first one after an activation exits early with code 0
+# and does nothing. Let a harmless command take that exit.
+settle() {
+	wp plugin list --field=name >/dev/null || true
+}
+
+# Fail loudly if a plugin is not in the state the test needs.
+must_be_active() {
+	wp plugin is-active "$1" || { echo "✘ $1 is not active" >&2; exit 1; }
+}
+
+switch_theme() {
+	wp theme activate "$1" >/dev/null
+	if [ "$(wp option get stylesheet)" != "$1" ]; then
+		wp theme activate "$1" >/dev/null
+		[ "$(wp option get stylesheet)" = "$1" ] || { echo "✘ could not switch to $1" >&2; exit 1; }
+	fi
+}
+
 restore() {
 	npx wp-env run cli bash -c 'rm -f wp-content/mu-plugins/rsfv-upgrade-stable-output.php' >/dev/null 2>&1 || true
 	wp plugin deactivate rsfv-old >/dev/null || true
 	wp plugin delete rsfv-old >/dev/null || true
 	wp plugin activate really-simple-featured-video >/dev/null || true
+	settle
 }
 trap restore EXIT
 
@@ -59,18 +80,23 @@ mv "$CACHE/pack/really-simple-featured-video" "$CACHE/pack/rsfv-old"
 
 echo "› Installing $FROM with fresh settings"
 npx wp-env run cli bash -c "mkdir -p wp-content/mu-plugins && cp $IN_ENV/tests/upgrade/mu-stable-output.php wp-content/mu-plugins/rsfv-upgrade-stable-output.php" >/dev/null 2>&1
+settle
 wp plugin deactivate really-simple-featured-video >/dev/null || true
 wp option delete rsfv_options >/dev/null || true
 wp option delete rsfv_db_version >/dev/null || true
 wp plugin install "$IN_ENV/$CACHE/rsfv-old.zip" --force --activate >/dev/null
+settle
 wp plugin activate woocommerce >/dev/null
+settle
+must_be_active rsfv-old
+must_be_active woocommerce
 wp eval '\RSFV\Plugin::get_instance()->self_updater->init();' >/dev/null
 wp eval-file "$IN_ENV/tests/e2e/seed.php" >/dev/null
 wp rewrite flush >/dev/null
 
 echo "› Making every theme's image sizes up front"
 for theme in ${THEMES//,/ }; do
-	wp theme activate "$theme" >/dev/null
+	switch_theme "$theme"
 	wp media regenerate --only-missing --yes >/dev/null
 done
 
@@ -78,7 +104,7 @@ capture() {
 	local label="$1"
 	local theme page file
 	for theme in ${THEMES//,/ }; do
-		wp theme activate "$theme" >/dev/null
+		switch_theme "$theme"
 		mkdir -p "$OUT/$label/$theme"
 		for page in $PAGES; do
 			file="$OUT/$label/$theme/${page//\//-}.html"
@@ -114,6 +140,10 @@ capture before-again
 echo "› Switching to this branch"
 wp plugin deactivate rsfv-old >/dev/null
 wp plugin activate really-simple-featured-video >/dev/null
+settle
+must_be_active really-simple-featured-video
+must_be_active woocommerce
+if wp plugin is-active rsfv-old; then echo "✘ rsfv-old is still active" >&2; exit 1; fi
 wp eval '\RSFV\Plugin::get_instance()->self_updater->init();' >/dev/null
 
 echo "› Capturing this branch"
