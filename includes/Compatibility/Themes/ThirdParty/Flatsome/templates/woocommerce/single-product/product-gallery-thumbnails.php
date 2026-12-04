@@ -101,13 +101,17 @@ if ( $attachment_ids || $render_without_attachments || $has_video_thumbnail ) {
 		$total_product_thumbnails = count( $product->get_gallery_image_ids() );
 		$display_html             = '';
 
-		if ( $has_video_thumbnail ) {
+		// Video position (2.0.0). Unset means first, as before.
+		$has_order_change = $options->has( 'global-woo-video-order' );
+		$order            = $options->get( 'global-woo-video-order', 'first' );
+
+		if ( $has_video_thumbnail && ( ! $has_order_change || 'first' === $order ) ) {
 			echo $video_html; // phpcs:ignore;
 		}
 
 		if ( $post_thumbnail ) :
 			?>
-			<div class="col is-nav-selected first">
+			<div class="col is-nav-selected <?php echo ( ! $has_order_change || 'first' !== $order ) ? 'first' : ''; ?>">
 			<a>
 				<?php
 				$image_id  = get_post_thumbnail_id( $post->ID );
@@ -121,6 +125,10 @@ if ( $attachment_ids || $render_without_attachments || $has_video_thumbnail ) {
 			</div>
 			<?php
 		endif;
+
+		if ( $has_order_change && 'second' === $order && $has_video_thumbnail ) {
+			echo $video_html; // phpcs:ignore;
+		}
 
 		foreach ( $attachment_ids as $attachment_id ) {
 
@@ -138,6 +146,10 @@ if ( $attachment_ids || $render_without_attachments || $has_video_thumbnail ) {
 			echo apply_filters( 'woocommerce_single_product_image_thumbnail_html', sprintf( '<div class="col"><a>%s</a></div>', $image ), $attachment_id, $post->ID, $image_class );
 
 			++$loop;
+		}
+
+		if ( $has_order_change && 'last' === $order && $has_video_thumbnail ) {
+			echo $video_html; // phpcs:ignore;
 		}
 		?>
 	</div>

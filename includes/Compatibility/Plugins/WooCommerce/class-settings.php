@@ -8,6 +8,8 @@
 namespace RSFV\Compatibility\Plugins\WooCommerce;
 
 use RSFV\Plugin;
+use RSFV\Pro_Gate;
+use RSFV\Product_Video\Position;
 use RSFV\Settings\Settings_Page;
 use RSFV\Settings\Admin_Settings;
 
@@ -79,37 +81,52 @@ class Settings extends Settings_Page {
 				),
 			);
 
+			if ( Pro_Gate::free_owns_layout() ) {
+				$position_desc = __( 'Where the video sits in the product gallery on single product pages. You can change it per product in the Featured Video box.', 'rsfv' );
+				$engine        = Position::engine_without_position();
+
+				if ( $engine ) {
+					$position_desc .= ' ' . Position::engine_note( $engine );
+				}
+
+				$settings = array_merge(
+					$settings,
+					array(
+						array(
+							'type' => 'title',
+							'id'   => 'rsfv_woo_video_position',
+						),
+						array(
+							'title'   => __( 'Video position in product gallery', 'rsfv' ),
+							'desc'    => $position_desc,
+							'id'      => Position::OPTION,
+							'default' => 'first',
+							'type'    => 'select',
+							'options' => array(
+								'first'  => __( 'First (default)', 'rsfv' ),
+								'second' => __( 'Second, after the main image', 'rsfv' ),
+								'last'   => __( 'Last', 'rsfv' ),
+							),
+						),
+						array(
+							'type' => 'sectionend',
+							'id'   => 'rsfv_woo_video_position',
+						),
+					)
+				);
+			}
+
 			if ( ! Plugin::get_instance()->has_pro_active() ) {
 				$settings = array_merge(
 					$settings,
 					array(
 						array(
 							'type' => 'title',
-							'id'   => 'rsfv_pro_woocommerce',
-						),
-						array(
-							'title'   => __( 'Featured Video Order', 'rsfv' ),
-							'desc'    => __( 'Set video order on single product page/gallery, available in the Pro version.', 'rsfv' ),
-							'id'      => 'promo-global-woo-video-order',
-							'default' => 'first',
-							'type'    => 'promo-select',
-							'options' => array(
-								'first'  => __( 'First (Default)', 'rsfv' ),
-								'second' => __( 'Second', 'rsfv' ),
-								'last'   => __( 'Last', 'rsfv' ),
-							),
-						),
-						array(
-							'type' => 'sectionend',
-							'id'   => 'rsfv_pro_woocommerce',
-						),
-						array(
-							'type' => 'title',
 							'id'   => 'rsfv_pro_change_default_gallery_thumb',
 						),
 						array(
 							'title'   => __( 'Default Gallery Thumb', 'rsfv' ),
-							'desc'    => __( 'Set default product gallery thumb on single product page.', 'rsfv' ),
+							'desc'    => __( 'Use your own image as the video\'s thumbnail in the product gallery. Available in RSFV PRO.', 'rsfv' ),
 							'id'      => 'promo-default-woo-gallery-video-thumb',
 							'default' => RSFV_PLUGIN_URL . 'assets/images/video_frame.png',
 							'type'    => 'promo-media-image',
