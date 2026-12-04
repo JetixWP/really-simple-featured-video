@@ -8,7 +8,7 @@ Tags: product video, woocommerce, featured video, video gallery, video
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add featured video & product video to WooCommerce product gallery, posts & pages. Product video gallery for WooCommerce.
+Add featured video & product video to WooCommerce product gallery, posts & pages. Embed videos to WooCommerce product video gallery, posts & pages.
 
 == Description ==
 
