@@ -301,6 +301,7 @@ if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Product_Simple' ) ) {
 		if ( $rsfv_demo_cat ) {
 			$rsfv_demo_product->set_category_ids( array( $rsfv_demo_cat ) );
 		}
+		$rsfv_demo_main_image = $rsfv_demo_image_ids ? $rsfv_demo_image_ids[0] : 0;
 		if ( $rsfv_demo_image_ids ) {
 			$rsfv_demo_product->set_image_id( array_shift( $rsfv_demo_image_ids ) );
 			$rsfv_demo_product->set_gallery_image_ids( $rsfv_demo_image_ids );
@@ -326,7 +327,15 @@ if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Product_Simple' ) ) {
 		if ( 'self' === $rsfv_demo_data['source'] ) {
 			$rsfv_demo_set_video( $rsfv_demo_id, 'self', $rsfv_demo_videos[ $rsfv_demo_data['video'] ] );
 		} else {
-			$rsfv_demo_set_video( $rsfv_demo_id, 'embed', array( 'embed' => $rsfv_demo_data['embed'] ) );
+			// The product photo doubles as the click-to-load poster: Playground can't download YouTube or Vimeo thumbnails.
+			$rsfv_demo_set_video(
+				$rsfv_demo_id,
+				'embed',
+				array(
+					'embed'  => $rsfv_demo_data['embed'],
+					'poster' => $rsfv_demo_main_image,
+				)
+			);
 		}
 
 		$rsfv_demo_result['products'][ $rsfv_demo_data['slug'] ] = $rsfv_demo_id;
@@ -420,7 +429,15 @@ foreach ( $rsfv_demo_posts as $rsfv_demo_data ) {
 			)
 		);
 	} else {
-		$rsfv_demo_set_video( $rsfv_demo_id, 'embed', array( 'embed' => $rsfv_demo_data['embed'] ) );
+		// Same for posts: the featured image is the click-to-load poster.
+		$rsfv_demo_set_video(
+			$rsfv_demo_id,
+			'embed',
+			array(
+				'embed'  => $rsfv_demo_data['embed'],
+				'poster' => $rsfv_demo_thumb,
+			)
+		);
 	}
 
 	$rsfv_demo_result['posts'][ $rsfv_demo_data['slug'] ] = $rsfv_demo_id;
