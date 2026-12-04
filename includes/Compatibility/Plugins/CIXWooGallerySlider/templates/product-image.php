@@ -8,7 +8,6 @@
  */
 
 use RSFV\Options;
-use RSFV\Product_Video\Position;
 use RSFV\FrontEnd as RSFV_FrontEnd;
 use RSFV\Compatibility\Plugins\WooCommerce\Compatibility as WooCommerceCompatibility;
 use function RSFV\Settings\get_post_types;
@@ -184,11 +183,12 @@ do_action( 'wpgs_before_image_gallery' );
 
 		}
 
-		$rsfv_thumbs     = array();
-		$rsfv_show_first = apply_filters( 'wpgs_show_featured_image_in_gallery', true );
+		if ( $has_video_thumbnail ) {
+			echo $video_html; // phpcs:ignore;
+		}
 
-		if ( $rsfv_show_first ) {
-			$rsfv_thumbs[] = '<div>' . $image . '</div>';
+		if ( apply_filters( 'wpgs_show_featured_image_in_gallery', true ) ) {
+			echo '<div>' . $image . '</div>'; // phpcs:ignore.
 		}
 
 		foreach ( $attachment_ids as $attachment_id ) {
@@ -200,15 +200,8 @@ do_action( 'wpgs_before_image_gallery' );
 					'alt' => trim( wp_strip_all_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) ),
 				)
 			);
-			$rsfv_thumbs[]   = '<div>' . $thumbnail_image . '</div>';
+			echo '<div>' . $thumbnail_image . '</div>'; // phpcs:ignore.
 		}
-
-		// Same place as in the main slider, which RSFV fills through WooCommerce's slide filter.
-		if ( $has_video_thumbnail && '' !== $video_html ) {
-			array_splice( $rsfv_thumbs, Position::slot( $rsfv_show_first ? 1 : 0, count( $attachment_ids ) ), 0, array( $video_html ) );
-		}
-
-		echo implode( '', $rsfv_thumbs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core image markup and RSFV's own video markup.
 
 		echo '</div>';
 	} elseif ( $has_video_thumbnail ) {
@@ -226,10 +219,14 @@ do_action( 'wpgs_before_image_gallery' );
 			) . '</div>';
 		}
 
-		$rsfv_video_thumb = '<div class="wpgs-thumb-main-image">' . $video_html . '</div>';
-		$rsfv_nav         = 0 === Position::slot( '' !== $image ? 1 : 0, 0 ) ? $rsfv_video_thumb . $image : $image . $rsfv_video_thumb;
-
-		echo '<div class="wpgs-nav">' . $rsfv_nav . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core image markup and RSFV's own video markup.
+		?>
+		<div class="wpgs-nav">
+			<div class="wpgs-thumb-main-image">
+            <?php echo $video_html; // phpcs:ignore; ?>
+			</div>
+			<?php echo $image; // phpcs:ignore; ?>
+		</div>
+		<?php
 	}
 	do_action( 'wpgs_after_image_gallery' );
 
