@@ -59,7 +59,7 @@ jobs:
           base="origin/${{ github.base_ref }}"
           files=$(git diff --name-only --diff-filter=AM "$base"...HEAD -- '*.php' | grep -v -e '^vendor/' -e '^freemius/' -e '\.asset\.php$' || true)
           if [ -n "$files" ]; then
-            echo "$files" | xargs tests/vendor/bin/phpcs-changed --git --git-base "$base" --standard=phpcs.xml.dist
+            echo "$files" | xargs tests/vendor/bin/phpcs-changed --git --git-base "$base" --phpcs-path tests/vendor/bin/phpcs --standard=phpcs.xml.dist
           fi
 
   phpunit:
@@ -109,6 +109,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Pin the newest stable WooCommerce
+        # woocommerce.zip without a version can be a beta.
+        run: |
+          jq -n --arg woo '${{ fromJSON(needs.versions.outputs.woo)[0].zip }}' '{plugins: [".", $woo]}' > .wp-env.override.json
+          cat .wp-env.override.json
       - run: npx wp-env start
       - run: npm run test:e2e
         env:
@@ -124,6 +129,7 @@ jobs:
 
   upgrade:
     name: Upgrade from the WordPress.org release
+    needs: versions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -132,6 +138,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Pin the newest stable WooCommerce
+        # woocommerce.zip without a version can be a beta.
+        run: |
+          jq -n --arg woo '${{ fromJSON(needs.versions.outputs.woo)[0].zip }}' '{plugins: [".", $woo]}' > .wp-env.override.json
+          cat .wp-env.override.json
       - run: npx wp-env start
       - run: npm run test:upgrade
       - if: always()
