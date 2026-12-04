@@ -25,20 +25,13 @@ Add a video from your Media Library (MP4 and other files your site accepts), or 
 3. Upload or pick a video from your Media Library, or paste a video link. You can also set a poster image for self-hosted videos.
 4. Update the product.
 
-The video now shows as the first slide of the product gallery, and your product image and gallery images stay after it. To show it second or last instead, see the next section. On the Shop and category pages, the video shows in place of the product image. To keep images there, turn off **Show videos at Shop/Category pages** under JetixWP > Featured Video > WooCommerce.
+The video now shows as the first slide of the product gallery, and your product image and gallery images stay after it. RSFV PRO can show it second or last instead; see the next section. On the Shop and category pages, the video shows in place of the product image. To keep images there, turn off **Show videos at Shop/Category pages** under JetixWP > Featured Video > WooCommerce.
 
 To add videos to many products at once, open JetixWP > Video Tools and use **Bulk upload**: add rows by hand, or import a CSV or TXT file.
 
 = Video as the second gallery image =
 
-Want your main product image first and the video right after it? Pick where the video sits in the product gallery: **first**, **second** or **last**. It's free.
-
-* **For the whole shop:** JetixWP > Featured Video > WooCommerce > **Video position in product gallery**.
-* **For one product:** in the product's **Featured Video** box, set **Position in product gallery**. "Store default" follows the shop setting.
-
-If a product has no gallery images, "second" and "last" both put the video right after the main product image.
-
-Since 2.1.0 this also works with Electro, Woostify and Product Gallery Slider by Codeixer (in its main slider; its thumbnail strip has no video thumbnail). Blocksy still always shows the video first. The setting tells you when that applies.
+In the free plugin the video is the first slide of the product gallery, and your product images follow it. To show your main product image first and the video second or last, use the **Featured Video Order** setting in RSFV PRO, under JetixWP > Featured Video > WooCommerce.
 
 = Featured video instead of featured image =
 
@@ -96,7 +89,6 @@ RSFV PRO adds engines for more premium themes: Avada, OceanWP, Jupiter X, Uncode
 = Features =
 
 * **WooCommerce product video** - The video goes into the product gallery on single product pages and in place of the product image on Shop and category pages.
-* **Video position** - First, second or last in the product gallery, for the whole shop or per product.
 * **Aspect ratio presets** - 16:9, 9:16 vertical, 1:1 square, 4:3 and 3:2 sitewide, or Natural to let self-hosted videos keep their own shape.
 * **Variation images** - Picking a variation shows its image, and the video stays in the gallery.
 * **"Not shown" check for editors** - If your theme doesn't show a featured video, logged-in editors get a note in the admin bar with what to try. Visitors see nothing.
@@ -154,6 +146,7 @@ Send feedback or a feature request at [github.com/JetixWP/really-simple-featured
 
 RSFV PRO adds these features on top of the free plugin:
 
+* **Featured Video Order** - Put the video first, second or last in the WooCommerce product gallery.
 * **Video Studio PRO** - 20 more templates for shops, blogs, food, real estate, courses, events, local businesses and portfolios, vertical and 4K sizes, music, a brand kit, every Google Font, big uploads past your host's limit, and videos for many entries at once.
 * **Extended Video Analytics** - Longer history, watch time, completion and CSV export.
 * **Custom aspect ratio** - Any ratio you need, such as 21/9 or 4/5, on top of the free presets.
@@ -195,7 +188,7 @@ Delta replaces your current theme, so it is best for a new site or a planned reb
 Faster embeds (click-to-load), consent mode, video schema and a Featured Video Plus importer. Click-to-load and consent mode stay off on your site until you turn them on under Global. Video schema is on; turn it off if another plugin already adds it.
 
 = 2.0.0 =
-Video position (first, second or last) and aspect ratio presets are now free. Your videos and settings stay as they are. Using RSFV PRO? Update it to 1.42.0 too; until then PRO keeps handling position and aspect ratio as before.
+Aspect ratio presets are now free, including 9:16 vertical and Natural, and picking a variation now shows its image. Your videos and settings stay as they are. Using RSFV PRO? Update it to 1.42.0 too. Video position stays in RSFV PRO.
 
 == Frequently Asked Questions ==
 
@@ -226,7 +219,7 @@ Then tell us your theme in the support forum, so we can look at adding an engine
 = What is "Featured video not shown" in my admin bar? =
 RSFV checks, in your browser after the page loads, whether the featured video of the post you're viewing is on the page. If it isn't, you see this note. Only users who can edit that post see it; visitors don't, and nothing is sent anywhere. The note shows your theme and the theme engine in use, and links to the steps that fix it: try another engine, check the post type and display settings, clear caches, or place the video with the Featured Video block or `[rsfv]`.
 
-Two other notes can show in the same place. **Featured video off for** a post type means the post has a video, but that post type is off under JetixWP > Featured Video > General > Enable Post Types Support. **Video position not applied** means your store's video position is second or last, but your theme's engine always shows the video first.
+One other note can show in the same place: **Featured video off for** a post type means the post has a video, but that post type is off under JetixWP > Featured Video > General > Enable Post Types Support.
 
 = Which themes and page builders are supported? =
 Free engines: Twenty Twenty to Twenty Twenty-Five, Storefront, Astra, Kadence, GeneratePress, Neve, Hestia, Go, Ollie, Flatsome, Divi, The7, Savoy, Electro and Woostify.
@@ -250,10 +243,10 @@ Yes. Under JetixWP > Featured Video > Global > Video Aspect Ratio, pick 9:16 for
 The gallery shows that variation's image, and the video stays in its own slide, so shoppers can still play it.
 
 = Can I show the video second in the product gallery, after the main image? =
-Yes, for free since 2.0.0. Go to JetixWP > Featured Video > WooCommerce > Video position in product gallery and pick First, Second or Last. To set one product differently, use **Position in product gallery** in that product's Featured Video box.
+In the free plugin the video is the first slide and your product images follow it. The Featured Video Order setting in RSFV PRO puts it first, second or last.
 
 = Does the video replace my product images? =
-No. On the single product page the video is added to the gallery (first by default, or second or last if you choose), and your product image and gallery images stay. On Shop and category pages the video shows in place of the product image. You can turn that off under JetixWP > Featured Video > WooCommerce.
+No. On the single product page the video is added as the first slide, and your product image and gallery images stay after it. On Shop and category pages the video shows in place of the product image. You can turn that off under JetixWP > Featured Video > WooCommerce.
 
 = Will a video slow down my shop? =
 Self-hosted videos load only their size, duration and first frame until someone plays them, unless autoplay is on. Embedded videos load the player of the video site (YouTube, Vimeo and others), unless click-to-load is on: then only a poster loads until someone clicks. On busy archive pages, you can turn off videos for Shop/Category pages or blog archives in the settings.
@@ -268,7 +261,7 @@ Yes, with consent plugins that support the WP Consent API. On sites that update 
 RSFV adds the video schema Google reads. Whether Google shows a video result is up to Google, and it often skips videos on product pages.
 
 = Does updating change how videos look on my site? =
-Updates keep your existing videos and settings. Version 2.0.0 makes video position and aspect ratio presets free, but doesn't change them: the video stays where it is and keeps its current shape until you pick something else. If you use RSFV PRO, your order and aspect ratio settings carry over as they are. One exception: on the Blocksy theme with RSFV PRO 1.42.0, a video set to second or last now shows first, inside the gallery, and the position setting tells you why. Version 2.1.0 adds click-to-load and consent mode, which stay off on sites that update until you turn them on. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
+Updates keep your existing videos and settings. Version 2.0.0 makes the aspect ratio presets free, but doesn't change them: your videos keep their current shape until you pick something else. If you use RSFV PRO, your video order and aspect ratio settings carry over as they are. Version 2.1.0 adds click-to-load and consent mode, which stay off on sites that update until you turn them on. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
 
 = Which video sites can I embed from? =
 YouTube (including Shorts), Vimeo (including unlisted links), Dailymotion, PeerTube (any instance), Bunny Stream, Wistia and Loom. Paste the link you copy from the video page or its share button. Autoplay, loop, mute and controls follow your settings where the site supports them. Loom always shows its own controls. Autoplay on hover works with self hosted videos and YouTube, Vimeo and Dailymotion embeds.
@@ -329,26 +322,22 @@ Video Studio uses these libraries and fonts:
 * New: Consent mode. With a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent, with a Load video button for one video. On for new sites. Existing sites can turn it on under Global > Wait for cookie consent
 * New: VideoObject structured data for featured videos on single posts, pages and products. Skipped when Yoast Video SEO or Rank Math PRO already adds video schema
 * New: Import featured videos from Featured Video Plus in Video Tools, with a check first and an undo that keeps posts you changed since
-* New: Video position (first, second, last) now works with Electro, Woostify and Product Gallery Slider by Codeixer
 * Improvement: New sites start with the Natural aspect ratio, so self-hosted videos keep their own shape. Existing sites keep their setting
 * Improvement: Posters for embedded videos are saved on your site, so visitors' browsers don't contact the video site before they play
 * Fix: Product titles under embedded videos on Shop pages now line up with the others
 * Fix: Product thumbnails that RSFV outputs keep WordPress's decoding="async" attribute
-* Dev: Tests for click-to-load, consent, schema, the importer and theme engine positions
+* Dev: Tests for click-to-load, consent, schema and the importer
 
 = 2.0.0 =
-* New: Pick where the video sits in the WooCommerce product gallery: first, second or last. Set it for the whole shop under WooCommerce > Video position in product gallery, or per product in the Featured Video box. This was a PRO feature and is now free
 * New: Aspect ratio presets 16:9, 9:16, 1:1, 4:3 and 3:2 under Global > Video Aspect Ratio. This was a PRO feature and is now free. The setting starts at Default (16:9), the box RSFV has always used, so nothing changes until you pick a ratio
 * New: Natural aspect ratio. Self-hosted videos keep their own shape on product pages and posts. Embedded videos and Shop cards stay 16:9
 * New: When a post or product has a featured video that your theme doesn't show, users who can edit it see "Featured video not shown" in the admin bar, with the theme engine in use and what to try. Visitors see nothing, and nothing is sent anywhere
 * Fix: Picking a variation now shows the variation's image in the gallery. Before, it replaced the video's thumbnail and the main image didn't change
 * Fix: Bulk upload status text and discarded rows are easier to read
 * Improvement: The plugin name now matches the plugin page: Featured Video & Product Video for WooCommerce, Posts & Pages (RSFV)
-* Improvement: The Upgrade tab and PRO card no longer list video position and aspect presets as PRO
-* Compatibility: With RSFV PRO 1.41.0 or older, PRO keeps handling video position and aspect ratio exactly as before. With RSFV PRO 1.42.0, the free plugin does it, using the same settings. No setting is moved or lost in either order of updates
-* Compatibility: Woostify and Blocksy still show the video first, and so do Electro and Product Gallery Slider by Codeixer without RSFV PRO; the position setting says so
-* Change: On the Blocksy theme with RSFV PRO 1.42.0, a video set to second or last now shows first, inside the gallery, with a note in the position setting. Before, it showed after the gallery
-* Dev: Tests for video position, aspect presets, the free and PRO version check, the variation image and the admin-bar check
+* Improvement: The Upgrade tab and PRO card no longer list the aspect presets as PRO
+* Compatibility: With RSFV PRO 1.41.0 or older, PRO keeps handling aspect ratio exactly as before. With RSFV PRO 1.42.0, the free plugin handles the preset ratios, using the same setting. Video order stays in RSFV PRO and works as before. No setting is moved or lost in either order of updates
+* Dev: Tests for aspect presets, the free and PRO version check, the variation image and the admin-bar check
 
 = 1.6.0 =
 * Improvement: New plugin name and readme, written around the questions people ask about product video for WooCommerce
