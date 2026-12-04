@@ -238,6 +238,11 @@ class Position {
 	 * @return string
 	 */
 	public function reorder( $html, $video_html, $counter, $product ) {
+		// Engines that can't place the video elsewhere keep it first, as before 2.0.0.
+		if ( '' !== self::engine_without_position() ) {
+			return 0 === $counter ? $video_html . $html : $html;
+		}
+
 		$options = Options::get_instance();
 
 		$has_order_change = $options->has( self::OPTION );
@@ -280,6 +285,12 @@ class Position {
 	public static function engine_without_position() {
 		$options = Options::get_instance();
 		$active  = (string) $options->get( 'active-theme-engine', '' );
+
+		// Blocksy builds its own gallery and calls WooCommerce's slide filter for the main
+		// image only, so "second" lands outside the slider and "last" never shows.
+		if ( 'blocksy' === get_template() && in_array( $active, array( '', 'default' ), true ) ) {
+			return 'Blocksy';
+		}
 
 		foreach ( self::ENGINES_WITHOUT_POSITION as $engine_id => $free_class ) {
 			if ( ! class_exists( $free_class, false ) ) {

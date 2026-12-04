@@ -170,6 +170,7 @@ final class Plugin {
 
 		if ( class_exists( 'WooCommerce' ) ) {
 			\RSFV\Product_Video\Position::get_instance();
+			\RSFV\Product_Video\Variation_Images::get_instance();
 		}
 
 		// Updates.
@@ -222,6 +223,7 @@ final class Plugin {
 		// Product video: gallery position and aspect presets.
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-position.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-aspect-ratio.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-variation-images.php';
 
 		// Plugin compatibility.
 		require_once RSFV_PLUGIN_DIR . 'includes/Compatibility/Plugins/class-base-compatibility.php';

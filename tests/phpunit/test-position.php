@@ -250,6 +250,22 @@ class Test_RSFV_Position extends RSFV_TestCase {
 		$this->assertTrue( current_user_can( 'edit_post_meta', $product->get_id(), Position::META ) );
 	}
 
+	public function test_blocksy_keeps_the_video_first_and_says_why() {
+		$blocksy = static function () {
+			return 'blocksy';
+		};
+		add_filter( 'template', $blocksy );
+
+		$this->assertSame( 'Blocksy', Position::engine_without_position() );
+		foreach ( array( 'second', 'last' ) as $order ) {
+			Options::get_instance()->set( Position::OPTION, $order );
+			$this->assertSame( 'V I0 I1 I2', $this->gallery_order( $this->product( 2 ) ), $order );
+		}
+
+		remove_filter( 'template', $blocksy );
+		$this->assertSame( '', Position::engine_without_position() );
+	}
+
 	public function test_store_default_label_in_the_box_ignores_the_product_value() {
 		Options::get_instance()->set( Position::OPTION, 'second' );
 		$product = $this->product( 1 );
