@@ -165,12 +165,11 @@ final class Plugin {
 		$this->plugin_provider = Plugin_Provider::get_instance();
 		$this->theme_provider  = Theme_Provider::get_instance();
 
-		// Product video. Free or an older RSFV PRO handles these, never both (see Pro_Gate).
+		// Product video. Free or an older RSFV PRO prints the aspect presets, never both (see Pro_Gate).
 		\RSFV\Product_Video\Aspect_Ratio::get_instance();
 		Diagnostics::get_instance();
 
 		if ( class_exists( 'WooCommerce' ) ) {
-			\RSFV\Product_Video\Position::get_instance();
 			\RSFV\Product_Video\Variation_Images::get_instance();
 		}
 
@@ -221,8 +220,7 @@ final class Plugin {
 		require_once RSFV_PLUGIN_DIR . 'includes/Blocks/class-featured-video.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-frontend.php';
 
-		// Product video: gallery position and aspect presets.
-		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-position.php';
+		// Product video: aspect presets and variation images.
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-aspect-ratio.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-variation-images.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-diagnostics.php';

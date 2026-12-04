@@ -9,15 +9,13 @@ namespace RSFV;
 
 defined( 'ABSPATH' ) || exit;
 
-use RSFV\Product_Video\Position;
 use function RSFV\Settings\get_post_types;
 
 /**
  * Tells editors, on the front end, when a post's featured video isn't on the page.
  *
- * Three cases, one admin-bar item:
+ * Two cases, one admin-bar item:
  * - post type off: the post has a video, but its post type is off in Settings (server-side, shown at once);
- * - position not applied: the theme engine always shows the product video first (server-side);
  * - not shown: the page finished loading without the video (checked in the browser, hidden until then).
  *
  * Nothing is stored and nothing is sent anywhere. Visitors get no markup and no script.
@@ -101,7 +99,7 @@ class Diagnostics {
 	/**
 	 * The case to report on this page, or null.
 	 *
-	 * @return array|null { type: post_type_off|position|not_shown, post: WP_Post }
+	 * @return array|null { type: post_type_off|not_shown, post: WP_Post }
 	 */
 	public function get_case() {
 		if ( false === $this->case ) {
@@ -152,18 +150,7 @@ class Diagnostics {
 
 		$options = Options::get_instance();
 
-		if ( 'product' === $post->post_type ) {
-			if ( class_exists( Position::class ) && Pro_Gate::free_owns_layout() && '' !== Position::engine_without_position() ) {
-				$order = $options->has( Position::OPTION ) ? (string) $options->get( Position::OPTION ) : 'first';
-
-				if ( 'first' !== $order ) {
-					return array(
-						'type' => 'position',
-						'post' => $post,
-					);
-				}
-			}
-		} elseif ( is_single() && $options->has( 'blog_single_visibility' ) && ! $options->get( 'blog_single_visibility' ) ) {
+		if ( 'product' !== $post->post_type && is_single() && $options->has( 'blog_single_visibility' ) && ! $options->get( 'blog_single_visibility' ) ) {
 			// The merchant turned off videos on single posts; that's a choice, not a fault.
 			return null;
 		}
@@ -254,24 +241,6 @@ class Diagnostics {
 				sprintf( __( 'Turn on %s in Settings →', 'rsfv' ), $plural ),
 				self::settings_url( 'general' )
 			);
-			return;
-		}
-
-		if ( 'position' === $case['type'] ) {
-			$wp_admin_bar->add_node(
-				array(
-					'id'    => self::NODE,
-					'title' => $icon . '<span class="ab-label">' . esc_html__( 'Video position not applied', 'rsfv' ) . '</span>',
-					'href'  => false,
-					'meta'  => array(
-						'class'    => 'rsfv-diag',
-						'tabindex' => 0, // No link, so core prints a div: let keyboard users reach the dropdown.
-					),
-				)
-			);
-			$this->add_text( $wp_admin_bar, 'header', __( 'Your gallery always shows the video first', 'rsfv' ), 'rsfv-diag-header' );
-			$this->add_text( $wp_admin_bar, 'meta', $meta, 'rsfv-diag-meta' );
-			$this->add_link( $wp_admin_bar, 'forum', __( 'Ask on the support forum', 'rsfv' ), self::FORUM_URL );
 			return;
 		}
 

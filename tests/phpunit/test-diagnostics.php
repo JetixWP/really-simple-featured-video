@@ -7,7 +7,6 @@
 
 use RSFV\Diagnostics;
 use RSFV\Options;
-use RSFV\Product_Video\Position;
 
 /**
  * Diagnostics tests.
@@ -46,7 +45,6 @@ class Test_RSFV_Diagnostics extends RSFV_TestCase {
 	public function tear_down() {
 		Options::get_instance()->delete( 'post_types' );
 		Options::get_instance()->delete( 'blog_single_visibility' );
-		Options::get_instance()->delete( Position::OPTION );
 		show_admin_bar( false );
 		parent::tear_down();
 	}
@@ -140,32 +138,5 @@ class Test_RSFV_Diagnostics extends RSFV_TestCase {
 		$this->assertStringContainsString( 'Featured video not shown', $node->title );
 		$this->assertStringContainsString( 'tab=help#rsfv-not-shown', $bar->get_node( Diagnostics::NODE . '-help' )->href );
 		$this->assertSame( Diagnostics::FORUM_URL, $bar->get_node( Diagnostics::NODE . '-forum' )->href );
-	}
-
-	public function test_position_case_when_the_engine_keeps_the_video_first() {
-		if ( ! class_exists( 'WC_Product_Simple' ) || defined( 'RSFV_PRO_VERSION' ) ) {
-			$this->markTestSkipped( 'Needs WooCommerce without PRO.' );
-		}
-
-		$editor  = self::factory()->user->create( array( 'role' => 'administrator' ) );
-		$product = new WC_Product_Simple();
-		$product->set_name( 'RSFV diag product' );
-		$product->set_status( 'publish' );
-		$product->save();
-		update_post_meta( $product->get_id(), RSFV_META_KEY, self::factory()->attachment->create( array( 'post_mime_type' => 'video/mp4' ) ) );
-		Options::get_instance()->set( 'post_types', array( 'product' => true ) );
-		Options::get_instance()->set( Position::OPTION, 'last' );
-
-		$blocksy = static function () {
-			return 'blocksy';
-		};
-		add_filter( 'template', $blocksy );
-
-		$this->assertSame( 'position', $this->case_for( get_permalink( $product->get_id() ), $editor ) );
-
-		Options::get_instance()->set( Position::OPTION, 'first' );
-		$this->assertSame( 'not_shown', $this->case_for( get_permalink( $product->get_id() ), $editor ) );
-
-		remove_filter( 'template', $blocksy );
 	}
 }

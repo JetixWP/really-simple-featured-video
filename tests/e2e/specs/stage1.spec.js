@@ -1,5 +1,5 @@
 /**
- * 2.0.0, per theme: video position, variation image, aspect presets and the admin-bar check.
+ * 2.0.0, per theme: variation image, aspect presets, the admin-bar check, and no free reordering.
  *
  * @package RSFV
  */
@@ -15,9 +15,6 @@ const { expect } = base;
 test.describe.configure( { mode: 'serial' } );
 
 const visitor = { cookies: [], origins: [] };
-
-// Themes whose gallery always shows the video first (the setting says so).
-const FIRST_ONLY = [ 'blocksy' ];
 
 /**
  * Set or delete one RSFV option.
@@ -92,15 +89,12 @@ test.afterAll( async () => {
 test.describe( 'as a visitor', () => {
 	test.use( { storageState: visitor } );
 
-	test( 'video position: first, second and last', async ( { page, theme } ) => {
-		const expected = FIRST_ONLY.includes( theme )
-			? { first: 'V red blue green', second: 'V red blue green', last: 'V red blue green' }
-			: { first: 'V red blue green', second: 'red V blue green', last: 'red blue green V' };
-
-		for ( const order of [ 'first', 'second', 'last' ] ) {
+	test( 'free never reorders the gallery: a saved PRO position is ignored without PRO', async ( { page } ) => {
+		// A shop that used PRO 1.41's position, then turned PRO off: the video stays first.
+		for ( const order of [ 'second', 'last' ] ) {
 			setOption( 'global-woo-video-order', order );
 			await page.goto( '/product/rsfv-self-hosted-product/' );
-			await expect.poll( () => galleryOrder( page ), { message: order } ).toBe( expected[ order ] );
+			await expect.poll( () => galleryOrder( page ), { message: order } ).toBe( 'V red blue green' );
 		}
 		setOption( 'global-woo-video-order', null );
 	} );
