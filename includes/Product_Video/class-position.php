@@ -51,6 +51,16 @@ class Position {
 	);
 
 	/**
+	 * Themes (template slug => name) whose galleries only RSFV PRO can reorder.
+	 * Without PRO, free keeps the video first there and says that position needs PRO.
+	 */
+	const THEMES_NEEDING_PRO = array(
+		'lay'    => 'Lay',
+		'avanam' => 'Avanam',
+		'uncode' => 'Uncode',
+	);
+
+	/**
 	 * Class instance.
 	 *
 	 * @var Position|null
@@ -333,6 +343,11 @@ class Position {
 			return 'Blocksy';
 		}
 
+		$theme = self::theme_needing_pro();
+		if ( '' !== $theme ) {
+			return $theme;
+		}
+
 		foreach ( self::ENGINES_WITHOUT_POSITION as $engine_id => $free_class ) {
 			if ( ! class_exists( $free_class, false ) ) {
 				continue;
@@ -355,12 +370,33 @@ class Position {
 	}
 
 	/**
+	 * Name of the active theme when only RSFV PRO can reorder its gallery and PRO isn't active, or ''.
+	 *
+	 * Detected by template slug, so child themes count too.
+	 *
+	 * @return string
+	 */
+	public static function theme_needing_pro() {
+		if ( null !== Pro_Gate::pro_version() ) {
+			return '';
+		}
+
+		$template = (string) get_template();
+
+		return isset( self::THEMES_NEEDING_PRO[ $template ] ) ? self::THEMES_NEEDING_PRO[ $template ] : '';
+	}
+
+	/**
 	 * Sentence for an engine that always shows the video first.
 	 *
 	 * @param string $engine Engine title.
 	 * @return string
 	 */
 	public static function engine_note( $engine ) {
+		if ( '' !== self::theme_needing_pro() ) {
+			return __( 'Video position needs RSFV PRO on this theme.', 'rsfv' );
+		}
+
 		return sprintf(
 			/* translators: %s: compatibility engine name, e.g. Electro. */
 			__( 'Your theme\'s engine (%s) always shows the video first, so the position setting doesn\'t apply to it.', 'rsfv' ),

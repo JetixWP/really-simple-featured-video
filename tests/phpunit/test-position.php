@@ -318,4 +318,45 @@ class Test_RSFV_Position extends RSFV_TestCase {
 		$this->assertSame( '', Position::engine_without_position() );
 		$this->assertSame( 4, Position::slot( 1, 3 ) );
 	}
+
+	public function test_lay_avanam_and_uncode_keep_the_video_first_and_say_position_needs_pro() {
+		if ( defined( 'RSFV_PRO_VERSION' ) ) {
+			$this->markTestSkipped( 'PRO is loaded.' );
+		}
+
+		$options = Options::get_instance();
+		foreach ( array(
+			'lay'    => 'Lay',
+			'avanam' => 'Avanam',
+			'uncode' => 'Uncode',
+		) as $slug => $name ) {
+			$template = static function () use ( $slug ) {
+				return $slug;
+			};
+			add_filter( 'template', $template );
+
+			$this->assertSame( $name, Position::theme_needing_pro(), $slug );
+			$this->assertSame( $name, Position::engine_without_position(), $slug );
+			$this->assertSame( 'Video position needs RSFV PRO on this theme.', Position::engine_note( $name ), $slug );
+			foreach ( array( 'second', 'last' ) as $order ) {
+				$options->set( Position::OPTION, $order );
+				$this->assertSame( 'V I0 I1 I2', $this->gallery_order( $this->product( 2 ) ), "$slug $order" );
+				$this->assertSame( 0, Position::slot( 1, 3 ), "$slug $order slot" );
+			}
+
+			remove_filter( 'template', $template );
+		}
+
+		$this->assertSame( '', Position::theme_needing_pro() );
+		$this->assertSame( '', Position::engine_without_position() );
+		$this->assertStringStartsWith( 'Your theme', Position::engine_note( 'Blocksy' ) );
+	}
+
+	public function test_themes_needing_pro_have_no_free_engine() {
+		$engines = \RSFV\Compatibility\Theme_Provider::get_instance()->get_theme_engines();
+		foreach ( array_keys( Position::THEMES_NEEDING_PRO ) as $slug ) {
+			$class = isset( $engines[ $slug ]['class'] ) ? $engines[ $slug ]['class'] : 'RSFV_Pro\\ (none registered)';
+			$this->assertStringStartsWith( 'RSFV_Pro\\', $class, "$slug engine comes only from PRO" );
+		}
+	}
 }
