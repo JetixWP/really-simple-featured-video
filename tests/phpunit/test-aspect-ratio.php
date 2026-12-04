@@ -34,19 +34,34 @@ class Test_RSFV_Aspect_Ratio extends RSFV_TestCase {
 		parent::tear_down();
 	}
 
-	public function test_free_default_is_natural_and_prints_nothing() {
-		$this->assertSame( 'natural', Aspect_Ratio::default_value() );
+	public function test_free_default_keeps_the_16_9_box_and_prints_nothing() {
+		$this->assertSame( 'default', Aspect_Ratio::default_value() );
 		$this->assertSame( '', Aspect_Ratio::active_preset() );
+		$this->assertFalse( Aspect_Ratio::is_natural() );
 		$this->assertSame( 'base', apply_filters( 'rsfv_generated_dynamic_css', 'base' ) );
 		$this->assertStringNotContainsString( '.woocommerce .rsfv-has-video', Aspect_Ratio::get_instance()->add_woo_css( '' ) );
 	}
 
-	public function test_natural_and_custom_print_nothing_without_pro() {
-		foreach ( array( 'natural', 'custom', 'nonsense' ) as $value ) {
+	public function test_default_natural_and_custom_print_no_preset_css_without_pro() {
+		foreach ( array( 'default', 'natural', 'custom', 'nonsense' ) as $value ) {
 			Options::get_instance()->set( Aspect_Ratio::OPTION, $value );
 			$this->assertSame( '', Aspect_Ratio::active_preset(), $value );
 			$this->assertSame( '', Aspect_Ratio::get_instance()->add_site_css( '' ), $value );
 		}
+	}
+
+	public function test_natural_lets_self_hosted_videos_keep_their_shape() {
+		Options::get_instance()->set( Aspect_Ratio::OPTION, 'natural' );
+		$this->assertTrue( Aspect_Ratio::is_natural() );
+
+		$css = Aspect_Ratio::natural_css();
+		$this->assertStringContainsString( 'video.rsfv-video{aspect-ratio:auto!important', $css );
+		$this->assertStringContainsString( 'ul.products li.product video.rsfv-video{aspect-ratio:16/9!important}', $css );
+		$this->assertStringNotContainsString( 'iframe', $css, 'Embeds keep 16:9.' );
+
+		Aspect_Ratio::get_instance()->enqueue_natural_css();
+		$this->assertTrue( wp_style_is( 'rsfv-natural', 'enqueued' ) );
+		wp_dequeue_style( 'rsfv-natural' );
 	}
 
 	public function test_each_preset_prints_its_ratio_for_posts_and_woo() {
@@ -73,9 +88,9 @@ class Test_RSFV_Aspect_Ratio extends RSFV_TestCase {
 		$this->assertSame( $pro_site_9_16, Aspect_Ratio::site_css( '9/16' ) );
 	}
 
-	public function test_select_offers_natural_and_the_five_presets() {
+	public function test_select_offers_default_natural_and_the_five_presets() {
 		$this->assertSame(
-			array( 'natural', 'sixteen-nine', 'nine-sixteen', 'one-one', 'four-three', 'three-two' ),
+			array( 'default', 'natural', 'sixteen-nine', 'nine-sixteen', 'one-one', 'four-three', 'three-two' ),
 			array_keys( Aspect_Ratio::select_options() )
 		);
 	}

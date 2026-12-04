@@ -15,9 +15,11 @@ use RSFV\Pro_Gate;
 /**
  * Sitewide aspect ratio, option `global-aspect-ratio` (shared with RSFV PRO).
  *
- * Free sites default to "natural": no aspect CSS, so nothing changes shape until
- * the merchant picks a ratio. With RSFV PRO 1.42+ active, an unset option means
- * 16:9, as PRO printed before. "custom" is PRO's: free prints nothing for it.
+ * Free sites default to "default": RSFV's existing 16:9 box and no extra CSS, so
+ * nothing changes shape until the merchant picks something. "natural" lets
+ * self-hosted videos keep their own shape. With RSFV PRO 1.42+ active, an unset
+ * option means 16:9, as PRO printed before. "custom" is PRO's: free prints nothing
+ * for it.
  */
 class Aspect_Ratio {
 	/**
@@ -54,6 +56,36 @@ class Aspect_Ratio {
 
 		add_filter( 'rsfv_generated_dynamic_css', array( $this, 'add_site_css' ) );
 		add_filter( 'rsfv_woo_generated_dynamic_css', array( $this, 'add_woo_css' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_natural_css' ), 20 );
+	}
+
+	/**
+	 * Natural: self-hosted videos keep their own shape.
+	 *
+	 * RSFV's theme engines and its WooCommerce CSS set 16/9 on every video. Natural lifts
+	 * that for self-hosted videos in galleries and posts. Embeds have no shape of
+	 * their own and Shop cards stay even, so both keep 16/9. The block keeps its own setting.
+	 *
+	 * @return void
+	 */
+	public function enqueue_natural_css() {
+		if ( ! self::is_natural() ) {
+			return;
+		}
+
+		wp_register_style( 'rsfv-natural', false, array(), RSFV_VERSION );
+		wp_enqueue_style( 'rsfv-natural' );
+		wp_add_inline_style( 'rsfv-natural', self::natural_css() );
+	}
+
+	/**
+	 * CSS for Natural.
+	 *
+	 * @return string
+	 */
+	public static function natural_css() {
+		return '.rsfv-has-video video.rsfv-video,.rsfv-shortcode-wrapper video.rsfv-video,.woocommerce-product-gallery__image video.rsfv-video{aspect-ratio:auto!important;height:auto}'
+			. '.woocommerce ul.products li.product video.rsfv-video{aspect-ratio:16/9!important}';
 	}
 
 	/**
@@ -78,7 +110,8 @@ class Aspect_Ratio {
 	 */
 	public static function select_options() {
 		return array(
-			'natural'      => __( 'Natural (theme default)', 'rsfv' ),
+			'default'      => __( 'Default (16:9)', 'rsfv' ),
+			'natural'      => __( 'Natural (video\'s own shape)', 'rsfv' ),
 			'sixteen-nine' => __( '16:9 widescreen', 'rsfv' ),
 			'nine-sixteen' => __( '9:16 vertical (Shorts, Reels)', 'rsfv' ),
 			'one-one'      => __( '1:1 square', 'rsfv' ),
@@ -88,16 +121,16 @@ class Aspect_Ratio {
 	}
 
 	/**
-	 * Default value of the select: natural without PRO, 16:9 with PRO (as before).
+	 * Default value of the select: RSFV's 16:9 box without PRO, PRO's 16:9 CSS with PRO (as before).
 	 *
 	 * @return string
 	 */
 	public static function default_value() {
-		return null === Pro_Gate::pro_version() ? 'natural' : 'sixteen-nine';
+		return null === Pro_Gate::pro_version() ? 'default' : 'sixteen-nine';
 	}
 
 	/**
-	 * Preset that applies now, or '' for none (natural, custom, unknown).
+	 * Preset that applies now, or '' for none (default, natural, custom, unknown).
 	 *
 	 * @return string Preset key.
 	 */
@@ -106,6 +139,22 @@ class Aspect_Ratio {
 		$value   = $options->has( self::OPTION ) ? (string) $options->get( self::OPTION ) : self::default_value();
 
 		return array_key_exists( $value, self::presets() ) ? $value : '';
+	}
+
+	/**
+	 * Whether self-hosted videos keep their own shape: free owns the setting and it is Natural.
+	 *
+	 * @return bool
+	 */
+	public static function is_natural() {
+		if ( ! Pro_Gate::free_owns_layout() ) {
+			return false;
+		}
+
+		$options = Options::get_instance();
+		$value   = $options->has( self::OPTION ) ? (string) $options->get( self::OPTION ) : self::default_value();
+
+		return 'natural' === $value;
 	}
 
 	/**
