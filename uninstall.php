@@ -28,6 +28,37 @@ function rsfv_uninstall_site() {
 	delete_option( 'rsfv_analytics_backfill' );
 	wp_clear_scheduled_hook( 'rsfv_analytics_prune' );
 
+	// 2.1.0: cached video facts, local posters and the install marker.
+	delete_post_meta_by_key( '_rsfv_meta_cache' );
+	delete_option( 'rsfv_install_version' );
+	delete_transient( 'rsfv_has_embed_posts' );
+
+	$crons = _get_cron_array();
+
+	if ( is_array( $crons ) ) {
+		foreach ( $crons as $events ) {
+			foreach ( (array) ( $events['rsfv_refresh_meta_cache'] ?? array() ) as $event ) {
+				wp_clear_scheduled_hook( 'rsfv_refresh_meta_cache', $event['args'] );
+			}
+		}
+	}
+
+	$uploads = wp_upload_dir( null, false );
+
+	if ( empty( $uploads['error'] ) ) {
+		$posters = trailingslashit( $uploads['basedir'] ) . 'rsfv-posters';
+
+		global $wp_filesystem;
+
+		if ( is_dir( $posters ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+
+			if ( WP_Filesystem() ) {
+				$wp_filesystem->rmdir( $posters, true );
+			}
+		}
+	}
+
 	$options = get_option( 'rsfv_options' );
 
 	if ( is_array( $options ) ) {

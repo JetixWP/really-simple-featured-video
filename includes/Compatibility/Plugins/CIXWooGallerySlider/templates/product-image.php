@@ -8,6 +8,7 @@
  */
 
 use RSFV\Options;
+use RSFV\Product_Video\Position;
 use RSFV\FrontEnd as RSFV_FrontEnd;
 use RSFV\Compatibility\Plugins\WooCommerce\Compatibility as WooCommerceCompatibility;
 use function RSFV\Settings\get_post_types;
@@ -183,12 +184,11 @@ do_action( 'wpgs_before_image_gallery' );
 
 		}
 
-		if ( $has_video_thumbnail ) {
-			echo $video_html; // phpcs:ignore;
-		}
+		$thumbs     = array();
+		$show_first = apply_filters( 'wpgs_show_featured_image_in_gallery', true );
 
-		if ( apply_filters( 'wpgs_show_featured_image_in_gallery', true ) ) {
-			echo '<div>' . $image . '</div>'; // phpcs:ignore.
+		if ( $show_first ) {
+			$thumbs[] = '<div>' . $image . '</div>';
 		}
 
 		foreach ( $attachment_ids as $attachment_id ) {
@@ -200,8 +200,15 @@ do_action( 'wpgs_before_image_gallery' );
 					'alt' => trim( wp_strip_all_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) ),
 				)
 			);
-			echo '<div>' . $thumbnail_image . '</div>'; // phpcs:ignore.
+			$thumbs[]        = '<div>' . $thumbnail_image . '</div>';
 		}
+
+		// Same place as in the main slider, which RSFV fills through WooCommerce's slide filter.
+		if ( $has_video_thumbnail && '' !== $video_html ) {
+			array_splice( $thumbs, Position::slot( $show_first ? 1 : 0, count( $attachment_ids ) ), 0, array( $video_html ) );
+		}
+
+		echo implode( '', $thumbs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core image markup and RSFV's own video markup.
 
 		echo '</div>';
 	} elseif ( $has_video_thumbnail ) {
@@ -219,14 +226,10 @@ do_action( 'wpgs_before_image_gallery' );
 			) . '</div>';
 		}
 
-		?>
-		<div class="wpgs-nav">
-			<div class="wpgs-thumb-main-image">
-            <?php echo $video_html; // phpcs:ignore; ?>
-			</div>
-			<?php echo $image; // phpcs:ignore; ?>
-		</div>
-		<?php
+		$video_thumb = '<div class="wpgs-thumb-main-image">' . $video_html . '</div>';
+		$nav         = 0 === Position::slot( '' !== $image ? 1 : 0, 0 ) ? $video_thumb . $image : $image . $video_thumb;
+
+		echo '<div class="wpgs-nav">' . $nav . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core image markup and RSFV's own video markup.
 	}
 	do_action( 'wpgs_after_image_gallery' );
 

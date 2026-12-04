@@ -7,7 +7,10 @@
 
 namespace RSFV\Settings;
 
+use RSFV\Embeds\Click_To_Load;
+use RSFV\Embeds\Consent;
 use RSFV\Pro_Gate;
+use RSFV\Video_Schema;
 use RSFV\Product_Video\Aspect_Ratio;
 
 defined( 'ABSPATH' ) || exit;
@@ -100,6 +103,61 @@ class Global_Settings extends Settings_Page {
 				)
 			);
 		}
+
+		$consent_desc  = __( 'With a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent, and visitors can load one video with a Load video button. Self-hosted videos are not affected.', 'rsfv' );
+		$consent_desc .= ' ' . ( Consent::api_present()
+			? __( 'The WP Consent API is active on this site.', 'rsfv' )
+			: __( 'The WP Consent API is not active on this site, so this does nothing yet.', 'rsfv' ) );
+
+		$schema_desc  = __( 'Adds VideoObject structured data for the featured video on single posts, pages and products. Google decides whether to show a video result.', 'rsfv' );
+		$schema_other = Video_Schema::other_schema_plugin();
+
+		if ( '' !== $schema_other ) {
+			/* translators: %s: SEO plugin name, e.g. Yoast Video SEO. */
+			$schema_desc .= ' ' . sprintf( __( '%s already adds video schema, so RSFV leaves it to that plugin.', 'rsfv' ), $schema_other );
+		}
+
+		$settings = array_merge(
+			$settings,
+			array(
+				array(
+					'title' => esc_html_x( 'Embeds, privacy and search', 'settings title', 'rsfv' ),
+					'desc'  => '',
+					'class' => 'rsfv-embeds-title',
+					'type'  => 'content',
+					'id'    => 'rsfv-embeds-title',
+				),
+				array(
+					'type' => 'title',
+					'id'   => 'rsfv_embeds',
+				),
+				array(
+					'title'   => __( 'Click to load embedded videos', 'rsfv' ),
+					'desc'    => __( 'Show a poster and a play button, and load the YouTube, Vimeo or other player only when someone clicks. Pages load faster and keep their layout. Videos set to autoplay or autoplay on hover load as before.', 'rsfv' ),
+					'id'      => Click_To_Load::OPTION,
+					'default' => Click_To_Load::default_value(),
+					'type'    => 'checkbox',
+				),
+				array(
+					'title'   => __( 'Wait for cookie consent', 'rsfv' ),
+					'desc'    => $consent_desc,
+					'id'      => Consent::OPTION,
+					'default' => true,
+					'type'    => 'checkbox',
+				),
+				array(
+					'title'   => __( 'Video schema for search engines', 'rsfv' ),
+					'desc'    => $schema_desc,
+					'id'      => Video_Schema::OPTION,
+					'default' => true,
+					'type'    => 'checkbox',
+				),
+				array(
+					'type' => 'sectionend',
+					'id'   => 'rsfv_embeds',
+				),
+			)
+		);
 
 		$settings = apply_filters(
 			'rsfv_global_settings',

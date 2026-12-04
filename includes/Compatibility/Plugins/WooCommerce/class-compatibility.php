@@ -14,6 +14,7 @@ use RSFV\Plugin;
 use RSFV\Renderer;
 use RSFV\Shortcode;
 use RSFV\Compatibility\Plugins\Base_Compatibility;
+use RSFV\Embeds\Click_To_Load;
 use RSFV\Featuresets\Hover_Autoplay\Init as Hover_Autoplay;
 use RSFV\Featuresets\Hover_Autoplay\Utils as Hover_Utils;
 use function RSFV\Settings\get_post_types;
@@ -683,6 +684,18 @@ class Compatibility extends Base_Compatibility {
 		}
 
 		$iframe_html = '<iframe' . $iframe_attr_string . '></iframe>';
+
+		// Poster and play button until a click, and/or a consent placeholder (2.1.0).
+		$iframe_html = Click_To_Load::wrap(
+			$iframe_html,
+			$id,
+			$video_type,
+			array(
+				'autoplay' => ! empty( $video_controls['autoplay'] ),
+				'hover'    => Shortcode::hover_enabled(),
+				'gallery'  => empty( $video_data['is_archives'] ),
+			)
+		);
 
 		// Wrap iframe in responsive container.
 		if ( class_exists( 'RSFV\\Featuresets\\Hover_Autoplay\\Init' ) ) {

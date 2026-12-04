@@ -35,12 +35,11 @@ class Position {
 	/**
 	 * Engines whose own gallery templates always put the video first in free.
 	 * Key: engine id. Value: free class that ignores the position.
+	 *
+	 * Empty since 2.1.0: Electro, Woostify and Codeixer's slider place the video
+	 * through slot(). Blocksy (default engine) is handled in engine_without_position().
 	 */
-	const ENGINES_WITHOUT_POSITION = array(
-		'electro'                => 'RSFV\Compatibility\Themes\ThirdParty\Electro\Compatibility',
-		'woostify'               => 'RSFV\Compatibility\Themes\ThirdParty\Woostify\Compatibility',
-		'cix-woo-gallery-slider' => 'RSFV\Compatibility\Plugins\CIXWooGallerySlider\Compatibility',
-	);
+	const ENGINES_WITHOUT_POSITION = array();
 
 	/**
 	 * Class instance.
@@ -278,6 +277,39 @@ class Position {
 	}
 
 	/**
+	 * Where the video goes among an engine's own slides.
+	 *
+	 * For engines that build their gallery themselves. Uses the same rules as
+	 * reorder(): "second" goes after the main image, "last" after the last gallery
+	 * image, and with no gallery both land after the main image.
+	 *
+	 * @param int $main    1 when the gallery shows the main image, else 0.
+	 * @param int $gallery Number of gallery images.
+	 * @return int Index of the video among the slides, 0 = before everything.
+	 */
+	public static function slot( $main, $gallery ) {
+		$main    = $main ? 1 : 0;
+		$gallery = max( 0, (int) $gallery );
+
+		// While RSFV PRO older than 1.42.0 owns layout, free engines keep the video first.
+		if ( ! Pro_Gate::free_owns_layout() ) {
+			return 0;
+		}
+
+		$options = Options::get_instance();
+		$order   = $options->has( self::OPTION ) ? (string) $options->get( self::OPTION, 'first' ) : 'first';
+
+		switch ( $order ) {
+			case 'second':
+				return $main;
+			case 'last':
+				return $main + $gallery;
+			default:
+				return 0;
+		}
+	}
+
+	/**
 	 * Title of an active engine that always shows the video first, or ''.
 	 *
 	 * @return string
@@ -294,14 +326,6 @@ class Position {
 
 		foreach ( self::ENGINES_WITHOUT_POSITION as $engine_id => $free_class ) {
 			if ( ! class_exists( $free_class, false ) ) {
-				continue;
-			}
-
-			// RSFV PRO extends this plugin's gallery with position support.
-			if ( 'cix-woo-gallery-slider' === $engine_id ) {
-				if ( null === Pro_Gate::pro_version() ) {
-					return 'Codeixer Product Gallery Slider';
-				}
 				continue;
 			}
 

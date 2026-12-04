@@ -168,6 +168,8 @@ final class Plugin {
 		// Product video. Free or an older RSFV PRO handles these, never both (see Pro_Gate).
 		\RSFV\Product_Video\Aspect_Ratio::get_instance();
 		Diagnostics::get_instance();
+		\RSFV\Embeds\Load::init();
+		Video_Schema::get_instance();
 
 		if ( class_exists( 'WooCommerce' ) ) {
 			\RSFV\Product_Video\Position::get_instance();
@@ -205,6 +207,7 @@ final class Plugin {
 		// Core.
 		require_once RSFV_PLUGIN_DIR . 'includes/class-options.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-pro-gate.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/class-install-state.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Settings/class-register.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Tools/class-register.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-metabox.php';
@@ -226,6 +229,12 @@ final class Plugin {
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-aspect-ratio.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-variation-images.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-diagnostics.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-meta-cache.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-consent.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-click-to-load.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-embeds-card.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-load.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/class-video-schema.php';
 
 		// Plugin compatibility.
 		require_once RSFV_PLUGIN_DIR . 'includes/Compatibility/Plugins/class-base-compatibility.php';

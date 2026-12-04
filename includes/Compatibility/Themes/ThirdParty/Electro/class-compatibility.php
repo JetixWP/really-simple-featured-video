@@ -9,6 +9,7 @@ namespace RSFV\Compatibility\Themes\ThirdParty\Electro;
 
 use RSFV\Compatibility\Themes\Base_Compatibility;
 use RSFV\Options;
+use RSFV\Product_Video\Position;
 use RSFV\Compatibility\Plugins\WooCommerce\Compatibility as BaseWooCompatibility;
 use RSFV\Plugin;
 use RSFV\FrontEnd;
@@ -79,6 +80,7 @@ class Compatibility extends Base_Compatibility {
 		remove_action( 'post_thumbnail_html', array( FrontEnd::get_instance(), 'get_post_video' ), 10, 5 );
 
 		add_filter( 'electro_wc_single_product_image_thumbnail_html', array( $this, 'woo_get_video' ), 10 );
+		add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'last_gallery_item' ), 20, 2 );
 	}
 
 	/**
@@ -143,10 +145,48 @@ class Compatibility extends Base_Compatibility {
 			}
 		}
 
-		if ( $has_video ) {
-      $html = $video_html . $html; // phpcs:ignore;
+		if ( ! $has_video || '' === $video_html ) {
+			return $html;
+		}
+
+		$slot = Position::slot( 1, count( $product->get_gallery_image_ids() ) );
+
+		// First goes before the main image, second after it; last is added after the last gallery image.
+		if ( 0 === $slot ) {
+			$html = $video_html . $html;
+		} elseif ( 1 === $slot ) {
+			$html .= $video_html;
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Adds the featured video after the last gallery image when the position is "last".
+	 *
+	 * @param string $html          Slide markup.
+	 * @param int    $attachment_id Attachment ID.
+	 * @return string
+	 */
+	public function last_gallery_item( $html, $attachment_id ) {
+		global $product;
+
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_gallery_image_ids' ) || ! FrontEnd::has_featured_video( $product->get_id() ) ) {
+			return $html;
+		}
+
+		$gallery = $product->get_gallery_image_ids();
+
+		if ( ! $gallery || (int) end( $gallery ) !== (int) $attachment_id || Position::slot( 1, count( $gallery ) ) <= 1 ) {
+			return $html;
+		}
+
+		$post_types = get_post_types();
+
+		if ( empty( $post_types ) || ! in_array( get_post_type( $product->get_id() ), $post_types, true ) ) {
+			return $html;
+		}
+
+		return $html . BaseWooCompatibility::woo_video_markup( $product->get_id(), 'electro-wc-product-gallery__image', '', true );
 	}
 }

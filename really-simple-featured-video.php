@@ -3,7 +3,7 @@
  * Plugin Name: Featured Video & Product Video for WooCommerce, Posts & Pages (RSFV)
  * Plugin URI:  https://jetixwp.com/plugins/really-simple-featured-video
  * Description: Adds featured videos to WordPress posts, pages & WooCommerce products, shows them with a block or shortcode, and auto generates them from templates with Video Studio.
- * Version:     2.0.0
+ * Version:     2.1.0
  * Author:      JetixWP Plugins
  * Author URI:  https://jetixwp.com
  * License:     GPLv2 or later
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RSFV_VERSION', '2.0.0' );
+define( 'RSFV_VERSION', '2.1.0' );
 define( 'RSFV_PLUGIN_FILE', __FILE__ );
 define( 'RSFV_PLUGIN_URL', plugin_dir_url( RSFV_PLUGIN_FILE ) );
 define( 'RSFV_PLUGIN_DIR', plugin_dir_path( RSFV_PLUGIN_FILE ) );
@@ -86,6 +86,10 @@ register_activation_hook(
 	static function () {
 		require_once RSFV_PLUGIN_DIR . 'includes/Analytics/class-install.php';
 		\RSFV\Analytics\Install::activate();
+
+		// Before the updater writes rsfv_db_version, so a fresh site can still be told apart.
+		require_once RSFV_PLUGIN_DIR . 'includes/class-install-state.php';
+		\RSFV\Install_State::on_activate();
 	}
 );
 

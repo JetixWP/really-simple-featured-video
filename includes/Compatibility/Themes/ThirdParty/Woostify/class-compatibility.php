@@ -12,6 +12,7 @@ use RSFV\Compatibility\Plugins\WooCommerce\Compatibility as BaseWooCompatibility
 use RSFV\Plugin;
 use RSFV\Options;
 use RSFV\FrontEnd as RSFV_FrontEnd;
+use RSFV\Product_Video\Position;
 
 /**
  * Class Compatibility
@@ -171,20 +172,10 @@ class Compatibility extends Base_Compatibility {
 
 		<div class="product-images">
 			<div class="product-images-container">
-
 				<?php
-				$video_html = '';
+				$slides = array();
 
-				if ( ! empty( $post_types ) ) {
-					if ( in_array( $prod_post_type, $post_types, true ) ) {
-						$video_html = BaseWooCompatibility::woo_video_markup( $product->get_id(), 'woocommerce-product-gallery__image', '', false );
-						$video_html = '<div class="image-item is-selected">' . $video_html . '</div>';
-					}
-				}
-
-				if ( $has_video_thumbnail ) {
-					echo $video_html; // phpcs:ignore;
-				}
+				ob_start();
 				?>
 				<figure class="image-item ez-zoom">
 					<a href="<?php echo esc_url( isset( $image_full_src[0] ) ? $image_full_src[0] : '#' ); ?>" data-size="<?php echo esc_attr( $image_size ); ?>" data-elementor-open-lightbox="no">
@@ -192,6 +183,7 @@ class Compatibility extends Base_Compatibility {
 					</a>
 				</figure>
 				<?php
+				$slides[] = ob_get_clean();
 
 				if ( ! empty( $gallery_id ) ) {
 					foreach ( $gallery_id as $key ) {
@@ -203,6 +195,8 @@ class Compatibility extends Base_Compatibility {
 						$g_image_size     = $g_full_img_src[1] . 'x' . $g_full_img_src[2];
 						$g_img_alt        = woostify_image_alt( $key, esc_attr__( 'Product image', 'woostify' ) );
 						$g_img_srcset     = function_exists( 'wp_get_attachment_image_srcset' ) ? wp_get_attachment_image_srcset( $key, 'woocommerce_single' ) : '';
+
+						ob_start();
 						?>
 						<figure class="image-item ez-zoom">
 							<a href="<?php echo esc_url( $g_full_img_src[0] ); ?>" data-size="<?php echo esc_attr( $g_image_size ); ?>" data-elementor-open-lightbox="no">
@@ -210,8 +204,19 @@ class Compatibility extends Base_Compatibility {
 							</a>
 						</figure>
 						<?php
+						$slides[] = ob_get_clean();
 					}
 				}
+
+				if ( $has_video_thumbnail && ! empty( $post_types ) && in_array( $prod_post_type, $post_types, true ) ) {
+					$slot       = Position::slot( 1, count( $slides ) - 1 );
+					$video_html = BaseWooCompatibility::woo_video_markup( $product->get_id(), 'woocommerce-product-gallery__image', '', false );
+					$video_html = '<div class="image-item' . ( 0 === $slot ? ' is-selected' : '' ) . '">' . $video_html . '</div>';
+
+					array_splice( $slides, $slot, 0, array( $video_html ) );
+				}
+
+				echo implode( '', $slides ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above; the video comes from RSFV's own markup builder.
 				?>
 			</div>
 
@@ -258,39 +263,35 @@ class Compatibility extends Base_Compatibility {
 			<?php if ( ! empty( $gallery_id ) ) { ?>
 			<div class="product-thumbnail-images-container">
 				<?php
-				$video_html = '';
+				$thumbs = array();
 
-				if ( ! empty( $post_types ) ) {
-					if ( in_array( $prod_post_type, $post_types, true ) ) {
-						$video_html = BaseWooCompatibility::woo_video_markup( $product->get_id(), 'woocommerce-product-gallery__image', '', true );
-						$video_html = '<div class="thumbnail-item">' . $video_html . '</div>';
-					}
+				// Without a main image this is the placeholder URL, not an array.
+				$main_thumb = is_array( $image_small_src ) ? $image_small_src[0] : $image_small_src;
+
+				if ( ! empty( $main_thumb ) ) {
+					$thumbs[] = '<div class="thumbnail-item"><img src="' . esc_url( $main_thumb ) . '" alt="' . esc_attr( $image_alt ) . '"></div>';
 				}
 
-				if ( $has_video_thumbnail ) {
-					echo $video_html; // phpcs:ignore;
-				}
-				?>
+				$gallery_thumbs = 0;
 
-				<?php if ( ! empty( $image_small_src ) ) { ?>
-					<div class="thumbnail-item">
-						<img src="<?php echo esc_url( $image_small_src[0] ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>">
-					</div>
-				<?php } ?>
-
-				<?php
 				foreach ( $gallery_id as $key ) {
 					$g_thumb_src = wp_get_attachment_image_src( $key, 'woocommerce_gallery_thumbnail' );
 					$g_thumb_alt = woostify_image_alt( $key, esc_attr__( 'Product image', 'woostify' ) );
 
 					if ( ! empty( $g_thumb_src ) ) {
-						?>
-						<div class="thumbnail-item">
-							<img src="<?php echo esc_url( $g_thumb_src[0] ); ?>" alt="<?php echo esc_attr( $g_thumb_alt ); ?>">
-						</div>
-						<?php
+						$thumbs[] = '<div class="thumbnail-item"><img src="' . esc_url( $g_thumb_src[0] ) . '" alt="' . esc_attr( $g_thumb_alt ) . '"></div>';
+						++$gallery_thumbs;
 					}
 				}
+
+				if ( $has_video_thumbnail && ! empty( $post_types ) && in_array( $prod_post_type, $post_types, true ) ) {
+					$video_html = BaseWooCompatibility::woo_video_markup( $product->get_id(), 'woocommerce-product-gallery__image', '', true );
+					$slot       = Position::slot( ! empty( $main_thumb ) ? 1 : 0, $gallery_thumbs );
+
+					array_splice( $thumbs, $slot, 0, array( '<div class="thumbnail-item">' . $video_html . '</div>' ) );
+				}
+
+				echo implode( '', $thumbs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above; the video comes from RSFV's own markup builder.
 				?>
 			</div>
 			<?php } ?>
