@@ -36,7 +36,7 @@ module.exports = defineConfig( {
 		},
 		...themes.map( ( theme ) => ( {
 			name: `front-${ theme }`,
-			testMatch: /(frontend|stage1|embeds)\.spec\.js/,
+			testMatch: /[\\/](frontend|stage1|embeds)\.spec\.js$/,
 			use: { theme },
 		} ) ),
 		{
