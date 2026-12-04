@@ -97,7 +97,7 @@ class Upgrade_Card {
 			'hiddenValue' => self::HIDDEN,
 			'url'         => self::get_url( $campaign ),
 			'title'       => __( 'Want more from RSFV?', 'rsfv' ),
-			'text'        => __( 'RSFV PRO adds 20 more Video Studio templates, full video analytics, WooCommerce gallery order and thumbnail controls, more supported themes and priority support.', 'rsfv' ),
+			'text'        => __( 'RSFV PRO adds 20 more Video Studio templates, full video analytics, a custom aspect ratio and gallery thumbnail, more supported themes and priority support.', 'rsfv' ),
 			'cta'         => __( 'See PRO plans', 'rsfv' ),
 			'dismiss'     => __( 'Dismiss', 'rsfv' ),
 		);

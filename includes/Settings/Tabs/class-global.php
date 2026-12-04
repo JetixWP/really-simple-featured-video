@@ -86,8 +86,8 @@ class Global_Settings extends Settings_Page {
 					array(
 						'title'   => __( 'Video Aspect Ratio', 'rsfv' ),
 						'desc'    => null === Pro_Gate::pro_version()
-							? __( 'Default keeps the 16:9 box RSFV has always used. Natural lets self-hosted videos keep their own shape. A custom ratio, such as 21/9, is available in RSFV PRO.', 'rsfv' )
-							: __( 'Natural lets self-hosted videos keep their own shape. Embeds and Shop cards stay 16:9.', 'rsfv' ),
+							? __( 'Default keeps the 16:9 box RSFV has always used. Natural lets self-hosted videos keep their own shape; embedded videos and Shop cards stay 16:9. A custom ratio, such as 21/9, is available in RSFV PRO.', 'rsfv' )
+							: __( 'Default keeps the 16:9 box RSFV has always used. Natural lets self-hosted videos keep their own shape; embedded videos and Shop cards stay 16:9.', 'rsfv' ),
 						'id'      => Aspect_Ratio::OPTION,
 						'default' => Aspect_Ratio::default_value(),
 						'type'    => 'select',
