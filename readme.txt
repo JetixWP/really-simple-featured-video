@@ -38,7 +38,7 @@ Want your main product image first and the video right after it? Pick where the 
 
 If a product has no gallery images, "second" and "last" both put the video right after the main product image.
 
-Since 2.1.0 this also works with Woostify and Product Gallery Slider by Codeixer (in its main slider; its thumbnail strip has no video thumbnail). Blocksy, and Electro without RSFV PRO, still always show the video first. The setting tells you when that applies.
+Since 2.1.0 this also works with Electro, Woostify and Product Gallery Slider by Codeixer (in its main slider; its thumbnail strip has no video thumbnail). Blocksy still always shows the video first. The setting tells you when that applies.
 
 = Featured video instead of featured image =
 
@@ -329,7 +329,7 @@ Video Studio uses these libraries and fonts:
 * New: Consent mode. With a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent, with a Load video button for one video. On for new sites. Existing sites can turn it on under Global > Wait for cookie consent
 * New: VideoObject structured data for featured videos on single posts, pages and products. Skipped when Yoast Video SEO or Rank Math PRO already adds video schema
 * New: Import featured videos from Featured Video Plus in Video Tools, with a check first and an undo that keeps posts you changed since
-* New: Video position (first, second, last) now works with Woostify and Product Gallery Slider by Codeixer
+* New: Video position (first, second, last) now works with Electro, Woostify and Product Gallery Slider by Codeixer
 * Improvement: New sites start with the Natural aspect ratio, so self-hosted videos keep their own shape. Existing sites keep their setting
 * Improvement: Posters for embedded videos are saved on your site, so visitors' browsers don't contact the video site before they play
 * Fix: Product titles under embedded videos on Shop pages now line up with the others

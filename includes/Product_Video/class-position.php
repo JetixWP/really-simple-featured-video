@@ -33,10 +33,10 @@ class Position {
 	const META = '_rsfv_position';
 
 	/**
-	 * Switch for Electro's position support (2.1.0). Off until it is checked on a licensed
-	 * Electro copy: Electro then keeps the video first and the setting says so, as in 2.0.0.
+	 * Switch for Electro's position support (2.1.0). Checked on a licensed Electro 3.8.0 copy,
+	 * with and without RSFV PRO 1.42. Set to false to go back to the 2.0.0 note (video first).
 	 */
-	const ELECTRO_POSITION = false;
+	const ELECTRO_POSITION = true;
 
 	/**
 	 * Engines whose own gallery templates always put the video first in free.

@@ -33,7 +33,7 @@ Want your main product image first and the video right after it? Pick where the 
 
 If a product has no gallery images, "second" and "last" both put the video right after the main product image.
 
-Since 2.1.0 this also works with Woostify and Product Gallery Slider by Codeixer (in its main slider; its thumbnail strip has no video thumbnail). Blocksy, and Electro without RSFV PRO, still always show the video first. The setting tells you when that applies.
+Since 2.1.0 this also works with Electro, Woostify and Product Gallery Slider by Codeixer (in its main slider; its thumbnail strip has no video thumbnail). Blocksy still always shows the video first. The setting tells you when that applies.
 
 ### Featured video instead of featured image
 Posts are turned on by default. To use featured videos on pages or custom post types, turn them on under JetixWP > Featured Video > General > Enable Post Types Support. Any post type that supports featured images can be turned on.
