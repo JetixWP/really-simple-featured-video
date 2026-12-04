@@ -33,13 +33,22 @@ class Position {
 	const META = '_rsfv_position';
 
 	/**
+	 * Switch for Electro's position support (2.1.0). Off until it is checked on a licensed
+	 * Electro copy: Electro then keeps the video first and the setting says so, as in 2.0.0.
+	 */
+	const ELECTRO_POSITION = false;
+
+	/**
 	 * Engines whose own gallery templates always put the video first in free.
 	 * Key: engine id. Value: free class that ignores the position.
 	 *
-	 * Empty since 2.1.0: Electro, Woostify and Codeixer's slider place the video
-	 * through slot(). Blocksy (default engine) is handled in engine_without_position().
+	 * Since 2.1.0 Woostify and Codeixer's slider place the video through slot(), and Electro
+	 * does too when ELECTRO_POSITION is on. Blocksy (default engine) is handled in
+	 * engine_without_position().
 	 */
-	const ENGINES_WITHOUT_POSITION = array();
+	const ENGINES_WITHOUT_POSITION = self::ELECTRO_POSITION ? array() : array(
+		'electro' => 'RSFV\Compatibility\Themes\ThirdParty\Electro\Compatibility',
+	);
 
 	/**
 	 * Class instance.
@@ -292,7 +301,7 @@ class Position {
 		$gallery = max( 0, (int) $gallery );
 
 		// While RSFV PRO older than 1.42.0 owns layout, free engines keep the video first.
-		if ( ! Pro_Gate::free_owns_layout() ) {
+		if ( ! Pro_Gate::free_owns_layout() || '' !== self::engine_without_position() ) {
 			return 0;
 		}
 

@@ -296,7 +296,26 @@ class Test_RSFV_Position extends RSFV_TestCase {
 		$this->assertSame( 0, Position::slot( 1, 3 ) );
 	}
 
-	public function test_no_engine_ignores_position_since_2_1_0() {
-		$this->assertSame( array(), Position::ENGINES_WITHOUT_POSITION );
+	public function test_only_electro_ignores_position_while_its_switch_is_off() {
+		$expected = Position::ELECTRO_POSITION ? array() : array( 'electro' );
+		$this->assertSame( $expected, array_keys( Position::ENGINES_WITHOUT_POSITION ) );
+	}
+
+	public function test_electro_keeps_the_video_first_and_says_why() {
+		if ( Position::ELECTRO_POSITION || defined( 'RSFV_PRO_VERSION' ) ) {
+			$this->markTestSkipped( 'Electro position is switched on, or PRO is loaded.' );
+		}
+
+		require_once RSFV_PLUGIN_DIR . 'includes/Compatibility/Themes/ThirdParty/Electro/class-compatibility.php';
+		$options = Options::get_instance();
+		$options->set( 'active-theme-engine', 'electro' );
+		$options->set( Position::OPTION, 'last' );
+
+		$this->assertNotSame( '', Position::engine_without_position() );
+		$this->assertSame( 0, Position::slot( 1, 3 ), 'Electro puts the video first.' );
+
+		$options->set( 'active-theme-engine', 'default' );
+		$this->assertSame( '', Position::engine_without_position() );
+		$this->assertSame( 4, Position::slot( 1, 3 ) );
 	}
 }
