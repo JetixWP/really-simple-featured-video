@@ -2010,3 +2010,25 @@ body.jetixwp_page_rsfv-tools #wpcontent {
 	color: #b32d2e;
 	border-color: #b32d2e;
 }
+
+/* The Tools page hides .notice (other plugins' nags), so importer messages use their own box. */
+.rsfv-fvp-msg {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left-width: 4px;
+	padding: 1px 12px;
+	margin: 12px 0;
+	max-width: 760px;
+}
+
+.rsfv-fvp-msg p {
+	margin: 0.5em 0;
+}
+
+.rsfv-fvp-msg.is-success {
+	border-left-color: #00a32a;
+}
+
+.rsfv-fvp-msg.is-error {
+	border-left-color: #d63638;
+}

@@ -37,6 +37,10 @@
 
 		frame.addEventListener( 'load', function () {
 			box.removeAttribute( 'aria-busy' );
+			// The "not loaded" group label no longer fits; the player has its own title.
+			box.classList.remove( 'rsfv-ctl--consent' );
+			box.removeAttribute( 'role' );
+			box.removeAttribute( 'aria-label' );
 			Array.prototype.forEach.call( box.querySelectorAll( '.rsfv-ctl__poster, .rsfv-ctl__play, .rsfv-ctl__host, .rsfv-consent__scrim, .rsfv-consent__body, template' ), function ( el ) {
 				el.parentNode.removeChild( el );
 			} );

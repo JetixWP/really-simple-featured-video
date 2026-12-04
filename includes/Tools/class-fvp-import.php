@@ -322,7 +322,7 @@ class FVP_Import {
 
 		if ( self::has_rsfv_video( $post_id ) ) {
 			$row['status'] = 'skipped';
-			$row['reason'] = __( 'has an RSFV video', 'rsfv' );
+			$row['reason'] = __( 'Already has an RSFV video.', 'rsfv' );
 			return $row;
 		}
 
@@ -350,8 +350,18 @@ class FVP_Import {
 			return $row;
 		}
 
+		if ( isset( $data['valid'] ) && false === $data['valid'] ) {
+			$row['reason'] = __( 'Featured Video Plus couldn\'t play this link either. Check it in the post.', 'rsfv' );
+			return $row;
+		}
+
+		if ( 'raw' === $provider ) {
+			$row['reason'] = __( 'It\'s embed code, not a link. Add the video again in RSFV.', 'rsfv' );
+			return $row;
+		}
+
 		$frontend = Plugin::get_instance()->frontend_provider;
-		$embed    = ( isset( $data['valid'] ) && false === $data['valid'] ) || 'raw' === $provider || '' === $full || ! $frontend ? false : $frontend->parse_embed_url( $full );
+		$embed    = '' === $full || ! $frontend ? false : $frontend->parse_embed_url( $full );
 
 		if ( ! is_array( $embed ) || ! in_array( $embed['host'] ?? '', self::HOSTS, true ) || ! $frontend->generate_embed_url( $full ) ) {
 			$row['reason'] = __( 'The link isn\'t from a host RSFV supports (YouTube, Vimeo, Dailymotion, PeerTube, Bunny Stream, Wistia, Loom) or a Media Library file.', 'rsfv' );

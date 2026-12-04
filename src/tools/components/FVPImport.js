@@ -116,7 +116,7 @@ const RowsTable = ( { rows, showSet } ) => {
 							) }
 							<td>
 								<span className={ `rsfv-bulk-status ${ STATUS_CLASS[ row.status ] || '' }` }>{ STATUS[ row.status ] || row.status }</span>
-								{ row.reason && 'skipped' !== row.status && <small className="rsfv-fvp-reason">{ row.reason }</small> }
+								{ row.reason && <small className="rsfv-fvp-reason">{ row.reason }</small> }
 							</td>
 						</tr>
 					) ) }
@@ -249,12 +249,12 @@ const FVPImport = () => {
 	};
 
 	if ( ! summary ) {
-		return <div className="rsfv-bulk rsfv-fvp">{ error ? <div className="notice notice-error inline"><p>{ error }</p></div> : <p>{ __( 'Loading…', 'rsfv' ) }</p> }</div>;
+		return <div className="rsfv-bulk rsfv-fvp">{ error ? <div className="rsfv-fvp-msg is-error"><p>{ error }</p></div> : <p>{ __( 'Loading…', 'rsfv' ) }</p> }</div>;
 	}
 
 	const ready = rows.filter( ( r ) => 'ready' === r.status );
 	const errorNotice = error && (
-		<div className="notice notice-error inline" role="alert">
+		<div className="rsfv-fvp-msg is-error" role="alert">
 			<p>{ error }</p>
 		</div>
 	);
@@ -401,7 +401,7 @@ const FVPImport = () => {
 				{ header }
 				{ errorNotice }
 				{ results.length > 0 && (
-					<div className="notice notice-success inline">
+					<div className="rsfv-fvp-msg is-success">
 						<p>
 							<strong>{ sprintf( /* translators: %d: number of videos. */ _n( 'Imported %d video.', 'Imported %d videos.', imported, 'rsfv' ), imported ) }</strong>{ ' ' }
 							{ sprintf(
@@ -466,7 +466,7 @@ const FVPImport = () => {
 	return (
 		<div className="rsfv-bulk rsfv-fvp">
 			{ header }
-			<div className="notice notice-success inline" role="status">
+			<div className="rsfv-fvp-msg is-success" role="status">
 				<p>
 					<strong>{ sprintf( /* translators: %d: number of videos. */ _n( 'Removed %d imported video.', 'Removed %d imported videos.', undo.removed, 'rsfv' ), undo.removed ) }</strong>{ ' ' }
 					{ sprintf(

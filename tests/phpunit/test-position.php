@@ -274,4 +274,29 @@ class Test_RSFV_Position extends RSFV_TestCase {
 
 		$this->assertSame( 'second', Position::global_position() );
 	}
+
+	public function test_slot_for_engines_with_their_own_gallery() {
+		if ( defined( 'RSFV_PRO_VERSION' ) ) {
+			$this->markTestSkipped( 'PRO is loaded.' );
+		}
+
+		$options = Options::get_instance();
+		$options->delete( Position::OPTION );
+		$this->assertSame( 0, Position::slot( 1, 3 ), 'No saved position means first.' );
+
+		$options->set( Position::OPTION, 'second' );
+		$this->assertSame( 1, Position::slot( 1, 3 ) );
+		$this->assertSame( 0, Position::slot( 0, 3 ), 'Without a main image, second is first.' );
+
+		$options->set( Position::OPTION, 'last' );
+		$this->assertSame( 4, Position::slot( 1, 3 ) );
+		$this->assertSame( 1, Position::slot( 1, 0 ), 'With no gallery, last lands after the main image.' );
+
+		$options->set( Position::OPTION, 'first' );
+		$this->assertSame( 0, Position::slot( 1, 3 ) );
+	}
+
+	public function test_no_engine_ignores_position_since_2_1_0() {
+		$this->assertSame( array(), Position::ENGINES_WITHOUT_POSITION );
+	}
 }

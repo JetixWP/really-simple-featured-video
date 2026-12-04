@@ -38,7 +38,7 @@ Want your main product image first and the video right after it? Pick where the 
 
 If a product has no gallery images, "second" and "last" both put the video right after the main product image.
 
-A few themes and gallery plugins still always show the video first: Electro, Woostify, Blocksy and Product Gallery Slider by Codeixer. The setting tells you when that applies. Support for them is coming in a later update.
+Since 2.1.0 this also works with Electro, Woostify and Product Gallery Slider by Codeixer (in its main slider; its thumbnail strip has no video thumbnail). Blocksy still always shows the video first, because it builds its own gallery. The setting tells you when that applies.
 
 = Featured video instead of featured image =
 
@@ -50,7 +50,23 @@ Want the video somewhere else? Use the **Featured Video block** in the block edi
 
 = Vertical, square or widescreen video =
 
-Pick the shape of your featured videos and product videos under JetixWP > Featured Video > Global > **Video Aspect Ratio**: 16:9 widescreen, 9:16 vertical for YouTube Shorts, Reels and phone videos, 1:1 square, 4:3 or 3:2. It applies sitewide. **Natural** lets self-hosted videos keep their own shape on product pages and posts; embedded videos and Shop cards stay 16:9. The setting starts at **Default (16:9)**, the box RSFV has always used, so nothing changes until you pick something else. A custom ratio, such as 21/9, is part of RSFV PRO.
+Pick the shape of your featured videos and product videos under JetixWP > Featured Video > Global > **Video Aspect Ratio**: 16:9 widescreen, 9:16 vertical for YouTube Shorts, Reels and phone videos, 1:1 square, 4:3 or 3:2. It applies sitewide. **Natural** lets self-hosted videos keep their own shape on product pages and posts; embedded videos and Shop cards stay 16:9. On sites that update, the setting starts at **Default (16:9)**, the box RSFV has always used, so nothing changes until you pick something else. New sites from 2.1.0 start at **Natural**. A custom ratio, such as 21/9, is part of RSFV PRO.
+
+= Fast, privacy-friendly video embeds =
+
+YouTube, Vimeo and other video players are heavy. With **click-to-load**, RSFV shows the video's poster and a play button, and loads the player only when someone clicks. The space for the video is kept, so the page doesn't jump. It's on for new sites. On existing sites, turn it on under JetixWP > Featured Video > Global > **Click to load embedded videos**.
+
+If you use a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent. Visitors see a **Load video** button; clicking it loads that one video. Self-hosted videos play as usual.
+
+= Video schema for Google =
+
+RSFV adds VideoObject structured data for the featured video on single posts, pages and products: title, description, thumbnail, upload date and the video or embed address, plus the length when the video site provides it. If Yoast Video SEO or Rank Math PRO already outputs video schema, RSFV leaves it to them. You can turn it off under JetixWP > Featured Video > Global.
+
+Structured data helps search engines understand the video. It doesn't guarantee a video result: Google may not show product-page videos when the video isn't the main content of the page.
+
+= Moving from Featured Video Plus? =
+
+Featured Video Plus was closed on WordPress.org. RSFV can import its videos: open JetixWP > Video Tools > **Import from Featured Video Plus**, check the list of what will be imported, then import. Posts that already have an RSFV video are skipped, and imported videos are marked so the import can be undone. Featured Video Plus's own data is left as it is.
 
 = Works with my theme? =
 
@@ -175,6 +191,9 @@ Delta replaces your current theme, so it is best for a new site or a planned reb
 
 == Upgrade Notice ==
 
+= 2.1.0 =
+Faster embeds (click-to-load), consent mode, video schema and a Featured Video Plus importer. Click-to-load stays off on your site until you turn it on. Video schema is on; turn it off under Global if another plugin already adds it.
+
 = 2.0.0 =
 Video position (first, second or last) and aspect ratio presets are now free. Your videos and settings stay as they are. Using RSFV PRO? Update it to 1.42.0 too; until then PRO keeps handling position and aspect ratio as before.
 
@@ -235,10 +254,19 @@ Yes, for free since 2.0.0. Go to JetixWP > Featured Video > WooCommerce > Video 
 No. On the single product page the video is added to the gallery (first by default, or second or last if you choose), and your product image and gallery images stay. On Shop and category pages the video shows in place of the product image. You can turn that off under JetixWP > Featured Video > WooCommerce.
 
 = Will a video slow down my shop? =
-Self-hosted videos load only their size, duration and first frame until someone plays them, unless autoplay is on. Embedded videos load the player of the video site (YouTube, Vimeo and others). On busy archive pages, you can turn off videos for Shop/Category pages or blog archives in the settings.
+Self-hosted videos load only their size, duration and first frame until someone plays them, unless autoplay is on. Embedded videos load the player of the video site (YouTube, Vimeo and others), unless click-to-load is on: then only a poster loads until someone clicks. On busy archive pages, you can turn off videos for Shop/Category pages or blog archives in the settings.
+
+= Why does my video show a play button before it loads? =
+That's click-to-load: the video site's player loads only when someone clicks, which keeps your pages fast. To load players right away, turn it off under JetixWP > Featured Video > Global > Click to load embedded videos. Videos set to autoplay or autoplay on hover still load right away.
+
+= Does RSFV work with cookie consent plugins? =
+Yes, with consent plugins that support the WP Consent API. Embedded videos wait for marketing consent, and visitors can load a single video with the Load video button. Self-hosted videos don't need consent because they're served from your own site. Without a consent plugin that asks for consent, videos load as usual.
+
+= Will my product videos show in Google? =
+RSFV adds the video schema Google reads. Whether Google shows a video result is up to Google, and it often skips videos on product pages.
 
 = Does updating change how videos look on my site? =
-Updates keep your existing videos and settings. Version 2.0.0 makes video position and aspect ratio presets free, but doesn't change them: the video stays first and keeps its current shape until you pick something else. If you use RSFV PRO, your order and aspect ratio settings carry over as they are. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
+Updates keep your existing videos and settings. Version 2.0.0 makes video position and aspect ratio presets free, but doesn't change them: the video stays first and keeps its current shape until you pick something else. Version 2.1.0 adds click-to-load, which stays off on sites that update until you turn it on. If you use RSFV PRO, your order and aspect ratio settings carry over as they are. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
 
 = Which video sites can I embed from? =
 YouTube (including Shorts), Vimeo (including unlisted links), Dailymotion, PeerTube (any instance), Bunny Stream, Wistia and Loom. Paste the link you copy from the video page or its share button. Autoplay, loop, mute and controls follow your settings where the site supports them. Loom always shows its own controls. Autoplay on hover works with self hosted videos and YouTube, Vimeo and Dailymotion embeds.
@@ -280,6 +308,10 @@ Video Studio runs entirely in your browser and your site. Templates, fonts and s
 
 When you dismiss the PRO card in the settings, WordPress remembers it for your user account in its own screen settings (the wp-settings cookie and the user-settings user option), where it also keeps choices such as a folded admin menu. RSFV adds no option or table for it.
 
+When click-to-load, consent mode or video schema is on and you save a post with an embedded video, RSFV asks the video site for the video's title, length and thumbnail through its public oEmbed address (YouTube, Vimeo, Dailymotion, Loom, Wistia, or the PeerTube instance; Bunny Stream has none). Your server makes this request in the background with WP-Cron, after the save or, for videos added before 2.1.0, after the first page view; visitors' browsers are not involved. The thumbnail is saved as a file in wp-content/uploads/rsfv-posters and the facts in the post's `_rsfv_meta_cache` field. Visitors' browsers load only that local copy, and nothing loads from the video site until someone plays the video.
+
+RSFV also stores the version it was first installed with (`rsfv_install_version`), and the Featured Video Plus import marks the posts it changed (`_rsfv_imported_from`) so it can be undone. Uninstalling RSFV deletes these, the posters folder and the cached facts.
+
 == Credits ==
 
 Video Studio uses these libraries and fonts:
@@ -289,6 +321,17 @@ Video Studio uses these libraries and fonts:
 * Manrope, Ysabeau Office, Roboto Slab and Vollkorn fonts (SIL Open Font License 1.1), see assets/studio/fonts/LICENSE.txt
 
 == Changelog ==
+
+= 2.1.0 =
+* New: Click-to-load for YouTube, Vimeo, Dailymotion, Loom, Wistia, Bunny Stream and PeerTube. A poster and play button show first, and the player loads on click, in the same space, so the page doesn't jump. On for new sites. Existing sites can turn it on under Global, or from the card in the settings
+* New: Consent mode. With a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent, with a Load video button for one video
+* New: VideoObject structured data for featured videos on single posts, pages and products. Skipped when Yoast Video SEO or Rank Math PRO already adds video schema
+* New: Import featured videos from Featured Video Plus in Video Tools, with a check first and an undo that keeps posts you changed since
+* New: Video position (first, second, last) now works with Electro, Woostify and Product Gallery Slider by Codeixer
+* Improvement: New sites start with the Natural aspect ratio, so self-hosted videos keep their own shape. Existing sites keep their setting
+* Improvement: Posters for embedded videos are saved on your site, so visitors' browsers don't contact the video site before they play
+* Fix: Product titles under embedded videos on Shop pages now line up with the others
+* Dev: Tests for click-to-load, consent, schema, the importer and theme engine positions
 
 = 2.0.0 =
 * New: Pick where the video sits in the WooCommerce product gallery: first, second or last. Set it for the whole shop under WooCommerce > Video position in product gallery, or per product in the Featured Video box. This was a PRO feature and is now free

@@ -11,13 +11,18 @@
 # 4. Switches to this branch, runs the admin upgrade routine, saves the same pages again.
 # 5. Diffs the two sets after removing asset versions, nonces and the plugin folder name.
 #
-# Env: RSFV_UPGRADE_FROM (default 1.6.0), RSFV_UPGRADE_THEMES, WP_BASE_URL.
+# Env: RSFV_UPGRADE_FROM (default 1.6.0), RSFV_UPGRADE_THEMES, WP_BASE_URL,
+# RSFV_WP_ENV_ROOT (folder whose wp-env is running; defaults to this checkout).
+# A zip in tests/upgrade/.cache/rsfv-<FROM>.zip is used instead of downloading.
 #
 # @package RSFV
 
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
+
+ENV_ROOT="${RSFV_WP_ENV_ROOT:-$PWD}"
+wpenv() { ( cd "$ENV_ROOT" && npx wp-env "$@" ); }
 
 FROM="${RSFV_UPGRADE_FROM:-1.6.0}"
 BASE="${WP_BASE_URL:-http://localhost:8888}"
@@ -30,7 +35,7 @@ PAGES="product/rsfv-self-hosted-product product/rsfv-youtube-product product/rsf
 wp() {
 	local log
 	log="$(mktemp)"
-	if ! npx wp-env run cli wp "$@" 2>"$log"; then
+	if ! wpenv run cli wp "$@" 2>"$log"; then
 		grep -v '^ℹ\|^✔\|^✖\|^Command failed' "$log" >&2 || true
 		rm -f "$log"
 		return 1
@@ -59,7 +64,7 @@ switch_theme() {
 }
 
 restore() {
-	npx wp-env run cli bash -c 'rm -f wp-content/mu-plugins/rsfv-upgrade-stable-output.php' >/dev/null 2>&1 || true
+	wpenv run cli bash -c 'rm -f wp-content/mu-plugins/rsfv-upgrade-stable-output.php' >/dev/null 2>&1 || true
 	wp plugin deactivate rsfv-old >/dev/null || true
 	wp plugin delete rsfv-old >/dev/null || true
 	wp plugin activate really-simple-featured-video >/dev/null || true
@@ -79,7 +84,7 @@ mv "$CACHE/pack/really-simple-featured-video" "$CACHE/pack/rsfv-old"
 ( cd "$CACHE/pack" && zip -qr ../rsfv-old.zip rsfv-old )
 
 echo "› Installing $FROM with fresh settings"
-npx wp-env run cli bash -c "mkdir -p wp-content/mu-plugins && cp $IN_ENV/tests/upgrade/mu-stable-output.php wp-content/mu-plugins/rsfv-upgrade-stable-output.php" >/dev/null 2>&1
+wpenv run cli bash -c "mkdir -p wp-content/mu-plugins && cp $IN_ENV/tests/upgrade/mu-stable-output.php wp-content/mu-plugins/rsfv-upgrade-stable-output.php" >/dev/null 2>&1
 settle
 wp plugin deactivate really-simple-featured-video >/dev/null || true
 wp option delete rsfv_options >/dev/null || true

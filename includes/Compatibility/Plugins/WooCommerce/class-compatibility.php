@@ -652,6 +652,11 @@ class Compatibility extends Base_Compatibility {
 			'loading'         => 'lazy',
 		);
 
+		// An inline iframe sits on the text baseline, which pushed shop card titles 7px lower than image cards.
+		if ( ! empty( $video_data['is_archives'] ) ) {
+			$iframe_attrs['style'] = 'display:block';
+		}
+
 		// Older cached copies of the Frontend class may not have this method during an update.
 		$sandbox = method_exists( $frontend, 'get_iframe_sandbox' ) ? $frontend::get_iframe_sandbox( $video_type ) : '';
 
