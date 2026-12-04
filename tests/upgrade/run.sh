@@ -11,7 +11,7 @@
 # 4. Switches to this branch, runs the admin upgrade routine, saves the same pages again.
 # 5. Diffs the two sets after removing asset versions, nonces and the plugin folder name.
 #
-# Env: RSFV_UPGRADE_FROM (default 1.5.0), RSFV_UPGRADE_THEMES, WP_BASE_URL.
+# Env: RSFV_UPGRADE_FROM (default 1.6.0), RSFV_UPGRADE_THEMES, WP_BASE_URL.
 #
 # @package RSFV
 
@@ -19,7 +19,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-FROM="${RSFV_UPGRADE_FROM:-1.5.0}"
+FROM="${RSFV_UPGRADE_FROM:-1.6.0}"
 BASE="${WP_BASE_URL:-http://localhost:8888}"
 THEMES="${RSFV_UPGRADE_THEMES:-twentytwentyfive,storefront,astra,kadence,blocksy,oceanwp}"
 CACHE="tests/upgrade/.cache"
