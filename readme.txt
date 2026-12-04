@@ -1,4 +1,4 @@
-=== Really Simple Featured Video for WooCommerce, Posts & Pages – Product Video ===
+=== Featured Video & Product Video for WooCommerce, Posts & Pages (RSFV) ===
 Contributors: jetixwp, lushkant
 Requires at least: 6.3
 Requires PHP: 8.0

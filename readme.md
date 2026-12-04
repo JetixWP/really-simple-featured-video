@@ -4,7 +4,7 @@
 [![WordPress plugin](https://img.shields.io/wordpress/plugin/v/really-simple-featured-video.svg?style=flat)](https://wordpress.org/plugins/really-simple-featured-video/)
 [![WordPress plugin](https://img.shields.io/wordpress/plugin/dt/really-simple-featured-video.svg?style=flat)](https://wordpress.org/plugins/really-simple-featured-video/) [![Installs](https://img.shields.io/wordpress/plugin/installs/really-simple-featured-video.svg)](https://wordpress.org/plugins/really-simple-featured-video/) [![License](https://img.shields.io/badge/license-GPL--2.0%2B-red.svg)](https://github.com/lushkant/really-simple-featured-video/blob/master/license.txt)
 
-# Really Simple Featured Video for WooCommerce, Posts & Pages – Product Video
+# Featured Video & Product Video for WooCommerce, Posts & Pages (RSFV)
 
 Free product video for WooCommerce. Add YouTube, Vimeo or self-hosted video to product galleries, shop pages, posts and pages.
 
