@@ -139,17 +139,6 @@ class Admin_Page {
 			</div>
 			<div class="rsfv-studio-layout">
 				<div id="rsfv-studio-page" class="rsfv-tools-app"></div>
-				<?php
-				ob_start();
-				$rsfv_promo_studio = true;
-				require RSFV_PLUGIN_DIR . 'includes/Settings/Views/html-admin-sidebar-promo.php';
-				$rsfv_sidebar = trim( ob_get_clean() );
-				?>
-				<?php if ( '' !== $rsfv_sidebar ) : ?>
-					<div class="sidebar rsfv-studio-sidebar">
-						<?php echo $rsfv_sidebar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the view. ?>
-					</div>
-				<?php endif; ?>
 			</div>
 		</div>
 		<?php

@@ -5,13 +5,19 @@
  */
 
 import { __ } from '@wordpress/i18n';
+import { useState } from '@wordpress/element';
 
 const Sidebar = () => {
-	const isPro = window.rsfvTools?.isPro || false;
-	const upgradeUrl =
-		window.rsfvTools?.upgradeUrl ||
-		'https://jetixwp.com/plugins/really-simple-featured-video/#pricing';
-	const compareUrl = upgradeUrl.replace( /#.*$/, '' ) + '#compare';
+	const card = window.rsfvTools?.upgradeCard || {};
+	const [ showCard, setShowCard ] = useState( !! card.show );
+
+	// Remember the dismissal per user with WordPress's own UI settings.
+	const dismissCard = () => {
+		if ( 'function' === typeof window.setUserSetting ) {
+			window.setUserSetting( card.setting, card.hiddenValue );
+		}
+		setShowCard( false );
+	};
 
 	return (
 		<div className="rsfv-sidebar">
@@ -59,110 +65,34 @@ const Sidebar = () => {
 				</div>
 			</div>
 
-			{ ! isPro && (
-				<div className="rsfv-sidebar-panel rsfv-upgrade-banner">
-					<h3 className="rsfv-upgrade-title">
+			{ showCard && (
+				<div className="rsfv-sidebar-panel rsfv-upgrade-card">
+					<button
+						type="button"
+						className="rsfv-upgrade-card__dismiss"
+						onClick={ dismissCard }
+					>
 						<span
-							className="dashicons dashicons-star-filled rsfv-promo-icon"
+							className="dashicons dashicons-no-alt"
 							aria-hidden="true"
 						/>
-						{ __( 'Ready to go beyond?', 'rsfv' ) }
-					</h3>
-					<p className="rsfv-upgrade-description">
-						{ __(
-							'RSFV PRO lets Video Studio auto generate videos from more templates, adds deeper WooCommerce control, full video analytics, wider theme support, and direct help from the developer.',
-							'rsfv'
-						) }
-					</p>
-					<ul className="rsfv-upgrade-features">
-						<li>
-							<strong>
-								{ __( 'Video Studio PRO', 'rsfv' ) }
-							</strong>
-							<span>
-								{ __(
-									'Auto generate videos from 20 more templates, vertical and 4K sizes, music, brand kit, every Google Font, videos in bulk',
-									'rsfv'
-								) }
-							</span>
-						</li>
-						<li>
-							<strong>
-								{ __( 'Full video analytics', 'rsfv' ) }
-							</strong>
-							<span>
-								{ __(
-									'History beyond 14 days, watch time, completion, CSV export',
-									'rsfv'
-								) }
-							</span>
-						</li>
-						<li>
-							<strong>
-								{ __( 'WooCommerce controls', 'rsfv' ) }
-							</strong>
-							<span>
-								{ __(
-									'Gallery order, thumbnails, aspect ratios',
-									'rsfv'
-								) }
-							</span>
-						</li>
-						<li>
-							<strong>
-								{ __( 'Autoplay on hover', 'rsfv' ) }
-							</strong>
-							<span>
-								{ __(
-									'Extended controls for listings and shops',
-									'rsfv'
-								) }
-							</span>
-						</li>
-						<li>
-							<strong>
-								{ __( 'Premium and custom themes', 'rsfv' ) }
-							</strong>
-							<span>
-								{ __(
-									'More supported, compatibility on request',
-									'rsfv'
-								) }
-							</span>
-						</li>
-						<li>
-							<strong>
-								{ __( 'Priority support', 'rsfv' ) }
-							</strong>
-							<span>
-								{ __(
-									'Direct help from the developer',
-									'rsfv'
-								) }
-							</span>
-						</li>
-					</ul>
-					<a
-						href={ upgradeUrl }
-						className="button button-primary rsfv-upgrade-button"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						{ __( 'See PRO plans', 'rsfv' ) }
-					</a>
-					<p className="rsfv-upgrade-trust">
-						{ __(
-							'One-time payment · lifetime updates · 14-day money-back guarantee',
-							'rsfv'
-						) }
-					</p>
-					<p className="rsfv-upgrade-compare">
+						<span className="screen-reader-text">
+							{ card.dismiss }
+						</span>
+					</button>
+					<h3 className="rsfv-upgrade-card__title">{ card.title }</h3>
+					<p>{ card.text }</p>
+					<p className="rsfv-upgrade-card__actions">
 						<a
-							href={ compareUrl }
+							href={ card.url }
+							className="button button-secondary"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							{ __( 'Compare free vs PRO →', 'rsfv' ) }
+							{ card.cta }
+							<span className="screen-reader-text">
+								{ __( '(opens in a new tab)', 'rsfv' ) }
+							</span>
 						</a>
 					</p>
 				</div>

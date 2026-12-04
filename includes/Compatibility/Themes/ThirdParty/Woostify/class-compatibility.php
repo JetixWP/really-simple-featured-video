@@ -61,7 +61,8 @@ class Compatibility extends Base_Compatibility {
 	 * @return void
 	 */
 	public function override_woo_templates() {
-		if ( ! class_exists( 'WooCommerce' ) ) {
+		// The Woo engine is only loaded when WooCommerce is active and its engine is registered.
+		if ( ! class_exists( 'WooCommerce' ) || ! class_exists( BaseWooCompatibility::class, false ) ) {
 			return;
 		}
 
@@ -77,7 +78,7 @@ class Compatibility extends Base_Compatibility {
 			add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'render_video_in_loop' ), 50 );
 		}
 
-		if ( ! function_exists( 'woostify_options' ) ) {
+		if ( ! function_exists( 'woostify_options' ) || ! function_exists( 'woostify_get_page_id' ) || ! function_exists( 'woostify_is_elementor_editor' ) || ! function_exists( 'woostify_image_alt' ) ) {
 			return;
 		}
 
@@ -228,7 +229,7 @@ class Compatibility extends Base_Compatibility {
 	 */
 	public function woostify_single_product_gallery_thumb_slide() {
 		$options = woostify_options( false );
-		if ( ! in_array( $options['shop_single_gallery_layout'], array( 'vertical', 'horizontal' ), true ) ) {
+		if ( ! is_array( $options ) || ! in_array( $options['shop_single_gallery_layout'] ?? '', array( 'vertical', 'horizontal' ), true ) ) {
 			return;
 		}
 

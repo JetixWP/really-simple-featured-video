@@ -48,7 +48,7 @@ class Compatibility extends Base_Compatibility {
 	 */
 	public function register_settings( $settings ) {
 		// Settings.
-		$settings[] = include 'class-settings.php';
+		$settings[] = include __DIR__ . '/class-settings.php';
 
 		return $settings;
 	}
@@ -84,6 +84,10 @@ class Compatibility extends Base_Compatibility {
 	 * @return void
 	 */
 	public function register_widgets( $widgets_manager ) {
+		if ( ! class_exists( '\Elementor\Widget_Base' ) || ! is_object( $widgets_manager ) || ! method_exists( $widgets_manager, 'register' ) ) {
+			return;
+		}
+
 		require_once __DIR__ . '/widgets/class-rsfv-video-widget.php';
 
 		$widgets_manager->register( new RSFV_Video_Widget() );

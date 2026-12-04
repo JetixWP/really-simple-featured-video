@@ -1,0 +1,40 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "RSFV demo store (local, mounted plugin and demo folder)",
+		"description": "For local tests only. See demo/README.md for the mount flags.",
+		"author": "JetixWP"
+	},
+	"landingPage": "/product/pour-over-brewing-kit/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "really-simple-featured-video/really-simple-featured-video.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/rsfv-demo/import.php';"
+		},
+		{
+			"step": "login",
+			"username": "admin"
+		}
+	]
+}

@@ -12,3 +12,12 @@ gulp.config.json
 report.txt
 really-simple-featured-video.zip
 /freemius/assets/img
+# Local test runs
+.wp-env.override.json
+/tests/upgrade/.cache
+/tests/e2e/.auth
+/test-results
+/playwright-report
+/artifacts
+/tests/vendor
+.phpunit.result.cache

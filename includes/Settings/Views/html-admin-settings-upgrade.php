@@ -76,11 +76,10 @@ $rsfv_pro_faqs = array(
 <div class="upgrade-content">
 
 	<section class="rsfv-pro-hero">
-		<p class="rsfv-pro-eyebrow"><span class="dashicons dashicons-tag rsfv-promo-icon" aria-hidden="true"></span><?php esc_html_e( 'Black Friday deal · up to 50% off for a limited time', 'rsfv' ); ?></p>
 		<h1 class="tab-heading"><?php esc_html_e( 'Get more out of every featured video with RSFV PRO', 'rsfv' ); ?></h1>
 		<p class="rsfv-pro-lead"><?php esc_html_e( 'Auto generate richer featured videos from templates with Video Studio PRO, know which videos people watch, control exactly how they show up in your WooCommerce store, and get help directly from the developer when you need it.', 'rsfv' ); ?></p>
 		<div class="rsfv-pro-actions">
-			<a href="<?php echo esc_url( $rsfv_pricing_url ); ?>" target="_blank" rel="noopener noreferrer" class="rsfv-button button-primary"><?php esc_html_e( 'Get PRO from $59', 'rsfv' ); ?></a>
+			<a href="<?php echo esc_url( $rsfv_pricing_url ); ?>" target="_blank" rel="noopener noreferrer" class="rsfv-button button-primary"><?php esc_html_e( 'See PRO plans', 'rsfv' ); ?></a>
 			<a href="<?php echo esc_url( $rsfv_compare_url ); ?>" target="_blank" rel="noopener noreferrer" class="rsfv-button button-secondary"><?php esc_html_e( 'Compare free vs PRO', 'rsfv' ); ?></a>
 		</div>
 		<p class="rsfv-pro-trust">

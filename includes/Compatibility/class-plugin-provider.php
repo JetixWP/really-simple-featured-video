@@ -112,7 +112,18 @@ class Plugin_Provider {
 	 */
 	public function load_plugin_compat() {
 
+		// A third-party filter may return something other than an array.
+		if ( ! is_array( $this->plugin_engines ) ) {
+			$this->plugin_engines = array();
+			return;
+		}
+
 		foreach ( $this->plugin_engines as $plugin_engine => $plugin_data ) {
+
+			// Skip malformed engine entries instead of failing the whole site.
+			if ( ! is_array( $plugin_data ) || empty( $plugin_data['file_source'] ) || empty( $plugin_data['class'] ) ) {
+				continue;
+			}
 
 			// For classes.
 			if ( isset( $plugin_data['has_class_loaded'] ) && ! class_exists( $plugin_data['has_class_loaded'] ) ) {
@@ -129,7 +140,18 @@ class Plugin_Provider {
 				continue;
 			}
 
-			require_once $plugin_data['file_source'];
+			if ( ! class_exists( $plugin_data['class'], false ) ) {
+				if ( ! is_readable( $plugin_data['file_source'] ) ) {
+					continue;
+				}
+
+				require_once $plugin_data['file_source'];
+			}
+
+			if ( ! class_exists( $plugin_data['class'], false ) || ! is_callable( array( $plugin_data['class'], 'get_instance' ) ) ) {
+				continue;
+			}
+
 			$plugin_data['class']::get_instance();
 		}
 	}
@@ -143,7 +165,7 @@ class Plugin_Provider {
 		$registered_engines = array();
 
 		foreach ( $this->plugin_engines as $engine_id => $engine_data ) {
-			$registered_engines[ $engine_id ] = $engine_data['title'];
+			$registered_engines[ $engine_id ] = $engine_data['title'] ?? $engine_id;
 		}
 
 		return $registered_engines;
@@ -158,7 +180,7 @@ class Plugin_Provider {
 		$selectable_engines = array();
 
 		foreach ( $this->plugin_engines as $engine_id => $engine_data ) {
-			$selectable_engines[ $engine_id ] = $engine_data['title'];
+			$selectable_engines[ $engine_id ] = $engine_data['title'] ?? $engine_id;
 		}
 
 		return $selectable_engines;

@@ -61,7 +61,8 @@ class Compatibility extends Base_Compatibility {
 	 * @return void
 	 */
 	public function override_woo_templates() {
-		if ( ! class_exists( 'WooCommerce' ) ) {
+		// The Woo engine is only loaded when WooCommerce is active and its engine is registered.
+		if ( ! class_exists( 'WooCommerce' ) || ! class_exists( BaseWooCompatibility::class, false ) ) {
 			return;
 		}
 
@@ -89,6 +90,11 @@ class Compatibility extends Base_Compatibility {
 	 */
 	public function set_loop_thumbnail( $html ) {
 		global $product;
+
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+			return $html;
+		}
+
 		$product_id = $product->get_id();
 
 		$product = wc_get_product( $product_id );
@@ -117,6 +123,10 @@ class Compatibility extends Base_Compatibility {
 	 */
 	public function woo_get_video( $html ) {
 		global $product;
+
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+			return $html;
+		}
 
 		$product_id = $product->get_id();
 		$post_type  = get_post_type( $product_id ) ?? '';

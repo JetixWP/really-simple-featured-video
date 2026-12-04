@@ -45,6 +45,10 @@ class Compatibility extends Base_Compatibility {
 	 * @return void
 	 */
 	public function setup() {
+		if ( ! class_exists( WooBaseCompatibility::class, false ) ) {
+			return;
+		}
+
 		if ( has_action( 'woocommerce_before_shop_loop_item_title', 'tp_create_flipper_images' ) ) {
 			$options                     = Options::get_instance();
 			$product_archives_visibility = $options->get( 'product_archives_visibility' );
@@ -66,6 +70,13 @@ class Compatibility extends Base_Compatibility {
 	 */
 	public function update_flipper_images() {
 		global $product;
+
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+			if ( function_exists( 'tp_create_flipper_images' ) ) {
+				tp_create_flipper_images();
+			}
+			return;
+		}
 
 		$product_id = $product->get_id();
 

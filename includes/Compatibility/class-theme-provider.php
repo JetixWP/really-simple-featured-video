@@ -49,7 +49,7 @@ class Theme_Provider {
 	 * @return array
 	 */
 	public function get_theme_engines() {
-		return apply_filters(
+		$engines = apply_filters(
 			'rsfv_theme_compatibility_engines',
 			array(
 				'default'           => array(
@@ -163,6 +163,9 @@ class Theme_Provider {
 				),
 			)
 		);
+
+		// A third-party filter may return something other than an array.
+		return is_array( $engines ) ? $engines : array();
 	}
 
 	/**
@@ -196,12 +199,26 @@ class Theme_Provider {
 			$theme_slug = str_replace( '-child', '', $theme_slug );
 		}
 
-		if ( ! in_array( $theme_slug, array_keys( $theme_engines ), true ) ) {
+		if ( ! in_array( $theme_slug, array_keys( $theme_engines ), true ) || ! $this->is_engine_loadable( $theme_engines[ $theme_slug ] ) ) {
 			$theme_slug = 'default';
 		}
 
-		require_once $theme_engines[ $theme_slug ]['file_source'];
-		$theme_compat = $theme_engines[ $theme_slug ]['class']::get_instance();
+		// The default engine can still be removed or broken by a third-party filter.
+		if ( ! isset( $theme_engines[ $theme_slug ] ) || ! $this->is_engine_loadable( $theme_engines[ $theme_slug ] ) ) {
+			$options->set( 'theme-engine-error', __( 'Failed at registration', 'rsfv' ) );
+			$options->set( 'active-theme-engine', __( 'Unregistered', 'rsfv' ) );
+			return;
+		}
+
+		$engine_class = $theme_engines[ $theme_slug ]['class'];
+
+		if ( ! class_exists( $engine_class, false ) ) {
+			require_once $theme_engines[ $theme_slug ]['file_source'];
+		}
+
+		if ( class_exists( $engine_class, false ) && is_callable( array( $engine_class, 'get_instance' ) ) ) {
+			$theme_compat = $engine_class::get_instance();
+		}
 
 		if ( ! $theme_compat instanceof Base_Compatibility ) {
 			$options->set( 'theme-engine-error', __( 'Failed at registration', 'rsfv' ) );
@@ -219,6 +236,25 @@ class Theme_Provider {
 	}
 
 	/**
+	 * Whether an engine entry has a class that is loaded or a file that can load it.
+	 *
+	 * @param mixed $engine_data Engine entry from the engines list.
+	 *
+	 * @return bool
+	 */
+	private function is_engine_loadable( $engine_data ) {
+		if ( ! is_array( $engine_data ) || empty( $engine_data['class'] ) ) {
+			return false;
+		}
+
+		if ( class_exists( $engine_data['class'], false ) ) {
+			return true;
+		}
+
+		return ! empty( $engine_data['file_source'] ) && is_readable( $engine_data['file_source'] );
+	}
+
+	/**
 	 * Get registered engines id and title.
 	 *
 	 * @return array
@@ -228,7 +264,7 @@ class Theme_Provider {
 		$theme_engines      = $this->get_theme_engines();
 
 		foreach ( $theme_engines as $engine_id => $engine_data ) {
-			$registered_engines[ $engine_id ] = $engine_data['title'];
+			$registered_engines[ $engine_id ] = $engine_data['title'] ?? $engine_id;
 		}
 
 		return $registered_engines;
@@ -248,7 +284,7 @@ class Theme_Provider {
 		$theme_engines = $this->get_theme_engines();
 
 		foreach ( $theme_engines as $engine_id => $engine_data ) {
-			$selectable_engines[ $engine_id ] = $engine_data['title'];
+			$selectable_engines[ $engine_id ] = $engine_data['title'] ?? $engine_id;
 		}
 
 		if ( ! Plugin::get_instance()->has_pro_active() ) {

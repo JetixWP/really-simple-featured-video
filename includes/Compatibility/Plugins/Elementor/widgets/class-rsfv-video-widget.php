@@ -220,7 +220,7 @@ class RSFV_Video_Widget extends Widget_Base {
 			return $settings;
 		}
 
-		$document = \Elementor\Plugin::$instance->documents->get_current();
+		$document = \Elementor\Plugin::$instance?->documents?->get_current();
 
 		if ( ! $document ) {
 			return $settings;
@@ -360,7 +360,7 @@ class RSFV_Video_Widget extends Widget_Base {
 	 * @return int|false
 	 */
 	private function get_current_post_id() {
-		$document = \Elementor\Plugin::$instance->documents->get_current();
+		$document = \Elementor\Plugin::$instance?->documents?->get_current();
 
 		return $document ? $document->get_main_id() : get_the_ID();
 	}
@@ -373,7 +373,7 @@ class RSFV_Video_Widget extends Widget_Base {
 	 * @return void
 	 */
 	private function render_placeholder( $message ) {
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+		if ( \Elementor\Plugin::$instance?->editor?->is_edit_mode() ) {
 			printf(
 				'<div class="rsfv-widget-placeholder" style="padding:20px;background:#f0f0f0;text-align:center;color:#666;border:1px dashed #ccc;">%s</div>',
 				esc_html( $message )

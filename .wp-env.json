@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": null,
+	"phpVersion": "8.3",
+	"plugins": [
+		".",
+		"https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip"
+	],
+	"themes": [
+		"https://downloads.wordpress.org/theme/storefront.zip",
+		"https://downloads.wordpress.org/theme/astra.zip",
+		"https://downloads.wordpress.org/theme/kadence.zip",
+		"https://downloads.wordpress.org/theme/blocksy.zip",
+		"https://downloads.wordpress.org/theme/oceanwp.zip"
+	],
+	"config": {
+		"WP_DEBUG": true,
+		"WP_MEMORY_LIMIT": "256M",
+		"WP_DEBUG_LOG": true,
+		"WP_DEBUG_DISPLAY": false,
+		"SCRIPT_DEBUG": false
+	}
+}

@@ -1,5 +1,6 @@
 # Directories
 /.wordpress-org
+/demo
 /.git
 /.github
 /.babelrc

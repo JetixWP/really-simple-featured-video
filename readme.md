@@ -4,122 +4,238 @@
 [![WordPress plugin](https://img.shields.io/wordpress/plugin/v/really-simple-featured-video.svg?style=flat)](https://wordpress.org/plugins/really-simple-featured-video/)
 [![WordPress plugin](https://img.shields.io/wordpress/plugin/dt/really-simple-featured-video.svg?style=flat)](https://wordpress.org/plugins/really-simple-featured-video/) [![Installs](https://img.shields.io/wordpress/plugin/installs/really-simple-featured-video.svg)](https://wordpress.org/plugins/really-simple-featured-video/) [![License](https://img.shields.io/badge/license-GPL--2.0%2B-red.svg)](https://github.com/lushkant/really-simple-featured-video/blob/master/license.txt)
 
-Really Simple Featured Video
-===
+# Really Simple Featured Video for WooCommerce, Posts & Pages – Product Video
 
-[🚀 [PRO] Grab the premium version at a Lifetime Deal](https://jetixwp.com/plugins/really-simple-featured-video/?utm_source=wporg&utm_medium=referral&utm_campaign=readme)
+Free product video for WooCommerce. Add YouTube, Vimeo or self-hosted video to product galleries, shop pages, posts and pages.
 
-Really Simple Featured Video plugin provides a really straightforward way of adding featured video support to your custom post types. Adding your own videos to the site is a breeze and you get an easy to use settings panel with the options you really need.
+## Description
+Show a video where your product image or featured image goes. Really Simple Featured Video adds a video to the WooCommerce product gallery and shop pages, and a featured video to posts, pages and custom post types. It is free, works with most themes, and needs no outside service.
 
-https://www.youtube.com/watch?v=xHrj2lcNS5Q
+Add a video from your Media Library (MP4 and other files your site accepts), or paste a link from YouTube (including Shorts), Vimeo (including unlisted links), Dailymotion, PeerTube, Bunny Stream, Wistia or Loom. No video yet? **Video Studio** makes one from your product or post, right in your browser.
 
-With Really Simple Featured Video you get a metabox at posts, pages, CPTs & Woo products edit screen sidebar, with a very similar interface as you're used to with featured image.
+[Take a better look at Really Simple Featured Video](https://jetixwp.com/plugins/really-simple-featured-video/?utm_source=wporg&utm_medium=referral&utm_campaign=readme)
 
-You get a really simple settings page which has all the controls you need for managing featured videos throughout your site. Explore it yourself for a better look or take a look at screenshots below.
+### How to add a video as the main product image in WooCommerce
+1. Install and activate the plugin. Products are turned on by default when WooCommerce is active.
+2. Edit a product. In the sidebar, below the Product image and Product gallery boxes, you'll find a **Featured Video** box.
+3. Upload or pick a video from your Media Library, or paste a video link. You can also set a poster image for self-hosted videos.
+4. Update the product.
 
+The video now shows as the first slide of the product gallery. Your product image and gallery images stay, right after the video. On the Shop and category pages, the video shows in place of the product image. To keep images there, turn off **Show videos at Shop/Category pages** under JetixWP > Featured Video > WooCommerce.
 
-== 👉️ Features ==
+To add videos to many products at once, open JetixWP > Video Tools and use **Bulk upload**: add rows by hand, or import a CSV or TXT file.
 
-* **Embed support from Youtube, Dailymotion and Vimeo** - You can now embed videos from Youtube, Dailymotion and Vimeo directly at each post/page/product or any custom type that supports featured images.
-* **Video Studio** - Auto generate featured videos from templates right inside WordPress, filled from the post or WooCommerce product. The video is made in your browser and saved to your Media Library.
-* **Self host videos** - Upload and feature videos on posts/pages and WooCommerce products directly from your site.
-* **Autoplay on Hover** - Enable autoplay on hover on all videos added via the plugin on the site, self hosted and embeds.
-* **WooCommerce Single and Shop Archives Support** - A straightforward implementation for WooCommerce Product Featured Video.
-* **Sticky Videos** - Add a play button at the bottom-left of your pages that opens a popup player, with display conditions, multi-video support and customizable controls.
-* **Astra Pro WooCommerce Module Support** - Support for vertical and horizontal product galleries.
-* **Salient Theme Builder (WPBakery) Support** - Support for Post Loop Builder element within Salient theme.
-* **Elementor Pro Support** - Support for Posts/archive widgets with Elementor Pro builder.
-* **Support for Core themes** - We support all the newer core themes such as TwentyTwenty Four to Classic themes.
-* **Video Controls such as Autoplay, Mute and more** - Manage everything for the featured videos, by setting them accordingly, options for these are available at settings page.
-* **Featured Video block** - Add the featured video of the current entry, or of any other post, from the block editor and Site Editor.
-* **Shortcodes** - Shortcodes to embed featured video at any post, page or product you want.
-* **Manage Featured Videos** - Manage featured videos from one single place for all your post types and skip the repetitive steps of going to the edit screen to edit each post/page/product individually.
-* **Elementor Widget** - A dedicated Featured Video widget for Elementor that seamlessly integrates with your page designs, allowing easy video embedding and customization.
+### Video as the second gallery image
+In the free plugin the video is the first slide of the product gallery, and your product images follow it. If you want your main product image first and the video second or last, the **Featured Video Order** setting in RSFV PRO does that.
 
+### Featured video instead of featured image
+Posts are turned on by default. To use featured videos on pages or custom post types, turn them on under JetixWP > Featured Video > General > Enable Post Types Support. Any post type that supports featured images can be turned on.
 
-== 👉️ Video Autoplay on Hover Support ==
+Then edit a post, set a video in the **Featured Video** box, and update. The video shows where your theme shows the featured image: on the single post, and on blog, category and tag archives. You can turn each of these on or off under JetixWP > Featured Video > Global.
 
-RSFV supports autoplaying videos on hover, just enable the feature via Settings and the videos will start to autoplay. Autoplay videos when users hover on them not by default, creating a much better experience for the user as well as the site.
+Want the video somewhere else? Use the **Featured Video block** in the block editor or the Site Editor, including inside templates and Query Loops, or the `[rsfv]` shortcode.
 
-== 👉️ WooCommerce Support ==
+### Works with my theme?
+Most likely. RSFV has a **Theme Compatibility Engine** that adapts the video to your theme. It is set to **Auto** by default and picks the engine for your active theme (child themes use their parent's engine). You can change it under JetixWP > Featured Video > General.
 
-This plugin came out of a real need with many plugins available out there yet none provides a good integration with WooCommerce.
-Really Simple Featured Video plugin provides a straightforward implementation for WooCommerce Product Featured Video, with which your set featured video loads directly into product thumbnails along with any other product images.
+Free engines are included for:
 
-== 👉️ Astra Pro WooCommerce Module Support ==
+* Twenty Twenty, Twenty Twenty-One, Twenty Twenty-Two, Twenty Twenty-Three, Twenty Twenty-Four and Twenty Twenty-Five
+* Storefront, Astra, Kadence, GeneratePress, Neve, Hestia, Go, Ollie
+* Flatsome, Divi, The7, Savoy, Electro, Woostify
 
-RSFV supports Astra Pro WooCommerce module with horizontal and vertical product gallery types, which in turn brings you more control and customizable features.
+Builders and plugins:
 
-== 👉️ Salient Theme WPBakery Builder Support ==
+* Featured Video block for the block editor and Site Editor
+* Elementor widget, plus Elementor Pro Posts/Archive and WooCommerce Product widgets
+* Bricks builder elements
+* Astra Pro WooCommerce module (vertical and horizontal product galleries)
+* Salient theme's WPBakery Post Loop Builder
+* Product Gallery Slider by Codeixer, and Product Image Flipper by TP Plugins
 
-RSFV supports Salient Theme WPBakery builder with its Post Loop Builder element, giving you more control and support for Custom post loops. You can also display Featured Video on single pages via the shortcode - [rsfv].
+Themes without their own engine use the **Default** engine, which follows standard WordPress and WooCommerce rules. If your theme still doesn't show the video, add the Featured Video block or the `[rsfv]` shortcode where you want it, and tell us your theme in the support forum.
 
-== 👉️ Elementor Pro Builder Support ==
+RSFV PRO adds engines for more premium themes: Avada, OceanWP, Jupiter X, Uncode, Divi Builder, Konte, Lay, Bravada, Lodestar, Wellco and Avanam.
 
-RSFV supports Elementor Pro builder with its Posts/archive widgets, you can use them to display Featured Videos for posts, pages and CPTs (with Featured Images). You can also display Featured Video on single pages via the shortcode - [rsfv]
+### Features
+* **WooCommerce product video** - The video goes into the product gallery on single product pages and in place of the product image on Shop and category pages.
+* **Featured video for posts, pages and custom post types** - A Featured Video box on the edit screen, with an interface like the one you know from featured images.
+* **Embeds from YouTube, Vimeo, Dailymotion, PeerTube, Bunny Stream, Wistia and Loom** - Paste the link from the video page or its share button. YouTube Shorts and unlisted Vimeo links work too.
+* **Self-hosted videos** - Upload to your Media Library, with an optional poster image. Videos load only their size, duration and first frame until they play (autoplay videos load as before).
+* **Video Studio** - Auto generate featured videos from 7 templates, filled from the post or WooCommerce product. Made in your browser and saved to your Media Library.
+* **Featured Video block** - For the block editor and Site Editor. Works in templates and Query Loops, with player settings per block.
+* **Shortcodes** - `[rsfv]` and `[rsfv_by_postid]`, with optional player settings.
+* **Video controls** - Controls, autoplay, loop, mute, picture in picture and download, set sitewide or per block and shortcode.
+* **Autoplay on hover** - For self-hosted videos and YouTube, Vimeo and Dailymotion embeds.
+* **Sticky Video** - A play button at the bottom-left of your pages that opens a popup player, with display conditions and several videos.
+* **Video Tools** - Manage every featured video from one table, upload many at once from a CSV or TXT file, and see views and plays.
+* **Video Analytics** - Views and plays for the last 14 days. Counts stay on your site and no cookie is set.
+* **Page builders** - Elementor and Elementor Pro, Bricks, Astra Pro WooCommerce module, and Salient's WPBakery Post Loop Builder.
+* **Rollbacks** - Go back to an earlier version of the plugin from JetixWP > Featured Video > Rollbacks.
 
-== 👉️ Sticky Videos Feature ==
+### Video Studio
+Video Studio auto generates short featured videos from templates, without any outside service. Open it from the Featured Video box on any post, page or product, or from the Video Studio page (under Video Tools): pick the post type and the entry, then make its video.
 
-The Sticky Videos feature adds a dynamic and engaging way to display videos on your website. With this innovative addition:
-* Create a floating play button at the bottom-left of your page
-* Support multiple videos on the same page
-* Responsive popup player that works seamlessly on mobile and desktop
-* Customize video controls including autoplay, mute, and more
-* Maintain existing plugin settings and control mechanisms
+* 7 templates: Text reveal, Image slideshow, Product card, Quote, News headline, Testimonial and Kinetic type
+* Fills itself from the post or WooCommerce product: title, price, sale price, photos and category
+* Live preview, then Make video. The video is made in your browser and saved as the post's featured video with a poster image
+* 16:9 in 720p or 1080p, or 1:1 square. The file is kept under your site's upload limit
+* The box tells you when the post changed after the video was made, so you can make it again
+* In Video Tools > Manage Featured Videos, entries without a video get an Auto Generate Video button: pick a template and it makes the video in one step
 
-== 👉️ Elementor Widget for Featured Video ==
+Making a video needs Chrome, Edge or Firefox on a secure (HTTPS) connection. Safari can preview templates but can't make the video yet. Keep the tab open while the video is being made.
 
-Our dedicated Elementor widget provides:
-* Seamless integration with Elementor page builder
-* Easy drag-and-drop Featured Video embedding
-* Full customization options for video display
-* Compatible with various post types and custom post types
-* Responsive design that adapts to different screen sizes
+### How to use the Featured Video block
+Add the **Featured Video** block from the Media category in the block editor or the Site Editor. It is never added for you: nothing on your site changes until you place the block yourself.
 
-== 👉️ How to use Shortcodes ==
+* **This entry** shows the featured video of the post, page or product the block is placed in. Place it in a single template, a Query Loop, or the content of a post, and it follows the entry it is in.
+* **Another post** shows the featured video of any post, page or product you pick. Search for a post that has a featured video and choose it.
+* **Player** settings follow your global settings, and each one can be turned on or off for that block: controls, autoplay, loop, mute, picture in picture and download.
+* **Autoplay on hover** follows the global setting and can be turned on or off per block.
+* **When there is no video** the block can show nothing, or the featured image.
+* Alignment, margin, border radius and shadow are available under the block's style settings.
 
-There are also shortcodes to embed featured video at any post, page or product you want.
+The video of a draft, private or password protected post is only shown to people who can see that post. Featured video has to be turned on for the post type in the plugin settings.
 
-[rsfv] shortcode is for displaying set featured video of the individual post anywhere in the post.
+### How to use shortcodes
+`[rsfv]` shows the featured video of the current post anywhere in that post.
 
-[rsfv_by_postid] shortcode is for displaying featured video of any post anywhere you want, you just need to pass a vaild post id to it e.g. [rsfv_by_postid post_id="281"]
+`[rsfv_by_postid]` shows the featured video of any post. Pass a valid post ID, e.g. `[rsfv_by_postid post_id="281"]`.
 
-You can send a feedback or a feature request at [github.com/smalltowndev/really-simple-featured-video](https://github.com/smalltowndev/really-simple-featured-video) Or create a thread at forums here, in any case.
+Both accept these optional attributes to change the player for that shortcode only: controls, autoplay, loop, mute, pip, download (1 or 0) and hover (on or off). e.g. `[rsfv autoplay="1" mute="1" hover="off"]`
 
-== 👉️ How to use Shortcodes ==
+Send feedback or a feature request at [github.com/JetixWP/really-simple-featured-video](https://github.com/JetixWP/really-simple-featured-video) or in the support forum here.
 
-There are also shortcodes to embed featured video at any post, page or product you want.
+### RSFV PRO
+RSFV PRO adds these features on top of the free plugin:
 
-[rsfv] shortcode is for displaying set featured video of the individual post anywhere in the post.
+* **Featured Video Order** - Put the video first, second or last in the WooCommerce product gallery.
+* **Video Studio PRO** - 20 more templates for shops, blogs, food, real estate, courses, events, local businesses and portfolios, vertical and 4K sizes, music, a brand kit, every Google Font, big uploads past your host's limit, and videos for many entries at once.
+* **Change Video Aspect Ratio** - Sitewide aspect ratio such as 16:9, 4:3, 3:2, 1:1, 9:16 or a custom ratio.
+* **Extended Video Analytics** - Longer history, watch time, completion and CSV export.
+* **Extended Autoplay on Hover** - More control over how hover autoplay works, including screen sizes.
+* **Extended Sticky Videos** - Story layout for the Sticky Video popup, with tab bars to switch between videos.
+* **More premium theme engines** - Avada, OceanWP, Jupiter X, Uncode, Divi Builder and more, plus requests for new theme compatibility.
+* **Priority support** - From our own support desk.
 
-[rsfv_by_postid] shortcode is for displaying featured video of any post anywhere you want, you just need to pass a vaild post id to it e.g. [rsfv_by_postid post_id="281"]
+[See RSFV PRO and its lifetime deal](https://jetixwp.com/plugins/really-simple-featured-video/?utm_source=wporg&utm_medium=referral&utm_campaign=readme)
 
-You can send a feedback or a feature request at [github.com/JetixWP/really-simple-featured-video](https://github.com/JetixWP/really-simple-featured-video) Or create a thread at forums here, in any case.
+## Meet Delta, from the JetixWP team
+[Delta](https://deltatheme.com/?utm_medium=wp.org&utm_source=wordpressorg&utm_campaign=readme&utm_content=description) is our latest product: an agent-first WordPress theme with built-in MCP. Describe the site you want and your AI agent builds and maintains it in clean HTML and CSS, with no page builder involved.
 
-== 👉️ Premium Features ==
+* Works with Claude, ChatGPT, Cursor and any MCP client
+* Clean HTML and CSS output, no builder markup
+* Templates for every part of your site
+* Keep writing posts in the block editor
+* Bring your own AI, no AI fee from Delta
 
-Really Simple Featured Video PRO plugin supports additional features, where we can continue to keep them maintained and updated.
-We get quite a few requests from you guys, and the plugin offers most if not all features from these requests while we continuously work towards adding more and more useful features.
+Delta is in early development and available with a Founder’s Lifetime License: one payment, lifetime updates and support, and a 30-day refund guarantee. Every Founder’s License helps us build Delta, the next big thing for AI in WordPress.
 
-<strong>RSFV PRO plugin includes these features -</strong>
+Delta replaces your current theme, so it is best for a new site or a planned rebuild. It is a separate product and is not required to use Really Simple Featured Video.
 
-* ✅ **Video Studio PRO** - Auto generate videos from 20 more templates for shops, blogs, food, real estate, courses, events, local businesses and portfolios, vertical and 4K sizes, music, a brand kit, every Google Font, big uploads past your host's limit, and videos for many entries at once.
-* ✅ **Extended Autoplay on Hover** - Customize the way video autoplay on hover works on your site all via the plugin settings.
-* ✅ **Change Video Aspect Ratio** - Apply sitewide featured video aspect ratio such as 16:9, 4:3, 3:2, 1:1, 9:16 or a custom ratio.
-* ✅ **Change Video Order at Woo Product CPT** - Set video order at single product pages of WooCommerce Product CPT.
-* ✅ **Support for more Premium/Custom Themes** - Loads additional compatibility for many supported Premium/Custom themes.
-* ✅ **Requests for Theme Compatibility** - We will take requests for additional theme compatibility.
-* ✅ **Priority Support** - Solving your problems are our priority with superfast response times.
+## Frequently Asked Questions
+### I installed it and nothing happened. What do I check?
+The plugin doesn't add videos by itself. Go through these in order:
 
-More features to come in the future, to name a few -
+1. **Set a video.** Edit a product or post and find the **Featured Video** box in the sidebar. If you can't see it, open the editor's Preferences (block editor) or Screen Options (classic editor) and turn the panel on.
+2. **Turn on the post type.** Posts are on by default, and Products too when WooCommerce is active. For pages and custom post types, go to JetixWP > Featured Video > General > Enable Post Types Support.
+3. **Check where it should show.** Blog, category and tag archives and single posts are toggled under JetixWP > Featured Video > Global. Shop and category pages for products are toggled under the WooCommerce tab.
+4. **Check the theme engine.** Under JetixWP > Featured Video > General > Theme Compatibility Engine, try **Auto** or pick your theme from the list. A PRO engine selected in the free plugin falls back to the Default engine.
+5. **Clear caches.** Empty your page cache, CDN cache, and any optimization plugin that delays scripts or lazy-loads iframes, then reload the page.
+6. **Place it yourself.** Add the Featured Video block or the `[rsfv]` shortcode where you want the video.
 
-* ✨ And more from your requests
+Still nothing? Open a thread in the support forum with your theme and version, any page builder, the WordPress, WooCommerce and plugin versions, and a link to a public page that should show a video. Please don't post passwords or login details.
 
-If you wish to grab the PRO version with a lifetime deal please do [checkout Pro at our website](https://jetixwp.com/plugins/really-simple-featured-video/?utm_source=wporg&utm_medium=referral&utm_campaign=readme)
+### My theme doesn't show the video. What can I do?
+First set the Theme Compatibility Engine to your theme or to Auto (JetixWP > Featured Video > General). If your theme isn't listed, the Default engine follows standard WordPress and WooCommerce rules, and some themes build their image areas differently.
 
-### Contribution
+You can still show the video:
+* **Block themes and the Site Editor:** add the **Featured Video** block to your single or archive template, or inside a Query Loop.
+* **Any theme:** put `[rsfv]` in the post or product content, or `[rsfv_by_postid post_id="123"]` anywhere.
+* **Elementor and Bricks:** use the plugin's Featured Video widget or element.
+
+Then tell us your theme in the support forum, so we can look at adding an engine for it.
+
+### Which themes and page builders are supported?
+Free engines: Twenty Twenty to Twenty Twenty-Five, Storefront, Astra, Kadence, GeneratePress, Neve, Hestia, Go, Ollie, Flatsome, Divi, The7, Savoy, Electro and Woostify.
+
+Builders and plugins: the Featured Video block, Elementor and Elementor Pro, Bricks, Astra Pro WooCommerce module, Salient's WPBakery Post Loop Builder, Product Gallery Slider by Codeixer, and Product Image Flipper by TP Plugins.
+
+RSFV PRO adds Avada, OceanWP, Jupiter X, Uncode, Divi Builder, Konte, Lay, Bravada, Lodestar, Wellco and Avanam. Other themes use the Default engine, which works with themes that show featured images the standard WordPress way.
+
+### Why doesn't my video autoplay on iPhone or iPad?
+Safari on iPhone and iPad only autoplays videos that are muted. To autoplay there, open JetixWP > Featured Video > Controls and turn on both **Autoplay** and **Mute sound**, for self-hosted videos, embeds, or both. The plugin already tells the browser to play the video inline on the page, not full screen.
+
+Also note:
+* Low Power Mode on an iPhone can stop autoplay. That is an iOS setting, not the plugin.
+* Autoplay on hover needs a mouse, so on phones the video waits for a tap.
+* Some video sites decide autoplay themselves. Loom always shows its own controls.
+
+### Can I show the video second in the product gallery, after the main image?
+In the free plugin the video is the first slide and your product images follow it. The Featured Video Order setting in RSFV PRO puts it first, second or last.
+
+### Does the video replace my product images?
+No. On the single product page the video is added as the first slide, and your product image and gallery images stay after it. On Shop and category pages the video shows in place of the product image. You can turn that off under JetixWP > Featured Video > WooCommerce.
+
+### Will a video slow down my shop?
+Self-hosted videos load only their size, duration and first frame until someone plays them, unless autoplay is on. Embedded videos load the player of the video site (YouTube, Vimeo and others). On busy archive pages, you can turn off videos for Shop/Category pages or blog archives in the settings.
+
+### Does updating change how videos look on my site?
+Updates keep your existing videos and settings. Version 1.6.0 changes the plugin page text, the upgrade card in our settings, and internal safety checks, not how videos are shown. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
+
+### Which video sites can I embed from?
+YouTube (including Shorts), Vimeo (including unlisted links), Dailymotion, PeerTube (any instance), Bunny Stream, Wistia and Loom. Paste the link you copy from the video page or its share button. Autoplay, loop, mute and controls follow your settings where the site supports them. Loom always shows its own controls. Autoplay on hover works with self hosted videos and YouTube, Vimeo and Dailymotion embeds.
+
+### Can I upload many videos at once?
+Yes. Open Video Tools and use the Bulk upload tab. You can add files or embed links by hand, or import a CSV or TXT file. Each row needs a post. A row without a post is discarded, and its file is not uploaded.
+
+### Is the Featured Video block added to my site automatically?
+No. Updating the plugin does not change any post or template. Add the block yourself where you want it, or keep using the featured image spot, shortcodes or your builder as before.
+
+### Do I need the block to show featured videos?
+No. Featured videos still show where your theme shows the featured image. The block is for when you want to place a video somewhere else, such as a Site Editor template, a Query Loop or inside a post, or show the video of a different post.
+
+### Can I show the featured video of another post?
+Yes. Add the block, choose "Another post" and pick a post, page or product that has a featured video. The shortcode [rsfv_by_postid post_id="281"] does the same. The video is only shown to people who are allowed to see that post.
+
+### Does Video Studio send my content to another service?
+No. Templates are played and recorded into a video file by your own browser, then uploaded to your own Media Library. Nothing is sent anywhere else.
+
+### Why can't I make a video in Safari?
+Safari doesn't let a web page read back the picture Video Studio draws, so it can't record the video. You can still pick a template and preview it. Use Chrome, Edge or Firefox to make the video.
+
+### What does Video Analytics count?
+A view is a player actually on screen. A play is someone starting the video. Hover preview does not count. Counts stay in your own database. See the Privacy section.
+
+### Is there a PRO version?
+Yes, RSFV PRO is sold on our site. See the RSFV PRO section above for what it adds.
+
+### Where can I get help?
+For the free plugin, post in the support forum here. We answer in public, so the next person with the same question finds the answer too. Please never post passwords or login details.
+
+RSFV PRO users can open a ticket from the [account page](https://jetixwp.com/account) on our site. The WordPress.org forums don't allow support for paid products.
+
+## Privacy
+Analytics stores anonymous view and play totals in your own database. It does not set a cookie, does not store IP addresses or user ids, and does not send counts to JetixWP. Free keeps 14 days of those totals. A browser tab may remember, in sessionStorage, which video was already counted during that visit.
+
+Video Studio runs entirely in your browser and your site. Templates, fonts and scripts are bundled with the plugin and nothing is loaded from or sent to outside servers.
+
+When you dismiss the PRO card in the settings, WordPress remembers it for your user account in its own screen settings (the wp-settings cookie and the user-settings user option), where it also keeps choices such as a folded admin menu. RSFV adds no option or table for it.
+
+## Credits
+Video Studio uses these libraries and fonts:
+
+* [Anime.js](https://animejs.com/) (MIT) for template animations
+* [Mediabunny](https://mediabunny.dev/) (MPL-2.0) to write MP4 and WebM files
+* Manrope, Ysabeau Office, Roboto Slab and Vollkorn fonts (SIL Open Font License 1.1), see assets/studio/fonts/LICENSE.txt
+
+## Changelog
+
+See [readme.txt](readme.txt).
+
+## Contribution
 If you have a patch, or you've stumbled upon an issue with Really Simple Featured Video plugin, you can contribute this back to the code. You can do so by creating a fork and adding a PR against it.
 It is also a plus to follow Git Flow branches.
 
-### Report bugs
+## Report bugs
 If you find a 🐞 or an issue, please [create an issue](https://github.com/JetixWP/really-simple-featured-video/issues/new).
