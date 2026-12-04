@@ -1677,7 +1677,7 @@ body.jetixwp_page_rsfv-tools #wpcontent {
 }
 
 .rsfv-bulk-table tr.is-discarded td {
-	color: #787c82;
+	color: #646970;
 }
 
 .rsfv-bulk-table tr.is-saved td {
@@ -1832,7 +1832,7 @@ body.jetixwp_page_rsfv-tools #wpcontent {
 
 .rsfv-bulk-status.is-ready,
 .rsfv-bulk-status.is-saved {
-	color: var(--jwp-rsfv__color-brand);
+	color: #00750d;
 }
 
 .rsfv-bulk-status.is-replace,
