@@ -269,7 +269,7 @@ class Diagnostics {
 					),
 				)
 			);
-			$this->add_text( $wp_admin_bar, 'header', __( 'Your theme always shows the video first', 'rsfv' ), 'rsfv-diag-header' );
+			$this->add_text( $wp_admin_bar, 'header', __( 'Your gallery always shows the video first', 'rsfv' ), 'rsfv-diag-header' );
 			$this->add_text( $wp_admin_bar, 'meta', $meta, 'rsfv-diag-meta' );
 			$this->add_link( $wp_admin_bar, 'forum', __( 'Ask on the support forum', 'rsfv' ), self::FORUM_URL );
 			return;
