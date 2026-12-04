@@ -169,6 +169,9 @@ final class Plugin {
 		\RSFV\Product_Video\Aspect_Ratio::get_instance();
 		Diagnostics::get_instance();
 
+		// Abilities for AI agents and MCP clients; adds nothing before WordPress 6.9.
+		Abilities::get_instance();
+
 		if ( class_exists( 'WooCommerce' ) ) {
 			\RSFV\Product_Video\Variation_Images::get_instance();
 		}
@@ -224,6 +227,9 @@ final class Plugin {
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-aspect-ratio.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-variation-images.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-diagnostics.php';
+
+		// Abilities API (WordPress 6.9+): AI agents and MCP clients.
+		require_once RSFV_PLUGIN_DIR . 'includes/class-abilities.php';
 
 		// Plugin compatibility.
 		require_once RSFV_PLUGIN_DIR . 'includes/Compatibility/Plugins/class-base-compatibility.php';
