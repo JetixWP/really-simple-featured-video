@@ -345,6 +345,7 @@ Video Studio uses these libraries and fonts:
 * Improvement: The Upgrade tab and PRO card no longer list video position and aspect presets as PRO
 * Compatibility: With RSFV PRO 1.41.0 or older, PRO keeps handling video position and aspect ratio exactly as before. With RSFV PRO 1.42.0, the free plugin does it, using the same settings. No setting is moved or lost in either order of updates
 * Compatibility: Electro, Woostify, Blocksy and Product Gallery Slider by Codeixer still show the video first; the position setting says so
+* Compatibility: Blocksy with RSFV PRO: the video now shows first inside the product gallery, and the position setting says so. Before, PRO placed it after the gallery
 * Dev: Tests for video position, aspect presets, the free and PRO version check, the variation image and the admin-bar check
 
 = 1.6.0 =
