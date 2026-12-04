@@ -3,11 +3,11 @@
         'name' => 'jetixwp/really-simple-featured-video',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => '180dfa332b0105e5dc68f7952b99039609cee48e',
+        'reference' => '4aaa63cb1fafe6f1a45e207726168ff8377a80d1',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'dev' => true,
+        'dev' => false,
     ),
     'versions' => array(
         'freemius/wordpress-sdk' => array(
@@ -22,7 +22,7 @@
         'jetixwp/really-simple-featured-video' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => '180dfa332b0105e5dc68f7952b99039609cee48e',
+            'reference' => '4aaa63cb1fafe6f1a45e207726168ff8377a80d1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

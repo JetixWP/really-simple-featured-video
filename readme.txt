@@ -3,7 +3,7 @@ Contributors: jetixwp, lushkant
 Requires at least: 6.3
 Requires PHP: 8.0
 Tested up to: 7.1
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 Tags: product video, woocommerce, featured video, video gallery, video
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -148,16 +148,13 @@ Delta replaces your current theme, so it is best for a new site or a planned reb
 
 == Screenshots ==
 
-1. Single post/page featured video on Twenty Twenty-Three theme.
-2. Featured video posts on Twenty Twenty-Three theme.
-3. WooCommerce Product page with self-hosted Featured Video.
-4. Featured videos management panel for all post types.
-5. Settings page view.
-6. Global settings page view.
-7. Video playback controls view at Really Simple Featured Video settings.
-8. WooCommerce settings page view.
-9. Single Page view with Featured video on Twenty nineteen theme.
-10. Showing Featured video by post id shortcode via Block editor.
+1. WooCommerce product page with a product video as the first gallery slide, followed by the product images.
+2. Shop page showing product videos in place of product images.
+3. Blog post with a featured video instead of a featured image.
+4. The Featured Video box on the edit screen: upload a video, paste a link, or open Video Studio.
+5. Video Tools: manage every featured video from one table, bulk upload, and views and plays.
+6. Video Studio: make a featured video from your product or post data, in your browser.
+7. Settings: Theme Compatibility Engine and post types.
 
 
 == Frequently Asked Questions ==
