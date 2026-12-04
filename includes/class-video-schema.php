@@ -126,13 +126,17 @@ class Video_Schema {
 
 		$cache = Meta_Cache::get_or_schedule( $post->ID );
 		$cache = is_array( $cache ) ? $cache : array();
-		$name  = ! empty( $cache['title'] ) ? $cache['title'] : get_the_title( $post );
+		$name  = self::fallback_name( $post, $cache );
+
+		// Video details for search (2.1.0): the editor's own title and description win when filled in.
+		$own_name        = trim( (string) get_post_meta( $post->ID, Video_Details::NAME_KEY, true ) );
+		$own_description = trim( (string) get_post_meta( $post->ID, Video_Details::DESCRIPTION_KEY, true ) );
 
 		$schema = array(
 			'@context'    => 'https://schema.org',
 			'@type'       => 'VideoObject',
-			'name'        => wp_strip_all_tags( $name ),
-			'description' => self::description( $post, $cache, $name ),
+			'name'        => '' !== $own_name ? wp_strip_all_tags( $own_name ) : wp_strip_all_tags( $name ),
+			'description' => '' !== $own_description ? wp_strip_all_tags( $own_description ) : self::description( $post, $cache, $name ),
 		);
 
 		$thumbnail = self::thumbnail( $post, $cache );
@@ -177,6 +181,28 @@ class Video_Schema {
 		 * @param \WP_Post $post   Post.
 		 */
 		return apply_filters( 'rsfv_video_schema', $schema, $post );
+	}
+
+	/**
+	 * Name without the editor's own title: the video's cached title, else the post title.
+	 *
+	 * @param \WP_Post $post  Post.
+	 * @param array    $cache Cached facts.
+	 * @return string
+	 */
+	public static function fallback_name( $post, $cache ) {
+		return ! empty( $cache['title'] ) ? (string) $cache['title'] : get_the_title( $post );
+	}
+
+	/**
+	 * Description without the editor's own text.
+	 *
+	 * @param \WP_Post $post  Post.
+	 * @param array    $cache Cached facts.
+	 * @return string
+	 */
+	public static function fallback_description( $post, $cache ) {
+		return self::description( $post, $cache, self::fallback_name( $post, $cache ) );
 	}
 
 	/**

@@ -174,6 +174,9 @@ final class Plugin {
 		// Abilities for AI agents and MCP clients; adds nothing before WordPress 6.9.
 		Abilities::get_instance();
 
+		// Video details for search; the AI button shows only with a connected provider (WordPress 7.0+).
+		Video_Details::get_instance();
+
 		if ( class_exists( 'WooCommerce' ) ) {
 			\RSFV\Product_Video\Variation_Images::get_instance();
 		}
@@ -239,6 +242,9 @@ final class Plugin {
 
 		// Abilities API (WordPress 6.9+): AI agents and MCP clients.
 		require_once RSFV_PLUGIN_DIR . 'includes/class-abilities.php';
+
+		// Video details for search and "Write video details" (2.1.0).
+		require_once RSFV_PLUGIN_DIR . 'includes/class-video-details.php';
 
 		// Plugin compatibility.
 		require_once RSFV_PLUGIN_DIR . 'includes/Compatibility/Plugins/class-base-compatibility.php';
