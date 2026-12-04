@@ -331,6 +331,7 @@ Video Studio uses these libraries and fonts:
 * Improvement: New sites start with the Natural aspect ratio, so self-hosted videos keep their own shape. Existing sites keep their setting
 * Improvement: Posters for embedded videos are saved on your site, so visitors' browsers don't contact the video site before they play
 * Fix: Product titles under embedded videos on Shop pages now line up with the others
+* Fix: Product thumbnails that RSFV outputs keep WordPress's decoding="async" attribute
 * Dev: Tests for click-to-load, consent, schema, the importer and theme engine positions
 
 = 2.0.0 =

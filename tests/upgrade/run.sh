@@ -134,6 +134,12 @@ normalize() {
 		s#(id="[A-Za-z_-]*nonce[A-Za-z_-]*"[^>]*value=")[0-9a-f]{10}"#${1}X"#g;
 		s#quantity_[0-9a-f]{13}#quantity_X#g;
 		s#(ct-search-(?:results|status)-)[0-9a-f]+#${1}X#g;
+		# Intended since 2.1.0 (covered by the PHPUnit and e2e tests): VideoObject JSON-LD,
+		# and display:block on Shop iframes so card titles line up.
+		s#\n<script type="application/ld\+json" class="rsfv-video-schema">.*?</script>\n##gs;
+		s#(<iframe class="rsfv-video"[^>]*?) style="display:block"#${1}#g;
+		# 2.1.0 keeps the core decoding attribute on product images (2.0.0 lost it in wp_kses).
+		s#(<img [^>]*?) decoding="async"#${1}#g;
 	' "$1"
 }
 
