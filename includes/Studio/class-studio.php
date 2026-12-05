@@ -101,6 +101,8 @@ class Studio {
 			'proNeedsUpdate' => defined( 'RSFV_PRO_VERSION' ) && version_compare( RSFV_PRO_VERSION, '1.40.0', '<' ),
 			'pluginsUrl'    => admin_url( 'plugins.php' ),
 			'upgradeUrl'    => RSFV_PLUGIN_PRO_URL . '/#pricing',
+			// Limited Time Offer line on the PRO templates card: administrators without PRO.
+			'showOffer'     => \RSFV\Upgrade_Card::offer_is_visible(),
 		);
 	}
 

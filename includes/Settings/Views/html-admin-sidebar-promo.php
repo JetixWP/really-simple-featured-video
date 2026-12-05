@@ -1,10 +1,13 @@
 <?php
 /**
- * Admin View: the Limited Time Offer box in the Settings sidebar.
+ * Admin View: the Limited Time Offer box in the Settings and Video Studio sidebars.
  *
- * The 1.5.0 promo box, back since 2.1.0 (brief decision 23): Settings page only,
- * administrators without PRO only, not dismissible. Video Tools keeps the small
- * PRO card; Video Studio and the Upgrade tab show no deal.
+ * The 1.5.0 promo box, back since 2.1.0 (brief decisions 23 and 26), in the
+ * places 1.5.0 showed it: the Settings sidebar on every tab, and the Video Studio
+ * page sidebar. Administrators without PRO only, not dismissible. Video Tools
+ * keeps the small PRO card.
+ *
+ * Set $rsfv_promo_studio to true before including it from Video Studio.
  *
  * @package RSFV
  */
@@ -13,12 +16,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// The Upgrade tab has its own PRO page and shows no deal.
-if ( ( isset( $current_tab ) && 'upgrade' === $current_tab ) || ! \RSFV\Upgrade_Card::offer_is_visible() ) {
+if ( ! \RSFV\Upgrade_Card::offer_is_visible() ) {
 	return;
 }
 
-$rsfv_pro_url            = 'https://jetixwp.com/plugins/really-simple-featured-video/?utm_campaign=settings-sidebar&utm_source=rsfv-plugin';
+$rsfv_pro_url            = 'https://jetixwp.com/plugins/really-simple-featured-video/?utm_campaign=' . ( empty( $rsfv_promo_studio ) ? 'settings-sidebar' : 'studio-sidebar' ) . '&utm_source=rsfv-plugin';
 $rsfv_checkout_url       = 'https://checkout.freemius.com/plugin/8537/plan/37071/licenses/%s/?billing_cycle=lifetime&coupon=BLACKFRIDAY26&hide_coupon=true';
 $rsfv_checkout_single    = sprintf( $rsfv_checkout_url, '1' );
 $rsfv_checkout_unlimited = sprintf( $rsfv_checkout_url, 'unlimited' );

@@ -1,6 +1,6 @@
 <?php
 /**
- * The Limited Time Offer box in the Settings sidebar (2.1.0, brief decision 23).
+ * The Limited Time Offer in the places 1.5.0 showed its promo (2.1.0, brief decisions 23 and 26).
  *
  * @package RSFV
  */
@@ -124,26 +124,113 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 		$this->assertSame( array(), $errors );
 	}
 
-	public function test_shows_on_every_settings_tab_but_upgrade() {
+	public function test_shows_on_every_settings_tab_including_upgrade() {
 		if ( Upgrade_Card::has_pro() ) {
 			$this->markTestSkipped( 'PRO is active.' );
 		}
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
-		foreach ( array( 'general', 'woocommerce', 'help' ) as $tab ) {
-			$this->assertStringContainsString( 'rsfv-bf', $this->render( $tab ), $tab );
+		foreach ( array( 'general', 'woocommerce', 'help', 'upgrade' ) as $tab ) {
+			$html = $this->render( $tab );
+			$this->assertStringContainsString( 'rsfv-bf', $html, $tab );
+			$this->assertStringContainsString( 'utm_campaign=settings-sidebar', $html, $tab );
 		}
-		$this->assertSame( '', trim( $this->render( 'upgrade' ) ) );
 	}
 
-	public function test_video_studio_and_upgrade_tab_show_no_deal() {
-		foreach ( array( 'includes/Studio/class-admin-page.php', 'includes/Settings/Views/html-admin-settings-upgrade.php' ) as $file ) {
-			if ( ! file_exists( RSFV_PLUGIN_DIR . $file ) ) {
-				continue;
-			}
-			$source = (string) file_get_contents( RSFV_PLUGIN_DIR . $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			$this->assertStringNotContainsString( 'sidebar-promo', $source, $file );
-			$this->assertStringNotContainsString( 'BLACKFRIDAY26', $source, $file );
+	/**
+	 * Render a template or callback to a string.
+	 *
+	 * @param callable $callback Prints the markup.
+	 *
+	 * @return string
+	 */
+	private function capture( $callback ) {
+		ob_start();
+		$callback();
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Video Studio page markup.
+	 *
+	 * @return string
+	 */
+	private function render_studio_page() {
+		if ( ! class_exists( '\RSFV\Studio\Admin_Page' ) ) {
+			require_once RSFV_PLUGIN_DIR . 'includes/Studio/class-admin-page.php';
 		}
+		$page = ( new ReflectionClass( '\RSFV\Studio\Admin_Page' ) )->newInstanceWithoutConstructor();
+		return $this->capture( array( $page, 'render' ) );
+	}
+
+	/**
+	 * Upgrade tab markup.
+	 *
+	 * @return string
+	 */
+	private function render_upgrade_tab() {
+		return $this->capture(
+			static function () {
+				require RSFV_PLUGIN_DIR . 'includes/Settings/Views/html-admin-settings-upgrade.php';
+			}
+		);
+	}
+
+	public function test_video_studio_sidebar_has_the_box_with_its_campaign() {
+		if ( Upgrade_Card::has_pro() ) {
+			$this->markTestSkipped( 'PRO is active.' );
+		}
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+
+		$html = $this->render_studio_page();
+		$this->assertStringContainsString( '<div class="sidebar rsfv-studio-sidebar">', $html );
+		$this->assertSame( 1, substr_count( $html, 'upgrade-box rsfv-bf' ) );
+		$this->assertStringContainsString( 'utm_campaign=studio-sidebar', $html );
+		$this->assertStringNotContainsString( 'utm_campaign=settings-sidebar', $html );
+		$this->assertSame( 3, substr_count( $html, 'coupon=BLACKFRIDAY26&#038;hide_coupon=true' ) );
+		$this->assertStringNotContainsString( 'rsfv-upgrade-card', $html );
+
+		add_filter( 'rsfv_show_offer_box', '__return_false' );
+		$html = $this->render_studio_page();
+		$this->assertStringNotContainsString( 'rsfv-studio-sidebar', $html, 'No empty sidebar column without the box.' );
+		$this->assertStringContainsString( 'id="rsfv-studio-page"', $html );
+	}
+
+	public function test_upgrade_tab_hero_eyebrow() {
+		if ( Upgrade_Card::has_pro() ) {
+			$this->markTestSkipped( 'PRO is active.' );
+		}
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+
+		$html = $this->render_upgrade_tab();
+		$this->assertStringContainsString( '<p class="rsfv-pro-eyebrow"><span class="dashicons dashicons-tag rsfv-promo-icon" aria-hidden="true"></span>Limited time offer · up to 50% off</p>', $html );
+		$this->assertStringNotContainsString( 'Black Friday', $html );
+
+		add_filter( 'rsfv_show_offer_box', '__return_false' );
+		$this->assertStringNotContainsString( 'rsfv-pro-eyebrow', $this->render_upgrade_tab() );
+	}
+
+	public function test_studio_data_turns_the_template_card_offer_on_for_admins_only() {
+		$admin  = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$editor = self::factory()->user->create( array( 'role' => 'editor' ) );
+
+		wp_set_current_user( $admin );
+		$this->assertSame( ! Upgrade_Card::has_pro(), \RSFV\Studio\Studio::get_base_data()['showOffer'] );
+
+		wp_set_current_user( $editor );
+		$this->assertFalse( \RSFV\Studio\Studio::get_base_data()['showOffer'] );
+
+		wp_set_current_user( $admin );
+		add_filter( 'rsfv_show_offer_box', '__return_false' );
+		$this->assertFalse( \RSFV\Studio\Studio::get_base_data()['showOffer'] );
+	}
+
+	public function test_studio_build_has_the_offer_line() {
+		$js = (string) file_get_contents( RSFV_PLUGIN_DIR . 'assets/js/studio/studio.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$this->assertStringContainsString( 'Limited time offer: up to 50% off', $js );
+		$this->assertStringContainsString( 'Get the PRO deal', $js );
+		$this->assertStringContainsString( 'showOffer', $js );
+		$this->assertStringNotContainsString( 'Black Friday', $js );
+		$this->assertStringNotContainsString( 'ends December', $js );
 	}
 }

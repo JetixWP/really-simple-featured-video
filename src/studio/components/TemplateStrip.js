@@ -45,6 +45,7 @@ const TemplateStrip = ( {
 	proNeedsUpdate = false,
 	pluginsUrl = '',
 	upgradeUrl,
+	showOffer = false,
 	thumbs = {},
 	ratio = 16 / 9,
 } ) => {
@@ -209,10 +210,20 @@ const TemplateStrip = ( {
 								  )
 								: promoNames.join( ', ' ) }
 						</span>
+						{ showOffer && (
+							<span className="rsfv-studio-card__deal">
+								{ __(
+									'Limited time offer: up to 50% off',
+									'rsfv'
+								) }
+							</span>
+						) }
 						<ExternalLink
 							href={ proUrl( upgradeUrl, 'studio-templates' ) }
 						>
-							{ __( 'See PRO templates', 'rsfv' ) }
+							{ showOffer
+								? __( 'Get the PRO deal', 'rsfv' )
+								: __( 'See PRO templates', 'rsfv' ) }
 						</ExternalLink>
 					</div>
 				) }

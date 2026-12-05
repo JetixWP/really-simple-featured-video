@@ -575,6 +575,19 @@ body.jetixwp_page_rsfv-settings #wpbody-content > *:not(.wrap.rsfv):not(#screen-
 	border-radius: 4px;
 }
 
+.rsfv.upgrade .rsfv-pro-eyebrow {
+	display: inline-block;
+	margin: 0 0 12px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--jwp-wtc__color-brand-light);
+	color: var(--jwp-wtc__color-brand);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
 .rsfv.upgrade .rsfv-pro-hero .tab-heading {
 	font-size: 28px;
 	line-height: 1.25;

@@ -76,6 +76,9 @@ $rsfv_pro_faqs = array(
 <div class="upgrade-content">
 
 	<section class="rsfv-pro-hero">
+		<?php if ( \RSFV\Upgrade_Card::offer_is_visible() ) : ?>
+			<p class="rsfv-pro-eyebrow"><span class="dashicons dashicons-tag rsfv-promo-icon" aria-hidden="true"></span><?php esc_html_e( 'Limited time offer · up to 50% off', 'rsfv' ); ?></p>
+		<?php endif; ?>
 		<h1 class="tab-heading"><?php esc_html_e( 'Get more out of every featured video with RSFV PRO', 'rsfv' ); ?></h1>
 		<p class="rsfv-pro-lead"><?php esc_html_e( 'Auto generate richer featured videos with Video Studio PRO, see which videos people watch and for how long, fine-tune how videos look in your store, and get help straight from the developer.', 'rsfv' ); ?></p>
 		<div class="rsfv-pro-actions">

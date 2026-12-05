@@ -1,7 +1,7 @@
 /**
  * Admin screens: the PRO upgrade card, the Limited Time Offer box and the Featured Video box.
  *
- * @package
+ * @package RSFV
  */
 
 const { test, expect } = require( '@playwright/test' );
@@ -68,11 +68,10 @@ test.describe( 'PRO upgrade card', () => {
 	test( 'is not on the dashboard, plugins screen or Video Studio', async ( {
 		page,
 	} ) => {
-		for ( const url of [
-			'/wp-admin/',
-			'/wp-admin/plugins.php',
-			'/wp-admin/admin.php?page=rsfv-studio',
-		] ) {
+		await page.goto( '/wp-admin/admin.php?page=rsfv-studio' );
+		await expect( page.locator( card ) ).toHaveCount( 0 );
+
+		for ( const url of [ '/wp-admin/', '/wp-admin/plugins.php' ] ) {
 			await page.goto( url );
 			await expect( page.locator( card ), url ).toHaveCount( 0 );
 			await expect( page.locator( offer ), url ).toHaveCount( 0 );
@@ -124,17 +123,89 @@ test.describe( 'Limited Time Offer box', () => {
 		}
 	} );
 
-	test( 'is on other Settings tabs but not the Upgrade tab', async ( {
+	test( 'is on every Settings tab; the Upgrade tab adds the offer eyebrow', async ( {
 		page,
 	} ) => {
 		await page.goto( '/wp-admin/admin.php?page=rsfv-settings&tab=help' );
 		await expect( page.locator( offer ) ).toHaveCount( 1 );
+		await expect( page.locator( '.rsfv-pro-eyebrow' ) ).toHaveCount( 0 );
+
 		await page.goto( '/wp-admin/admin.php?page=rsfv-settings&tab=upgrade' );
 		await expect(
 			page.locator( '.nav-tab-upgrade.nav-tab-active' )
 		).toBeVisible();
-		await expect( page.locator( offer ) ).toHaveCount( 0 );
-		await expect( page.locator( checkout ) ).toHaveCount( 0 );
+		await expect( page.locator( `.sidebar ${ offer }` ) ).toHaveCount( 1 );
+		await expect( page.locator( checkout ) ).toHaveCount( 3 );
+		const eyebrow = page.locator( '.rsfv-pro-hero .rsfv-pro-eyebrow' );
+		await expect( eyebrow ).toBeVisible();
+		await expect( eyebrow ).toHaveText(
+			'Limited time offer · up to 50% off'
+		);
+		await expect( eyebrow.locator( '.dashicons-tag' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.upgrade-content' ) ).not.toContainText(
+			/Black Friday|December/
+		);
+	} );
+
+	test( 'Video Studio has the box in its sidebar, with its own campaign', async ( {
+		page,
+	} ) => {
+		await page.goto( '/wp-admin/admin.php?page=rsfv-studio' );
+		const box = page.locator( `.rsfv-studio-layout > .sidebar ${ offer }` );
+		await expect( box ).toHaveCount( 1 );
+		await expect( box ).toBeVisible();
+		await expect( box.locator( '.rsfv-bf__eyebrow' ) ).toHaveText(
+			'Limited Time Offer'
+		);
+		await expect(
+			box.getByRole( 'link', { name: /Compare free vs PRO/ } )
+		).toHaveAttribute( 'href', /utm_campaign=studio-sidebar/ );
+
+		const links = await page
+			.locator( checkout )
+			.evaluateAll( ( els ) => els.map( ( a ) => a.href ) );
+		expect( links ).toHaveLength( 3 );
+		for ( const href of links ) {
+			expect( href ).toContain(
+				'billing_cycle=lifetime&coupon=BLACKFRIDAY26&hide_coupon=true'
+			);
+		}
+
+		// Two columns at desktop width: the Studio list and the sidebar.
+		const columns = await page
+			.locator( '.rsfv-studio-layout' )
+			.evaluate(
+				( el ) =>
+					el.ownerDocument.defaultView.getComputedStyle( el )
+						.gridTemplateColumns
+			);
+		expect( columns.split( ' ' ) ).toHaveLength( 2 );
+	} );
+
+	test( 'the Video Studio PRO templates card names the offer', async ( {
+		page,
+	} ) => {
+		const id = wp( [
+			'post',
+			'list',
+			'--post_type=post',
+			'--name=rsfv-video-post',
+			'--field=ID',
+		] );
+		await page.goto(
+			`/wp-admin/admin.php?page=rsfv-studio&post_id=${ id }`
+		);
+		const proCard = page.locator( '.rsfv-studio-card--pro' );
+		await expect( proCard ).toBeAttached( { timeout: 20000 } );
+		await expect( proCard.locator( '.rsfv-studio-card__deal' ) ).toHaveText(
+			'Limited time offer: up to 50% off'
+		);
+		const link = proCard.getByRole( 'link', { name: /Get the PRO deal/ } );
+		await expect( link ).toHaveAttribute(
+			'href',
+			/utm_campaign=studio-templates/
+		);
+		await expect( proCard ).not.toContainText( /Black Friday|December/ );
 	} );
 
 	test( 'dismissing the card on Video Tools leaves the offer box on Settings', async ( {
@@ -174,7 +245,7 @@ test.describe( 'Limited Time Offer box', () => {
 		await context.close();
 	} );
 
-	test( 'neither shows when PRO is active', async ( { page } ) => {
+	test( 'no offer anywhere when PRO is active', async ( { page } ) => {
 		shell(
 			'mkdir -p wp-content/mu-plugins && cp wp-content/plugins/really-simple-featured-video/tests/e2e/fixtures/rsfv-e2e-pro.php wp-content/mu-plugins/rsfv-e2e-pro.php'
 		);
@@ -186,6 +257,33 @@ test.describe( 'Limited Time Offer box', () => {
 			await expect( page.locator( offer ) ).toHaveCount( 0 );
 			await expect( page.locator( checkout ) ).toHaveCount( 0 );
 			await expect( page.locator( card ) ).toHaveCount( 0 );
+
+			await page.goto( '/wp-admin/admin.php?page=rsfv-studio' );
+			await expect( page.locator( '#rsfv-studio-page' ) ).toBeAttached();
+			await expect( page.locator( '.rsfv-studio-sidebar' ) ).toHaveCount(
+				0
+			);
+			await expect( page.locator( checkout ) ).toHaveCount( 0 );
+
+			const id = wp( [
+				'post',
+				'list',
+				'--post_type=post',
+				'--name=rsfv-video-post',
+				'--field=ID',
+			] );
+			await page.goto(
+				`/wp-admin/admin.php?page=rsfv-studio&post_id=${ id }`
+			);
+			// The stand-in has no RSFV_PRO_VERSION, so the PRO templates card still lists PRO templates, without the offer.
+			const proCard = page.locator( '.rsfv-studio-card--pro' );
+			await expect( proCard ).toBeAttached( { timeout: 20000 } );
+			await expect(
+				proCard.locator( '.rsfv-studio-card__deal' )
+			).toHaveCount( 0 );
+			await expect(
+				proCard.getByRole( 'link', { name: /See PRO templates/ } )
+			).toBeAttached();
 		} finally {
 			shell( 'rm -f wp-content/mu-plugins/rsfv-e2e-pro.php' );
 		}

@@ -850,6 +850,7 @@ const StudioModal = ( {
 						proNeedsUpdate={ !! config.proNeedsUpdate }
 						pluginsUrl={ config.pluginsUrl }
 						upgradeUrl={ config.upgradeUrl }
+						showOffer={ !! config.showOffer }
 						thumbs={ thumbs }
 						ratio={ ratio }
 					/>
