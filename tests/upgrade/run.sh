@@ -11,7 +11,10 @@
 # 4. Switches to this branch, runs the admin upgrade routine, saves the same pages again.
 # 5. Diffs the two sets after removing asset versions, nonces and the plugin folder name.
 #
-# Env: RSFV_UPGRADE_FROM (default 1.6.0), RSFV_UPGRADE_THEMES, WP_BASE_URL.
+# Env: RSFV_UPGRADE_FROM (default 1.6.0), RSFV_UPGRADE_THEMES, WP_BASE_URL,
+# RSFV_UPGRADE_PLUGINS (extra plugins kept active in both phases, e.g. wp-consent-api; must be installed),
+# RSFV_WP_ENV_ROOT (folder whose wp-env is running; defaults to this checkout).
+# A zip in tests/upgrade/.cache/rsfv-<FROM>.zip is used instead of downloading.
 #
 # @package RSFV
 
@@ -19,9 +22,13 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
+ENV_ROOT="${RSFV_WP_ENV_ROOT:-$PWD}"
+wpenv() { ( cd "$ENV_ROOT" && npx wp-env "$@" ); }
+
 FROM="${RSFV_UPGRADE_FROM:-1.6.0}"
 BASE="${WP_BASE_URL:-http://localhost:8888}"
 THEMES="${RSFV_UPGRADE_THEMES:-twentytwentyfive,storefront,astra,kadence,blocksy,oceanwp}"
+EXTRA="${RSFV_UPGRADE_PLUGINS:-}"
 CACHE="tests/upgrade/.cache"
 IN_ENV="wp-content/plugins/really-simple-featured-video"
 OUT="artifacts/upgrade"
@@ -30,7 +37,7 @@ PAGES="product/rsfv-self-hosted-product product/rsfv-youtube-product product/rsf
 wp() {
 	local log
 	log="$(mktemp)"
-	if ! npx wp-env run cli wp "$@" 2>"$log"; then
+	if ! wpenv run cli wp "$@" 2>"$log"; then
 		grep -v '^ℹ\|^✔\|^✖\|^Command failed' "$log" >&2 || true
 		rm -f "$log"
 		return 1
@@ -59,11 +66,14 @@ switch_theme() {
 }
 
 restore() {
-	npx wp-env run cli bash -c 'rm -f wp-content/mu-plugins/rsfv-upgrade-stable-output.php' >/dev/null 2>&1 || true
+	wpenv run cli bash -c 'rm -f wp-content/mu-plugins/rsfv-upgrade-stable-output.php' >/dev/null 2>&1 || true
 	wp plugin deactivate rsfv-old >/dev/null || true
 	wp plugin delete rsfv-old >/dev/null || true
 	wp plugin activate really-simple-featured-video >/dev/null || true
 	settle
+	for plugin in ${EXTRA//,/ }; do
+		wp plugin deactivate "$plugin" >/dev/null || true
+	done
 }
 trap restore EXIT
 
@@ -79,15 +89,21 @@ mv "$CACHE/pack/really-simple-featured-video" "$CACHE/pack/rsfv-old"
 ( cd "$CACHE/pack" && zip -qr ../rsfv-old.zip rsfv-old )
 
 echo "› Installing $FROM with fresh settings"
-npx wp-env run cli bash -c "mkdir -p wp-content/mu-plugins && cp $IN_ENV/tests/upgrade/mu-stable-output.php wp-content/mu-plugins/rsfv-upgrade-stable-output.php" >/dev/null 2>&1
+wpenv run cli bash -c "mkdir -p wp-content/mu-plugins && cp $IN_ENV/tests/upgrade/mu-stable-output.php wp-content/mu-plugins/rsfv-upgrade-stable-output.php" >/dev/null 2>&1
 settle
 wp plugin deactivate really-simple-featured-video >/dev/null || true
 wp option delete rsfv_options >/dev/null || true
 wp option delete rsfv_db_version >/dev/null || true
+wp option delete rsfv_install_version >/dev/null || true # 2.1.0+: an updated site never has it.
 wp plugin install "$IN_ENV/$CACHE/rsfv-old.zip" --force --activate >/dev/null
 settle
 wp plugin activate woocommerce >/dev/null
 settle
+for plugin in ${EXTRA//,/ }; do
+	wp plugin activate "$plugin" >/dev/null
+	settle
+	must_be_active "$plugin"
+done
 must_be_active rsfv-old
 must_be_active woocommerce
 wp eval '\RSFV\Plugin::get_instance()->self_updater->init();' >/dev/null
@@ -131,6 +147,12 @@ normalize() {
 		s#(ct-search-(?:results|status)-)[0-9a-f]+#${1}X#g;
 		# Storefront links the previous and next product by date; seeded products share a date, so the pick varies.
 		s#<nav class="storefront-product-pagination".*?</nav>#<nav class="storefront-product-pagination"></nav>#gs;
+		# Intended since 2.1.0 (covered by the PHPUnit and e2e tests): VideoObject JSON-LD,
+		# and display:block on Shop iframes so card titles line up.
+		s#\n<script type="application/ld\+json" class="rsfv-video-schema">.*?</script>\n##gs;
+		s#(<iframe class="rsfv-video"[^>]*?) style="display:block"#${1}#g;
+		# 2.1.0 keeps the core decoding attribute on product images (2.0.0 lost it in wp_kses).
+		s#(<img [^>]*?) decoding="async"#${1}#g;
 	' "$1"
 }
 
@@ -145,6 +167,9 @@ wp plugin activate really-simple-featured-video >/dev/null
 settle
 must_be_active really-simple-featured-video
 must_be_active woocommerce
+for plugin in ${EXTRA//,/ }; do
+	must_be_active "$plugin"
+done
 if wp plugin is-active rsfv-old; then echo "✘ rsfv-old is still active" >&2; exit 1; fi
 wp eval '\RSFV\Plugin::get_instance()->self_updater->init();' >/dev/null
 

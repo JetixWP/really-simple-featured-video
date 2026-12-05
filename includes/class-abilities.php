@@ -20,8 +20,9 @@ use function RSFV\Settings\get_post_types;
  * that user's rights on the post, the same as editing the post by hand.
  *
  * Stored data: the abilities write only the meta keys the Featured Video box already
- * writes (rsfv_source, rsfv_featured_video, rsfv_featured_embed_video). Nothing is sent
- * anywhere and no URL is fetched.
+ * writes (rsfv_source, rsfv_featured_video, rsfv_featured_embed_video, and since 2.1.0 the
+ * video details _rsfv_video_name and _rsfv_video_description). Nothing is sent anywhere and
+ * no URL is fetched.
  *
  * On WordPress older than 6.9 there is no Abilities API, and this class adds nothing.
  *
@@ -127,7 +128,7 @@ class Abilities {
 			self::GET_VIDEO,
 			array(
 				'label'         => __( 'Get featured video', 'rsfv' ),
-				'description'   => __( 'Returns the featured video of one post or product: source (self-hosted file or embed link), attachment ID or embed URL, poster and aspect ratio.', 'rsfv' ),
+				'description'   => __( 'Returns the featured video of one post or product: source (self-hosted file or embed link), attachment ID or embed URL, poster, aspect ratio, and the title and description set for search.', 'rsfv' ),
 				'input_schema'  => $post_id_only,
 				'output_schema' => self::video_schema(),
 				'execute'       => array( $this, 'execute_get' ),
@@ -210,27 +211,45 @@ class Abilities {
 			self::SET_VIDEO,
 			array(
 				'label'         => __( 'Set featured video', 'rsfv' ),
-				'description'   => __( 'Sets the featured video of one post or product. Give post_id and exactly one of: attachment_id (a video in the media library) or url (an https link from YouTube, Vimeo, Dailymotion, Bunny Stream, PeerTube, Loom or Wistia). Replaces the current video. The link is saved as given; nothing is downloaded.', 'rsfv' ),
+				'description'   => __( 'Sets the featured video of one post or product. Give post_id and exactly one of: attachment_id (a video in the media library) or url (an https link from YouTube, Vimeo, Dailymotion, Bunny Stream, PeerTube, Loom or Wistia). Replaces the current video. The link is saved as given; nothing is downloaded. Optional video_name and video_description set the title and description used in the video schema for search.', 'rsfv' ),
 				'input_schema'  => array(
 					'type'                 => 'object',
 					'properties'           => array(
-						'post_id'       => self::post_id_schema(),
-						'attachment_id' => array(
+						'post_id'           => self::post_id_schema(),
+						'attachment_id'     => array(
 							'type'        => 'integer',
 							'description' => __( 'ID of a video in the media library.', 'rsfv' ),
 							'minimum'     => 1,
 						),
-						'url'           => array(
+						'url'               => array(
 							'type'        => 'string',
 							'description' => __( 'https link to the video on YouTube, Vimeo, Dailymotion, Bunny Stream, PeerTube, Loom or Wistia.', 'rsfv' ),
 							'minLength'   => 12,
 							'maxLength'   => self::MAX_URL_CHARS,
 						),
+						'video_name'        => array(
+							'type'        => 'string',
+							'description' => __( 'Optional. The video title for search (Video details for search). An empty string clears it.', 'rsfv' ),
+							'maxLength'   => 1000,
+						),
+						'video_description' => array(
+							'type'        => 'string',
+							'description' => __( 'Optional. The video description for search. An empty string clears it.', 'rsfv' ),
+							'maxLength'   => 5000,
+						),
 					),
 					'required'             => array( 'post_id' ),
-					// post_id and exactly one of attachment_id or url.
-					'minProperties'        => 2,
-					'maxProperties'        => 2,
+					// Exactly one of attachment_id or url.
+					'oneOf'                => array(
+						array(
+							'type'     => 'object',
+							'required' => array( 'attachment_id' ),
+						),
+						array(
+							'type'     => 'object',
+							'required' => array( 'url' ),
+						),
+					),
 					'additionalProperties' => false,
 				),
 				'output_schema' => self::video_schema(),
@@ -390,6 +409,14 @@ class Abilities {
 				'post_type_enabled' => array(
 					'type'        => 'boolean',
 					'description' => __( 'Whether featured videos are turned on for this post type in RSFV settings.', 'rsfv' ),
+				),
+				'video_name'        => array(
+					'type'        => 'string',
+					'description' => __( 'Video title for search, set in Video details for search. Empty: the schema uses the video\'s own title.', 'rsfv' ),
+				),
+				'video_description' => array(
+					'type'        => 'string',
+					'description' => __( 'Video description for search. Empty: the schema uses the short description or excerpt.', 'rsfv' ),
 				),
 			),
 		);
@@ -583,7 +610,7 @@ class Abilities {
 			update_post_meta( $post->ID, RSFV_META_KEY, $attachment_id );
 			delete_post_meta( $post->ID, RSFV_EMBED_META_KEY );
 
-			return self::describe( $post );
+			return self::finish_set( $post, $input );
 		}
 
 		$url = self::supported_url( $input['url'] );
@@ -595,6 +622,34 @@ class Abilities {
 		update_post_meta( $post->ID, RSFV_SOURCE_META_KEY, 'embed' );
 		update_post_meta( $post->ID, RSFV_EMBED_META_KEY, $url );
 		delete_post_meta( $post->ID, RSFV_META_KEY );
+
+		return self::finish_set( $post, $input );
+	}
+
+	/**
+	 * Save the optional video details, then describe the post.
+	 *
+	 * @param WP_Post $post  Post.
+	 * @param array   $input Ability input.
+	 * @return array
+	 */
+	protected static function finish_set( WP_Post $post, array $input ) {
+		$fields = array(
+			'video_name'        => array( Video_Details::NAME_KEY, 'sanitize_text_field' ),
+			'video_description' => array( Video_Details::DESCRIPTION_KEY, 'sanitize_textarea_field' ),
+		);
+
+		foreach ( $fields as $field => list( $key, $sanitize ) ) {
+			if ( ! isset( $input[ $field ] ) || ! is_string( $input[ $field ] ) ) {
+				continue;
+			}
+			$value = call_user_func( $sanitize, $input[ $field ] );
+			if ( '' === $value ) {
+				delete_post_meta( $post->ID, $key );
+			} else {
+				update_post_meta( $post->ID, $key, $value );
+			}
+		}
 
 		return self::describe( $post );
 	}
@@ -766,6 +821,8 @@ class Abilities {
 			'poster_url'        => '',
 			'aspect'            => self::aspect(),
 			'post_type_enabled' => in_array( $post->post_type, get_post_types(), true ),
+			'video_name'        => (string) get_post_meta( $post->ID, Video_Details::NAME_KEY, true ),
+			'video_description' => (string) get_post_meta( $post->ID, Video_Details::DESCRIPTION_KEY, true ),
 		);
 
 		if ( ! $has_video ) {

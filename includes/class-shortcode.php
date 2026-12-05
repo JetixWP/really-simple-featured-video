@@ -7,6 +7,7 @@
 
 namespace RSFV;
 
+use RSFV\Embeds\Click_To_Load;
 use RSFV\Featuresets\Hover_Autoplay\Init as Hover_Autoplay;
 use RSFV\Featuresets\Hover_Autoplay\Utils as Hover_Utils;
 use function RSFV\Settings\get_post_types;
@@ -285,6 +286,17 @@ class Shortcode {
 			$sandbox ? ' sandbox="' . esc_attr( $sandbox ) . '"' : ''
 		);
 
+		// Poster and play button until a click, and/or a consent placeholder (2.1.0).
+		$iframe_html = Click_To_Load::wrap(
+			$iframe_html,
+			$post_id,
+			$video_type,
+			array(
+				'autoplay' => ! empty( $video_controls['autoplay'] ),
+				'hover'    => self::hover_enabled(),
+			)
+		);
+
 		// Wrap in responsive container.
 		$iframe_html = $this->wrap_in_responsive_container( $iframe_html, $video_data );
 
@@ -300,6 +312,21 @@ class Shortcode {
 			$container_attrs_string,
 			$iframe_html
 		);
+	}
+
+	/**
+	 * Whether hover autoplay is on for this render (global setting or block/shortcode override).
+	 *
+	 * @return bool
+	 */
+	public static function hover_enabled() {
+		if ( ! class_exists( Hover_Autoplay::class ) ) {
+			return false;
+		}
+
+		$settings = Hover_Autoplay::get_settings();
+
+		return ! empty( $settings['enable_hover_autoplay'] );
 	}
 
 	/**

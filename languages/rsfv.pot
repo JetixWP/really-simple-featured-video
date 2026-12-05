@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Really Simple Featured Video for WooCommerce, Posts & Pages – Product Video 1.6.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/really-simple-featured-video\n"
+"Project-Id-Version: Featured Video & Product Video for WooCommerce, Posts & Pages (RSFV) 2.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rsfv-2.1.0\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T14:16:46+00:00\n"
+"POT-Creation-Date: 2026-12-05T07:48:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: rsfv\n"
 
 #. Plugin Name of the plugin
 #: really-simple-featured-video.php
-msgid "Really Simple Featured Video for WooCommerce, Posts & Pages – Product Video"
+msgid "Featured Video & Product Video for WooCommerce, Posts & Pages (RSFV)"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -45,6 +45,7 @@ msgstr ""
 
 #: includes/Analytics/class-rest-api.php:137
 #: includes/Tools/class-bulk-import.php:149
+#: includes/Tools/class-fvp-import.php:205
 #: includes/Tools/class-rest-api.php:219
 msgid "You do not have permission to access this endpoint."
 msgstr ""
@@ -106,7 +107,9 @@ msgstr ""
 #: includes/Analytics/class-stats.php:673
 #: assets/blocks/featured-video/index.js:1
 #: assets/js/tools/index.js:29
+#: assets/js/tools/index.js:30
 #: src/blocks/featured-video/edit.js:37
+#: src/tools/components/FVPImport.js:114
 #: src/tools/components/ManageFloatingVideos.js:170
 msgid "Self-hosted"
 msgstr ""
@@ -135,20 +138,226 @@ msgid "You do not have permission to do this."
 msgstr ""
 
 #: includes/Blocks/class-rest-api.php:237
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: assets/js/tools/index.js:12
 #: assets/js/tools/index.js:29
+#: assets/js/tools/index.js:30
 #: src/studio/components/StudioPage.js:453
 #: src/tools/components/BulkUpload.js:651
+#: src/tools/components/FVPImport.js:102
 #: src/tools/components/ManageFloatingVideos.js:250
 msgid "(no title)"
 msgstr ""
 
+#: includes/class-abilities.php:106
 #: includes/class-metabox.php:132
 #: includes/Settings/class-register.php:80
 #: assets/blocks/featured-video/index.js:1
 #: src/blocks/featured-video/edit.js:196
 msgid "Featured Video"
+msgstr ""
+
+#: includes/class-abilities.php:107
+msgid "Read, set and check the featured video of posts and products (Really Simple Featured Video)."
+msgstr ""
+
+#: includes/class-abilities.php:130
+msgid "Get featured video"
+msgstr ""
+
+#: includes/class-abilities.php:131
+msgid "Returns the featured video of one post or product: source (self-hosted file or embed link), attachment ID or embed URL, poster, aspect ratio, and the title and description set for search."
+msgstr ""
+
+#: includes/class-abilities.php:147
+msgid "List posts without a featured video"
+msgstr ""
+
+#: includes/class-abilities.php:148
+msgid "Lists posts and products with no featured video, from the post types that have featured videos turned on in RSFV settings. Paged, at most 100 per page."
+msgstr ""
+
+#: includes/class-abilities.php:154
+msgid "One post type slug, such as product or post. Leave out for all enabled post types."
+msgstr ""
+
+#: includes/class-abilities.php:159
+msgid "Page number, from 1."
+msgstr ""
+
+#: includes/class-abilities.php:165
+msgid "Results per page, 1 to 100."
+msgstr ""
+
+#: includes/class-abilities.php:213
+msgid "Set featured video"
+msgstr ""
+
+#: includes/class-abilities.php:214
+msgid "Sets the featured video of one post or product. Give post_id and exactly one of: attachment_id (a video in the media library) or url (an https link from YouTube, Vimeo, Dailymotion, Bunny Stream, PeerTube, Loom or Wistia). Replaces the current video. The link is saved as given; nothing is downloaded. Optional video_name and video_description set the title and description used in the video schema for search."
+msgstr ""
+
+#: includes/class-abilities.php:221
+msgid "ID of a video in the media library."
+msgstr ""
+
+#: includes/class-abilities.php:226
+msgid "https link to the video on YouTube, Vimeo, Dailymotion, Bunny Stream, PeerTube, Loom or Wistia."
+msgstr ""
+
+#: includes/class-abilities.php:232
+msgid "Optional. The video title for search (Video details for search). An empty string clears it."
+msgstr ""
+
+#: includes/class-abilities.php:237
+msgid "Optional. The video description for search. An empty string clears it."
+msgstr ""
+
+#: includes/class-abilities.php:269
+msgid "Remove featured video"
+msgstr ""
+
+#: includes/class-abilities.php:270
+msgid "Removes the featured video from one post or product. The video file stays in the media library."
+msgstr ""
+
+#: includes/class-abilities.php:278
+msgid "True when the post had a video before this call."
+msgstr ""
+
+#: includes/class-abilities.php:296
+msgid "Diagnose featured video"
+msgstr ""
+
+#: includes/class-abilities.php:297
+msgid "Explains why a featured video may not show on a post: no video saved, its post type is off in RSFV settings, or videos are hidden on single posts. When none applies, the theme may be hiding it: open the post while signed in. If the admin bar shows \"Featured video not shown\", it lists what to try."
+msgstr ""
+
+#: includes/class-abilities.php:377
+msgid "ID of the post or product."
+msgstr ""
+
+#: includes/class-abilities.php:397
+msgid "self: a file from the media library. embed: a link to a video host. none: no video."
+msgstr ""
+
+#: includes/class-abilities.php:407
+msgid "Sitewide video shape, such as 16:9, 9:16, 1:1, natural (the video's own shape) or custom (set in RSFV PRO)."
+msgstr ""
+
+#: includes/class-abilities.php:411
+msgid "Whether featured videos are turned on for this post type in RSFV settings."
+msgstr ""
+
+#: includes/class-abilities.php:415
+msgid "Video title for search, set in Video details for search. Empty: the schema uses the video's own title."
+msgstr ""
+
+#: includes/class-abilities.php:419
+msgid "Video description for search. Empty: the schema uses the short description or excerpt."
+msgstr ""
+
+#: includes/class-abilities.php:479
+#: includes/class-abilities.php:586
+#: includes/class-abilities.php:667
+#: includes/class-abilities.php:696
+#: includes/Studio/class-rest-api.php:121
+#: includes/Tools/class-rest-api.php:457
+#: includes/Tools/class-rest-api.php:505
+#: includes/Tools/class-rest-api.php:610
+#: includes/Tools/class-rest-api.php:670
+msgid "Post not found."
+msgstr ""
+
+#. translators: %s: comma-separated post type slugs.
+#: includes/class-abilities.php:503
+msgid "That post type does not have featured videos turned on. Turned on: %s."
+msgstr ""
+
+#: includes/class-abilities.php:593
+msgid "Give exactly one of attachment_id or url."
+msgstr ""
+
+#: includes/class-abilities.php:601
+msgid "That attachment is not a video in the media library."
+msgstr ""
+
+#: includes/class-abilities.php:606
+msgid "You can't use that video file."
+msgstr ""
+
+#: includes/class-abilities.php:713
+msgid "This post has no featured video. Set one with rsfv/set-featured-video or in the Featured Video box."
+msgstr ""
+
+#. translators: %s: post type name, such as Pages.
+#: includes/class-abilities.php:726
+msgid "This post has a video, but featured videos are off for %s in RSFV settings."
+msgstr ""
+
+#: includes/class-abilities.php:740
+msgid "Videos are turned off on single posts in RSFV settings, so single post pages don't show the video."
+msgstr ""
+
+#: includes/class-abilities.php:750
+msgid "The video is saved and its post type is on. If it still doesn't show, the theme may be hiding it: open the post while signed in. If the admin bar shows \"Featured video not shown\", it lists what to try."
+msgstr ""
+
+#: includes/class-abilities.php:768
+msgid "Use an https link to a video on YouTube, Vimeo, Dailymotion, Bunny Stream, PeerTube, Loom or Wistia."
+msgstr ""
+
+#: includes/class-diagnostics.php:173
+msgid "Default (no engine for your theme)"
+msgstr ""
+
+#: includes/class-diagnostics.php:209
+msgid "Warning:"
+msgstr ""
+
+#. translators: 1: theme name, 2: compatibility engine name, e.g. Astra.
+#: includes/class-diagnostics.php:212
+msgid "Theme: %1$s · Engine: %2$s"
+msgstr ""
+
+#. translators: %s: post type plural name, e.g. Pages.
+#: includes/class-diagnostics.php:222
+msgid "Featured video off for %s"
+msgstr ""
+
+#. translators: 1: post type singular name in lowercase, e.g. page. 2: post type plural name, e.g. Pages.
+#: includes/class-diagnostics.php:234
+msgid "This %1$s has a video, but %2$s are off"
+msgstr ""
+
+#. translators: %s: post type plural name, e.g. Pages.
+#: includes/class-diagnostics.php:241
+msgid "Turn on %s in Settings →"
+msgstr ""
+
+#: includes/class-diagnostics.php:250
+#: includes/Settings/Views/html-admin-settings-help.php:74
+msgid "Featured video not shown"
+msgstr ""
+
+#: includes/class-diagnostics.php:255
+msgid "This post has a featured video, but it isn't on this page. Only you and other editors see this note."
+msgstr ""
+
+#: includes/class-diagnostics.php:259
+msgid "Your theme didn't show this video"
+msgstr ""
+
+#: includes/class-diagnostics.php:261
+msgid "Show it with the block or [rsfv] →"
+msgstr ""
+
+#: includes/class-diagnostics.php:262
+msgid "Pick a theme engine in Settings"
+msgstr ""
+
+#: includes/class-diagnostics.php:263
+msgid "Ask on the support forum"
 msgstr ""
 
 #: includes/class-metabox.php:154
@@ -199,8 +408,10 @@ msgstr ""
 #: assets/js/tools/index.js:1
 #: assets/js/tools/index.js:24
 #: assets/js/tools/index.js:29
+#: assets/js/tools/index.js:30
 #: src/blocks/featured-video/edit.js:45
 #: src/tools/components/BulkUpload.js:1646
+#: src/tools/components/FVPImport.js:114
 #: src/tools/components/ManageFloatingVideos.js:169
 #: src/tools/components/VideoTypeSelect.js:68
 msgid "Embed"
@@ -214,45 +425,205 @@ msgstr ""
 msgid "Set & Manage Videos from One Place"
 msgstr ""
 
-#: includes/class-plugin.php:258
-#: assets/js/tools/index.js:30
-#: src/tools/App.js:25
+#: includes/class-plugin.php:293
+#: assets/js/tools/index.js:35
+#: src/tools/App.js:26
 msgid "Manage Featured Videos"
 msgstr ""
 
-#: includes/class-plugin.php:259
+#: includes/class-plugin.php:294
 msgid "Settings"
 msgstr ""
 
-#: includes/class-shortcode.php:99
+#. translators: %1$s is a link to RSFV's plugin page, %2$s is a link to JetixWP's website, and %3$s is the existing html,.
+#: includes/class-plugin.php:330
+msgid "%1$s is developed and maintained by %2$s. %3$s"
+msgstr ""
+
+#: includes/class-shortcode.php:100
 msgid "Please add a post id!"
 msgstr ""
 
-#: includes/class-shortcode.php:105
+#: includes/class-shortcode.php:106
 msgid "Post not found!"
 msgstr ""
 
-#: includes/class-upgrade-card.php:99
+#. translators: Date format for the offer's last day, see https://www.php.net/manual/datetime.format.php
+#: includes/class-upgrade-card.php:131
+msgid "F j"
+msgstr ""
+
+#: includes/class-upgrade-card.php:164
 msgid "Want more from RSFV?"
 msgstr ""
 
-#: includes/class-upgrade-card.php:100
-msgid "RSFV PRO adds 20 more Video Studio templates, full video analytics, WooCommerce gallery order and thumbnail controls, more supported themes and priority support."
+#: includes/class-upgrade-card.php:165
+msgid "RSFV PRO adds video position in the product gallery, 20 more Video Studio templates, full video analytics, a custom aspect ratio and gallery thumbnail, more supported themes and priority support."
 msgstr ""
 
-#: includes/class-upgrade-card.php:101
-#: includes/Settings/Views/html-admin-settings-upgrade.php:82
+#: includes/class-upgrade-card.php:166
+#: includes/Settings/Views/html-admin-settings-upgrade.php:89
 msgid "See PRO plans"
 msgstr ""
 
-#: includes/class-upgrade-card.php:102
+#: includes/class-upgrade-card.php:167
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-upgrade-card.php:130
-#: assets/js/tools/index.js:30
+#: includes/class-upgrade-card.php:195
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:94
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-video-details.php:160
+msgid "short description"
+msgstr ""
+
+#: includes/class-video-details.php:160
+msgid "excerpt"
+msgstr ""
+
+#: includes/class-video-details.php:193
+msgid "Video details for search"
+msgstr ""
+
+#. translators: %s: "short description" on products, "excerpt" on other post types.
+#: includes/class-video-details.php:197
+msgid "Google may show these in video results. Leave them empty to use the video's own title and the %s."
+msgstr ""
+
+#: includes/class-video-details.php:201
+#: includes/class-video-details.php:248
+#: includes/Studio/class-registry.php:164
+#: includes/Tools/class-admin-tools.php:146
+#: assets/js/studio/studio.js:10
+#: assets/js/tools/index.js:29
+#: src/studio/components/StudioPage.js:394
+#: src/tools/components/FloatingVideoForm.js:318
+#: src/tools/components/ManageFloatingVideos.js:231
+msgid "Title"
+msgstr ""
+
+#: includes/class-video-details.php:205
+#: includes/class-video-details.php:249
+msgid "Description"
+msgstr ""
+
+#: includes/class-video-details.php:210
+#: includes/class-video-details.php:241
+msgid "Write video details"
+msgstr ""
+
+#. translators: %s: "short description" on products, "excerpt" on other post types.
+#: includes/class-video-details.php:214
+msgid "Drafts both fields with your site's AI provider from the title, %s and video title. Nothing changes until you click Keep."
+msgstr ""
+
+#: includes/class-video-details.php:242
+msgid "Writing…"
+msgstr ""
+
+#: includes/class-video-details.php:243
+msgid "Writing video details…"
+msgstr ""
+
+#: includes/class-video-details.php:244
+#: includes/Embeds/class-embeds-card.php:110
+msgid "Try again"
+msgstr ""
+
+#: includes/class-video-details.php:245
+#: assets/js/tools/index.js:29
+#: src/tools/components/FloatingVideoForm.js:339
+#: src/tools/components/ManageFloatingVideos.js:262
+msgid "Draft"
+msgstr ""
+
+#: includes/class-video-details.php:246
+msgid "Check it before you keep it."
+msgstr ""
+
+#: includes/class-video-details.php:247
+msgid "Keep replaces the title and description above."
+msgstr ""
+
+#: includes/class-video-details.php:250
+msgid "Keep"
+msgstr ""
+
+#: includes/class-video-details.php:251
+msgid "Discard"
+msgstr ""
+
+#: includes/class-video-details.php:252
+msgid "Draft ready."
+msgstr ""
+
+#: includes/class-video-details.php:253
+msgid "Added to the fields. Save the post to apply them."
+msgstr ""
+
+#: includes/class-video-details.php:254
+msgid "Draft discarded."
+msgstr ""
+
+#: includes/class-video-details.php:255
+msgid "No AI provider is connected."
+msgstr ""
+
+#. translators: %s: link to Settings > Connectors.
+#: includes/class-video-details.php:257
+msgid "Connect one in %s, then try again."
+msgstr ""
+
+#: includes/class-video-details.php:258
+msgid "Settings › Connectors"
+msgstr ""
+
+#: includes/class-video-details.php:259
+msgid "Ask a site admin to connect one in Settings › Connectors."
+msgstr ""
+
+#: includes/class-video-details.php:260
+msgid "Couldn't write the details."
+msgstr ""
+
+#: includes/class-video-details.php:261
+msgid "Add a title first, so there's something to write from."
+msgstr ""
+
+#: includes/class-video-details.php:263
+msgid "The AI provider didn't respond. Try again in a moment."
+msgstr ""
+
+#: includes/class-video-details.php:265
+msgid "The AI provider turned the request down. Check its connection in Settings › Connectors."
+msgstr ""
+
+#: includes/class-video-details.php:266
+msgid "The AI provider turned the request down. Ask a site admin to check its connection."
+msgstr ""
+
+#: includes/class-video-details.php:267
+msgid "The AI provider's limit was reached. Try again later."
+msgstr ""
+
+#: includes/class-video-details.php:268
+msgid "The AI provider had a problem. Try again in a moment."
+msgstr ""
+
+#: includes/class-video-details.php:269
+msgid "The answer couldn't be used. Try again."
+msgstr ""
+
+#: includes/class-video-details.php:270
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#: includes/class-video-details.php:321
+#: includes/Tools/class-fvp-import.php:428
+msgid "You can't edit this post."
 msgstr ""
 
 #: includes/Compatibility/class-theme-provider.php:56
@@ -506,13 +877,13 @@ msgstr ""
 msgid "No featured video configured for this post."
 msgstr ""
 
-#: includes/Compatibility/Plugins/WooCommerce/class-compatibility.php:128
+#: includes/Compatibility/Plugins/WooCommerce/class-compatibility.php:129
 #: assets/js/studio/studio.js:2
 #: src/studio/components/TemplateStrip.js:27
 msgid "Products"
 msgstr ""
 
-#: includes/Compatibility/Plugins/WooCommerce/class-compatibility.php:672
+#: includes/Compatibility/Plugins/WooCommerce/class-compatibility.php:678
 msgid "Product video - tap to play"
 msgstr ""
 
@@ -541,7 +912,7 @@ msgid "Featured Video Order"
 msgstr ""
 
 #: includes/Compatibility/Plugins/WooCommerce/class-settings.php:92
-msgid "Set video order on single product page/gallery, available in the Pro version."
+msgid "Pick where the video sits in the product gallery: first, second or last. Available in RSFV PRO."
 msgstr ""
 
 #: includes/Compatibility/Plugins/WooCommerce/class-settings.php:97
@@ -561,7 +932,115 @@ msgid "Default Gallery Thumb"
 msgstr ""
 
 #: includes/Compatibility/Plugins/WooCommerce/class-settings.php:112
-msgid "Set default product gallery thumb on single product page."
+msgid "Use your own image as the video's thumbnail in the product gallery. Available in RSFV PRO."
+msgstr ""
+
+#: includes/Embeds/class-click-to-load.php:98
+#: includes/Tools/class-admin-tools.php:161
+#: assets/js/tools/index.js:24
+#: assets/js/tools/index.js:29
+#: assets/js/tools/index.js:30
+#: src/tools/components/AnalyticsReport.js:191
+#: src/tools/components/BulkUpload.js:1623
+#: src/tools/components/FloatingVideoForm.js:345
+msgid "Video"
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/Embeds/class-click-to-load.php:221
+msgid "Video: %s"
+msgstr ""
+
+#. translators: %s: video host, e.g. YouTube.
+#: includes/Embeds/class-click-to-load.php:265
+msgid "%s video, not loaded"
+msgstr ""
+
+#. translators: %s: post title.
+#: includes/Embeds/class-click-to-load.php:287
+msgid "Play video: %s"
+msgstr ""
+
+#. translators: %s: video host, e.g. YouTube.
+#: includes/Embeds/class-click-to-load.php:292
+#: includes/Embeds/class-click-to-load.php:304
+msgid "%s video"
+msgstr ""
+
+#. translators: %s: video host, e.g. YouTube.
+#: includes/Embeds/class-click-to-load.php:302
+msgid "This video is hosted on %s"
+msgstr ""
+
+#. translators: %s: video host, e.g. YouTube.
+#: includes/Embeds/class-click-to-load.php:310
+msgid "Playing it loads content from %s, which may set cookies. Only this video will load."
+msgstr ""
+
+#: includes/Embeds/class-click-to-load.php:315
+msgid "Load video"
+msgstr ""
+
+#: includes/Embeds/class-click-to-load.php:316
+#: assets/js/tools/index.js:12
+#: assets/js/tools/index.js:31
+#: src/tools/components/BulkUpload.js:607
+#: src/tools/components/FVPImport.js:262
+msgid "Loading…"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:103
+msgid "Turning on…"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:104
+msgid "Turning off…"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:105
+msgid "Faster embeds are on"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:106
+msgid "Faster embeds are off"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:107
+#: includes/Embeds/class-embeds-card.php:147
+msgid "Turn on faster embeds"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:108
+msgid "Turn off again"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:109
+msgid "The setting wasn't saved. Check your connection and try again."
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:134
+msgid "Try faster video embeds"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:135
+msgid "Pages show a poster image with a play button instead of loading the YouTube or Vimeo player. The player loads when a visitor clicks, so pages open faster and nothing jumps. Videos set to autoplay load as they do now."
+msgstr ""
+
+#. translators: %s: link to Settings › Global.
+#: includes/Embeds/class-embeds-card.php:140
+msgid "Open a page with a YouTube or Vimeo video to see it. You can change this any time in %s."
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:141
+msgid "Settings › Global"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:148
+msgid "What changes"
+msgstr ""
+
+#: includes/Embeds/class-embeds-card.php:151
+msgid "Not now"
 msgstr ""
 
 #: includes/Featuresets/floating-video/class-init.php:69
@@ -617,6 +1096,26 @@ msgstr ""
 
 #: includes/Featuresets/rollback/class-rollback-downgrader-skin.php:90
 msgid "Go to Plugins page"
+msgstr ""
+
+#: includes/Product_Video/class-aspect-ratio.php:114
+msgid "Default (16:9)"
+msgstr ""
+
+#: includes/Product_Video/class-aspect-ratio.php:115
+msgid "Natural (video's own shape)"
+msgstr ""
+
+#: includes/Product_Video/class-aspect-ratio.php:116
+msgid "16:9 widescreen"
+msgstr ""
+
+#: includes/Product_Video/class-aspect-ratio.php:117
+msgid "9:16 vertical (Shorts, Reels)"
+msgstr ""
+
+#: includes/Product_Video/class-aspect-ratio.php:118
+msgid "1:1 square"
 msgstr ""
 
 #: includes/Settings/class-admin-settings.php:82
@@ -678,8 +1177,8 @@ msgid "Really Simple Featured Video Settings"
 msgstr ""
 
 #: includes/Settings/Tabs/class-analytics.php:25
-#: assets/js/tools/index.js:30
-#: src/tools/App.js:37
+#: assets/js/tools/index.js:35
+#: src/tools/App.js:38
 msgid "Analytics"
 msgstr ""
 
@@ -940,8 +1439,10 @@ msgstr ""
 #: includes/Settings/Tabs/class-general.php:121
 #: assets/js/tools/index.js:24
 #: assets/js/tools/index.js:29
+#: assets/js/tools/index.js:30
 #: src/tools/components/BulkUpload.js:1626
 #: src/tools/components/FloatingVideoForm.js:332
+#: src/tools/components/FVPImport.js:95
 #: src/tools/components/ManageFloatingVideos.js:234
 msgid "Status"
 msgstr ""
@@ -971,50 +1472,92 @@ msgstr ""
 msgid "Could not get current compatibility engine."
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:24
+#: includes/Settings/Tabs/class-global.php:28
 msgid "Global"
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:40
+#: includes/Settings/Tabs/class-global.php:44
 msgctxt "settings title"
 msgid "Blogs & Archives"
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:51
+#: includes/Settings/Tabs/class-global.php:55
 msgid "Show videos at Blog, Category and Tag archives"
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:52
+#: includes/Settings/Tabs/class-global.php:56
 msgid "When toggled on, it shows set videos at blog home and archives such as category, tag archives etc."
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:58
+#: includes/Settings/Tabs/class-global.php:62
 msgid "Show videos at Blog single posts"
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:59
+#: includes/Settings/Tabs/class-global.php:63
 msgid "When toggled on, it shows set videos at blog single posts."
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:75
+#: includes/Settings/Tabs/class-global.php:79
 msgctxt "settings title"
 msgid "Global Aspect Ratio"
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:76
-msgid "Set aspect ratio for featured videos shown sitewide."
+#: includes/Settings/Tabs/class-global.php:80
+msgid "Shape of all featured videos and product videos on your site."
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:86
+#: includes/Settings/Tabs/class-global.php:90
 msgid "Video Aspect Ratio"
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:87
-msgid "Available in the Pro version."
+#: includes/Settings/Tabs/class-global.php:92
+msgid "Default keeps the 16:9 box RSFV has always used. Natural lets self-hosted videos keep their own shape; embedded videos and Shop cards stay 16:9. A custom ratio, such as 21/9, is available in RSFV PRO."
 msgstr ""
 
-#: includes/Settings/Tabs/class-global.php:92
-msgid "Custom"
+#: includes/Settings/Tabs/class-global.php:93
+msgid "Default keeps the 16:9 box RSFV has always used. Natural lets self-hosted videos keep their own shape; embedded videos and Shop cards stay 16:9."
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:107
+msgid "With a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent, and visitors can load one video with a Load video button. Self-hosted videos are not affected."
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:109
+msgid "The WP Consent API is active on this site."
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:110
+msgid "The WP Consent API is not active on this site, so this does nothing yet."
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:112
+msgid "Adds VideoObject structured data for the featured video on single posts, pages and products. Google decides whether to show a video result."
+msgstr ""
+
+#. translators: %s: SEO plugin name, e.g. Yoast Video SEO.
+#: includes/Settings/Tabs/class-global.php:117
+msgid "%s already adds video schema, so RSFV leaves it to that plugin."
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:124
+msgctxt "settings title"
+msgid "Embeds, privacy and search"
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:135
+msgid "Click to load embedded videos"
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:136
+msgid "Show a poster and a play button, and load the YouTube, Vimeo or other player only when someone clicks. Pages load faster and keep their layout. Videos set to autoplay or autoplay on hover load as before."
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:142
+msgid "Wait for cookie consent"
+msgstr ""
+
+#: includes/Settings/Tabs/class-global.php:149
+msgid "Video schema for search engines"
 msgstr ""
 
 #: includes/Settings/Tabs/class-help.php:26
@@ -1049,146 +1592,300 @@ msgstr ""
 msgid "Help and Support"
 msgstr ""
 
+#. translators: 1: opening anchor tag, 2: closing anchor tag
 #: includes/Settings/Views/html-admin-settings-help.php:20
 msgid "We try our best to help with every support request for the free plugin. You can ask questions and get assistance by posting to the %1$sWordPress.org support forum%2$s. Because we are a small team, replies there can sometimes be delayed when many people need help at once."
 msgstr ""
 
+#. translators: 1: opening anchor tag, 2: closing anchor tag
 #: includes/Settings/Views/html-admin-settings-help.php:39
 msgid "If you need or want urgent support directly from the creator of this plugin, please consider upgrading to a JetixWP license. One-time payment options are available at %1$sJetixWP &gt; Really Simple Featured Video%2$s."
 msgstr ""
 
+#. translators: 1: opening anchor tag, 2: closing anchor tag
 #: includes/Settings/Views/html-admin-settings-help.php:59
 msgid "If you've found a bug, please submit an issue at %1$sGitHub%2$s."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:20
-#: assets/js/studio/studio.js:5
+#: includes/Settings/Views/html-admin-settings-help.php:75
+msgid "You see this note because you can edit this post and it has a featured video, but the page finished loading without it. Only people who can edit the post see the note. Visitors don't, and the check runs in your browser without sending anything anywhere."
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings-help.php:76
+msgid "Try these in order:"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings-help.php:78
+msgid "Theme engine. Under General > Theme Compatibility Engine, pick Auto or your theme. The admin bar shows the engine in use. A PRO engine selected without RSFV PRO falls back to Default."
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings-help.php:79
+msgid "Post type and display. Under General > Enable Post Types Support, make sure this post type is on. Under Global (posts) or WooCommerce (Shop and category pages), make sure videos are on for that view."
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings-help.php:80
+msgid "Caches. Clear your page cache, CDN cache and any optimization plugin that delays scripts or lazy-loads iframes, then reload."
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings-help.php:81
+msgid "Place the video yourself. In a block theme, add the Featured Video block to the template or Query Loop. In any theme, put [rsfv] in the post content. With Elementor or Bricks, use the Featured Video widget or element."
+msgstr ""
+
+#. translators: 1: opening anchor tag, 2: closing anchor tag
+#: includes/Settings/Views/html-admin-settings-help.php:87
+msgid "Still not showing? Open a thread in the %1$ssupport forum%2$s with your theme and version, any page builder, your WordPress, WooCommerce and RSFV versions, and a link to a public page that should show the video. Please never post passwords or login details."
+msgstr ""
+
+#. translators: %s: the offer's last day, like "January 31".
+#: includes/Settings/Views/html-admin-settings-upgrade.php:19
+msgid "Limited time offer · up to 50%% off · ends %s"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings-upgrade.php:24
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:569
 msgid "Auto generate videos from 20 more templates"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:21
+#: includes/Settings/Views/html-admin-settings-upgrade.php:25
 msgid "Video Studio PRO auto generates featured videos from 20 more templates for shops, blogs, food, real estate, courses, local businesses and more (Recipe, Property listing, Countdown, Coupon code, Podcast episode and others), plus 9:16, 4:5, 60 fps and 4K videos."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:25
+#: includes/Settings/Views/html-admin-settings-upgrade.php:29
 msgid "Music, brand kit and every Google Font"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:26
+#: includes/Settings/Views/html-admin-settings-upgrade.php:30
 msgid "Add a soundtrack with fades, save your colors, font and logo once for every new video, pick any Google Font, and upload big videos past your host's limit."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:30
+#: includes/Settings/Views/html-admin-settings-upgrade.php:34
 msgid "Make videos in bulk"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:31
+#: includes/Settings/Views/html-admin-settings-upgrade.php:35
 msgid "Tick products or posts on the Video Studio page and auto generate all their videos in one go, each filled from its own title, price and photos."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:35
+#: includes/Settings/Views/html-admin-settings-upgrade.php:39
+#: includes/Settings/Views/html-admin-sidebar-promo.php:68
 msgid "Full video analytics"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:36
+#: includes/Settings/Views/html-admin-settings-upgrade.php:40
 msgid "See plays, watch time and completion for every video, keep history beyond 14 days, and export to CSV."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:40
+#: includes/Settings/Views/html-admin-settings-upgrade.php:44
 msgid "WooCommerce gallery control"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:41
-msgid "Pick where the video sits in the product gallery, use your own gallery thumbnail, and set one aspect ratio for every video."
-msgstr ""
-
 #: includes/Settings/Views/html-admin-settings-upgrade.php:45
-msgid "Extended autoplay on hover"
+msgid "Pick where the video sits in the product gallery, use your own image as its gallery thumbnail, and set any aspect ratio, such as 21/9 or 4/5. The 16:9, 9:16, 1:1, 4:3 and 3:2 presets are free."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:46
-msgid "Preview videos on hover in shop, archive and listing pages, with finer control over how they play."
-msgstr ""
-
-#: includes/Settings/Views/html-admin-settings-upgrade.php:50
+#: includes/Settings/Views/html-admin-settings-upgrade.php:49
 msgid "Premium and custom theme support"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:51
+#: includes/Settings/Views/html-admin-settings-upgrade.php:50
 msgid "Works with more premium themes out of the box. Using something unusual? Ask and we will add support."
 msgstr ""
 
+#: includes/Settings/Views/html-admin-settings-upgrade.php:54
+msgid "Extended autoplay on hover"
+msgstr ""
+
 #: includes/Settings/Views/html-admin-settings-upgrade.php:55
+msgid "Preview videos on hover in shop, archive and listing pages, with finer control over how they play."
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings-upgrade.php:59
 msgid "Priority support from the developer"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:56
+#: includes/Settings/Views/html-admin-settings-upgrade.php:60
 msgid "Skip the forum queue. Your questions go straight to the person who builds the plugin, and your feature requests go to the front of the line."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:62
+#: includes/Settings/Views/html-admin-settings-upgrade.php:66
 msgid "Is this a subscription?"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:63
+#: includes/Settings/Views/html-admin-settings-upgrade.php:67
 msgid "No. You pay once and receive updates for life. There are no renewals and nothing to cancel."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:66
+#: includes/Settings/Views/html-admin-settings-upgrade.php:70
 msgid "Will my current settings and videos carry over?"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:67
+#: includes/Settings/Views/html-admin-settings-upgrade.php:71
 msgid "Yes. PRO runs alongside the free plugin and adds to it. Nothing is reset or removed when you upgrade."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:70
+#: includes/Settings/Views/html-admin-settings-upgrade.php:74
 msgid "What if PRO does not work for me?"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:71
+#: includes/Settings/Views/html-admin-settings-upgrade.php:75
 msgid "Ask for a refund within 14 days of purchase and you get your money back, no questions asked."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:79
+#: includes/Settings/Views/html-admin-settings-upgrade.php:86
 msgid "Get more out of every featured video with RSFV PRO"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:80
-msgid "Auto generate richer featured videos from templates with Video Studio PRO, know which videos people watch, control exactly how they show up in your WooCommerce store, and get help directly from the developer when you need it."
+#: includes/Settings/Views/html-admin-settings-upgrade.php:87
+msgid "Auto generate richer featured videos with Video Studio PRO, see which videos people watch and for how long, fine-tune how videos look in your store, and get help straight from the developer."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:83
+#: includes/Settings/Views/html-admin-settings-upgrade.php:89
+msgid "Get PRO from $59"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-settings-upgrade.php:90
 msgid "Compare free vs PRO"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:86
+#: includes/Settings/Views/html-admin-settings-upgrade.php:93
 msgid "One-time payment"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:87
+#: includes/Settings/Views/html-admin-settings-upgrade.php:94
 msgid "Lifetime updates"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:88
+#: includes/Settings/Views/html-admin-settings-upgrade.php:95
 msgid "14-day money-back guarantee"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:93
+#: includes/Settings/Views/html-admin-settings-upgrade.php:100
 msgid "What you unlock"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:108
+#: includes/Settings/Views/html-admin-settings-upgrade.php:115
 msgid "Common questions"
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings-upgrade.php:120
+#. translators: 1: opening anchor tag, 2: closing anchor tag
+#: includes/Settings/Views/html-admin-settings-upgrade.php:127
 msgid "Still unsure? Email %1$skrishna@jetixwp.com%2$s and I will personally get back to you."
 msgstr ""
 
-#: includes/Settings/Views/html-admin-settings.php:67
+#: includes/Settings/Views/html-admin-settings.php:68
 msgid "Save changes"
+msgstr ""
+
+#. translators: %s: the offer's last day, like "January 31".
+#: includes/Settings/Views/html-admin-sidebar-promo.php:29
+msgid "Ends %s"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:34
+msgid "Limited Time Offer"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:35
+msgid "Up to 50% off"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:37
+msgid "RSFV PRO for life, from $59"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:43
+msgid "Unlimited sites"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:44
+msgid "Best value · save 50%"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:46
+#: includes/Settings/Views/html-admin-sidebar-promo.php:55
+msgid "Regular price"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:46
+#: includes/Settings/Views/html-admin-sidebar-promo.php:55
+msgid "Offer price"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:52
+msgid "Single site"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:53
+msgid "Save 34%"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:59
+msgid "Claim 50% off"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:60
+msgid "One-time payment · lifetime updates · no renewals"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:61
+msgid "Secure checkout · 14-day money-back guarantee"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:64
+msgid "What PRO adds"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:66
+#: assets/js/studio/studio.js:6
+#: src/studio/components/StudioModal.js:562
+msgid "Video Studio PRO"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:66
+msgid "auto generate videos from 20 more templates, in vertical and 4K sizes, with music, a brand kit, every Google Font, and for many entries at once"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:67
+msgid "Priority support"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:67
+msgid "direct help from the developer"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:68
+msgid "history beyond 14 days, watch time, completion, CSV export"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:69
+msgid "WooCommerce controls"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:69
+msgid "video position in the gallery, custom aspect ratio, gallery thumbnail"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:70
+#: assets/blocks/featured-video/index.js:1
+#: src/blocks/featured-video/edit.js:426
+msgid "Autoplay on hover"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:70
+msgid "extended controls for listings and shops"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:71
+msgid "Premium and custom themes"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:71
+msgid "more supported, compatibility on request"
+msgstr ""
+
+#: includes/Settings/Views/html-admin-sidebar-promo.php:73
+msgid "Compare free vs PRO →"
 msgstr ""
 
 #: includes/Studio/class-admin-page.php:58
@@ -1282,16 +1979,6 @@ msgstr ""
 
 #: includes/Studio/class-registry.php:156
 msgid "Images"
-msgstr ""
-
-#: includes/Studio/class-registry.php:164
-#: includes/Tools/class-admin-tools.php:146
-#: assets/js/studio/studio.js:9
-#: assets/js/tools/index.js:29
-#: src/studio/components/StudioPage.js:394
-#: src/tools/components/FloatingVideoForm.js:318
-#: src/tools/components/ManageFloatingVideos.js:231
-msgid "Title"
 msgstr ""
 
 #: includes/Studio/class-registry.php:172
@@ -1537,14 +2224,6 @@ msgstr ""
 msgid "1:1, 1080 x 1080 (square)"
 msgstr ""
 
-#: includes/Studio/class-rest-api.php:121
-#: includes/Tools/class-rest-api.php:457
-#: includes/Tools/class-rest-api.php:505
-#: includes/Tools/class-rest-api.php:610
-#: includes/Tools/class-rest-api.php:670
-msgid "Post not found."
-msgstr ""
-
 #: includes/Studio/class-rest-api.php:124
 msgid "You are not allowed to add videos to this post."
 msgstr ""
@@ -1595,19 +2274,9 @@ msgid "Video Status & Type"
 msgstr ""
 
 #: includes/Tools/class-admin-tools.php:156
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:398
 msgid "Action"
-msgstr ""
-
-#: includes/Tools/class-admin-tools.php:161
-#: assets/js/tools/index.js:24
-#: assets/js/tools/index.js:29
-#: assets/js/tools/index.js:30
-#: src/tools/components/AnalyticsReport.js:191
-#: src/tools/components/BulkUpload.js:1623
-#: src/tools/components/FloatingVideoForm.js:345
-msgid "Video"
 msgstr ""
 
 #: includes/Tools/class-bulk-import.php:176
@@ -1737,11 +2406,42 @@ msgstr ""
 msgid "This row was skipped."
 msgstr ""
 
-#: includes/Tools/class-register.php:81
+#: includes/Tools/class-fvp-import.php:314
+#: assets/js/tools/index.js:30
+#: src/tools/components/FVPImport.js:157
+msgid "The Featured Video Plus data couldn't be read."
+msgstr ""
+
+#: includes/Tools/class-fvp-import.php:325
+msgid "Already has an RSFV video."
+msgstr ""
+
+#. translators: %s: post type plural name, e.g. Pages.
+#: includes/Tools/class-fvp-import.php:332
+msgid "RSFV is off for %s. Turn it on under Settings › General › Enable Post Types Support."
+msgstr ""
+
+#: includes/Tools/class-fvp-import.php:343
+msgid "The video file is no longer in the Media Library."
+msgstr ""
+
+#: includes/Tools/class-fvp-import.php:354
+msgid "Featured Video Plus couldn't play this link either. Check it in the post."
+msgstr ""
+
+#: includes/Tools/class-fvp-import.php:359
+msgid "It's embed code, not a link. Add the video again in RSFV."
+msgstr ""
+
+#: includes/Tools/class-fvp-import.php:367
+msgid "The link isn't from a host RSFV supports (YouTube, Vimeo, Dailymotion, PeerTube, Bunny Stream, Wistia, Loom) or a Media Library file."
+msgstr ""
+
+#: includes/Tools/class-register.php:83
 msgid "RSFV Tools"
 msgstr ""
 
-#: includes/Tools/class-register.php:82
+#: includes/Tools/class-register.php:84
 msgid "&nbsp;↳ Video Tools"
 msgstr ""
 
@@ -1887,11 +2587,6 @@ msgstr ""
 #: assets/blocks/featured-video/index.js:1
 #: src/blocks/featured-video/edit.js:421
 msgid "Global player settings"
-msgstr ""
-
-#: assets/blocks/featured-video/index.js:1
-#: src/blocks/featured-video/edit.js:426
-msgid "Autoplay on hover"
 msgstr ""
 
 #: assets/blocks/featured-video/index.js:1
@@ -2123,288 +2818,298 @@ msgstr ""
 
 #: assets/js/studio/studio.js:2
 #: assets/js/studio/studio.js:3
-#: src/studio/components/TemplateStrip.js:97
-#: src/studio/components/TemplateStrip.js:128
+#: src/studio/components/TemplateStrip.js:99
+#: src/studio/components/TemplateStrip.js:130
 msgid "Templates"
 msgstr ""
 
 #: assets/js/studio/studio.js:2
-#: src/studio/components/TemplateStrip.js:102
+#: src/studio/components/TemplateStrip.js:104
 msgid "Show templates"
 msgstr ""
 
 #. translators: %d: number of templates.
 #: assets/js/studio/studio.js:3
-#: src/studio/components/TemplateStrip.js:115
+#: src/studio/components/TemplateStrip.js:117
 msgid "All %d"
 msgstr ""
 
 #: assets/js/studio/studio.js:3
-#: src/studio/components/TemplateStrip.js:167
+#: src/studio/components/TemplateStrip.js:169
 msgid "Update RSFV PRO"
 msgstr ""
 
 #: assets/js/studio/studio.js:3
-#: src/studio/components/TemplateStrip.js:170
+#: src/studio/components/TemplateStrip.js:172
 msgid "Version 1.40.0 or newer adds its templates, sizes, music and brand kit here."
 msgstr ""
 
 #: assets/js/studio/studio.js:3
-#: src/studio/components/TemplateStrip.js:177
+#: assets/js/tools/index.js:33
+#: src/studio/components/TemplateStrip.js:179
+#: src/tools/components/FVPImport.js:429
 msgid "Go to Plugins"
 msgstr ""
 
 #. translators: %d: number of PRO templates.
 #: assets/js/studio/studio.js:4
-#: src/studio/components/TemplateStrip.js:189
+#: src/studio/components/TemplateStrip.js:191
 msgid "%d more template"
 msgid_plural "%d more templates"
 msgstr[0] ""
 msgstr[1] ""
 
 #: assets/js/studio/studio.js:4
-#: assets/js/studio/studio.js:5
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioModal.js:543
 #: src/studio/components/StudioModal.js:564
 #: src/studio/components/StudioPage.js:328
-#: src/studio/components/TemplateStrip.js:199
+#: src/studio/components/TemplateStrip.js:201
 msgid "PRO"
 msgstr ""
 
 #. translators: 1: a few template names, 2: how many more.
 #: assets/js/studio/studio.js:5
-#: src/studio/components/TemplateStrip.js:206
+#: src/studio/components/TemplateStrip.js:208
 msgid "%1$s and %2$d more"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
-#: src/studio/components/TemplateStrip.js:215
+#. translators: %s: the offer's last day, like "January 31".
+#: assets/js/studio/studio.js:6
+#: src/studio/components/TemplateStrip.js:218
+msgid "Limited time offer: up to 50%% off, ends %s"
+msgstr ""
+
+#: assets/js/studio/studio.js:6
+#: src/studio/components/TemplateStrip.js:230
+msgid "Get the PRO deal"
+msgstr ""
+
+#: assets/js/studio/studio.js:6
+#: src/studio/components/TemplateStrip.js:231
 msgid "See PRO templates"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/thumbs.js:81
 msgid "Template thumbnails"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
-#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:8
 #: src/studio/components/AutoGenerate.js:106
 #: src/studio/components/StudioModal.js:178
 msgid "Video preview"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
-#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:8
 #: src/studio/components/AutoGenerate.js:132
 #: src/studio/components/StudioModal.js:196
 msgid "Video Studio could not start."
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:447
 msgid "The video is still being made. Close anyway?"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:471
 msgid "This browser cannot encode video. Try Chrome, Edge or Firefox."
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:466
 msgid "Rendering needs Chrome, Edge or Firefox. Preview works here."
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:461
 msgid "Rendering needs a secure (HTTPS) connection to this site. Preview works here."
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:525
 msgid "Content"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:528
 msgid "Style"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:541
 msgid "Music & Brand Kit"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
-#: src/studio/components/StudioModal.js:562
-msgid "Video Studio PRO"
-msgstr ""
-
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:575
 msgid "A soundtrack with fade in and out"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:581
 msgid "A brand kit with your colors, font and logo"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:586
 msgid "Every Google Font"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:588
 msgid "Vertical, 4:5, 60 fps and 4K sizes"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:597
 msgid "Get PRO"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:621
 msgid "Done"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:369
 #: src/studio/components/StudioModal.js:622
 msgid "Close"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
-#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:8
 #: src/studio/components/StudioModal.js:626
-#: src/studio/components/StudioModal.js:938
+#: src/studio/components/StudioModal.js:940
 msgid "Video Studio"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:281
 #: src/studio/components/StudioModal.js:644
 msgid "Frame size"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
+#: assets/js/studio/studio.js:6
 #: src/studio/components/StudioModal.js:668
 msgid "Video options"
 msgstr ""
 
-#: assets/js/studio/studio.js:5
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:296
 #: src/studio/components/StudioModal.js:677
 msgid "Also use the poster as featured image"
 msgstr ""
 
 #. translators: 1: video size, 2: upload limit.
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:382
 msgid "The video is %1$s, but this site accepts uploads up to %2$s. Try a smaller size."
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:698
 msgid "Make again"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:699
 msgid "Make video"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:730
 msgid "Saved to the Media Library and set as the featured video."
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:734
 msgid "Saved as this post’s featured video. Update the post to keep other changes."
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:765
 msgid "Making the video"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:766
 msgid "Uploading"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:776
 msgid "Keep this tab open until it finishes."
 msgstr ""
 
-#: assets/js/studio/studio.js:6
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:9
 #: assets/js/tools/index.js:28
 #: assets/js/tools/index.js:29
+#: assets/js/tools/index.js:34
 #: src/studio/components/AutoGenerate.js:370
 #: src/studio/components/StudioModal.js:787
 #: src/tools/components/BulkUpload.js:1786
 #: src/tools/components/FloatingVideoForm.js:563
+#: src/tools/components/FVPImport.js:452
 msgid "Cancel"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:802
 msgid "Pause"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:803
 msgid "Play"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:813
 msgid "Time"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:835
 msgid "Loop is on"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
+#: assets/js/studio/studio.js:7
 #: src/studio/components/StudioModal.js:836
 msgid "Loop is off"
 msgstr ""
 
-#: assets/js/studio/studio.js:6
-#: src/studio/components/StudioModal.js:889
+#: assets/js/studio/studio.js:7
+#: src/studio/components/StudioModal.js:891
 msgid "Switch template?"
 msgstr ""
 
 #. translators: %s: template name.
-#: assets/js/studio/studio.js:7
-#: src/studio/components/StudioModal.js:897
+#: assets/js/studio/studio.js:8
+#: src/studio/components/StudioModal.js:899
 msgid "Your changes to %s will be lost. The new template starts again from this entry."
 msgstr ""
 
-#: assets/js/studio/studio.js:7
-#: src/studio/components/StudioModal.js:909
+#: assets/js/studio/studio.js:8
+#: src/studio/components/StudioModal.js:911
 msgid "Keep editing"
 msgstr ""
 
-#: assets/js/studio/studio.js:7
-#: src/studio/components/StudioModal.js:918
+#: assets/js/studio/studio.js:8
+#: src/studio/components/StudioModal.js:920
 msgid "Switch template"
 msgstr ""
 
-#: assets/js/studio/studio.js:7
 #: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: assets/js/tools/index.js:1
 #: src/studio/components/AutoGenerate.js:363
 #: src/studio/components/Launcher.js:32
@@ -2412,197 +3117,203 @@ msgstr ""
 msgid "Edit in Video Studio"
 msgstr ""
 
-#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:8
 #: src/studio/components/Launcher.js:33
 msgid "Create with Video Studio"
 msgstr ""
 
-#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:8
 #: src/studio/components/Launcher.js:37
 msgid "This video was made with Video Studio."
 msgstr ""
 
-#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:8
 #: src/studio/components/Launcher.js:42
 msgid "This post changed after the video was made. Open Video Studio to make it again."
 msgstr ""
 
-#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:8
 #: src/studio/components/AutoGenerate.js:119
 msgid "Making videos needs Chrome, Edge or Firefox. Preview works here."
 msgstr ""
 
-#: assets/js/studio/studio.js:7
+#: assets/js/studio/studio.js:8
 #: src/studio/components/AutoGenerate.js:123
 msgid "Making videos needs a secure (HTTPS) connection. Preview works here."
 msgstr ""
 
 #. translators: %s: post title.
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:250
 msgid "Auto Generate Video: %s"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:268
 msgid "Template"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:306
 msgid "The text, prices and photos come from this entry. To change them first, open it in Video Studio."
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:326
 msgid "Done. The video is in the Media Library and set as the featured video."
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:340
 msgid "Making the video…"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:341
 msgid "Uploading…"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:364
 msgid "Customize in Video Studio"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:204
 msgid "The video is bigger than this site accepts. Try a smaller size."
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/AutoGenerate.js:384
 msgid "Generate video"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:128
 msgid "The list could not be loaded."
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:153
 msgid "That entry could not be opened."
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:184
 msgid "View in Media Library"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:190
 msgid "Edit this entry"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:199
 msgid "Go back"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:268
 msgid "Choose the post, page or product the video is for. Video Studio fills the template from it, makes the video in this browser tab, saves it to the Media Library and sets it as that entry’s featured video."
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:282
 msgid "Type"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: assets/js/tools/index.js:13
 #: src/studio/components/StudioPage.js:296
 #: src/tools/components/BulkUpload.js:699
 msgid "Search"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:306
 msgid "Only without a video"
 msgstr ""
 
-#: assets/js/studio/studio.js:8
+#: assets/js/studio/studio.js:9
 #: src/studio/components/StudioPage.js:318
 msgid "Tick many entries and make all their videos in one go."
 msgstr ""
 
 #. translators: %d: number of selected entries.
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:338
 msgid "%d selected"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:364
 msgid "Clear selection"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:387
 msgid "Select all on this page"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:395
 msgid "Featured video"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: assets/js/tools/index.js:13
 #: src/studio/components/StudioPage.js:415
 #: src/tools/components/BulkUpload.js:700
 msgid "Nothing found."
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:463
 msgid "Video file"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:468
 msgid "Embedded video"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: assets/js/tools/index.js:1
 #: src/studio/components/StudioPage.js:482
 #: src/tools/components/StudioAction.js:51
 msgid "Auto Generate Video"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:496
 msgid "Remake in Studio"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
 #: src/studio/components/StudioPage.js:500
 msgid "Make in Studio"
 msgstr ""
 
-#: assets/js/studio/studio.js:9
+#: assets/js/studio/studio.js:10
+#: assets/js/tools/index.js:30
 #: src/studio/components/StudioPage.js:535
+#: src/tools/components/FVPImport.js:128
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: page, 2: pages.
-#: assets/js/studio/studio.js:10
+#: assets/js/studio/studio.js:11
+#: assets/js/tools/index.js:30
 #: src/studio/components/StudioPage.js:540
+#: src/tools/components/FVPImport.js:130
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: assets/js/studio/studio.js:10
+#: assets/js/studio/studio.js:11
+#: assets/js/tools/index.js:30
 #: src/studio/components/StudioPage.js:550
+#: src/tools/components/FVPImport.js:132
 msgid "Next"
 msgstr ""
 
@@ -2842,7 +3553,9 @@ msgid "Not checked"
 msgstr ""
 
 #: assets/js/tools/index.js:10
+#: assets/js/tools/index.js:30
 #: src/tools/components/BulkUpload.js:401
+#: src/tools/components/FVPImport.js:18
 msgid "Ready"
 msgstr ""
 
@@ -2879,23 +3592,25 @@ msgid "ID %s"
 msgstr ""
 
 #: assets/js/tools/index.js:12
-#: src/tools/components/BulkUpload.js:607
-msgid "Loading…"
-msgstr ""
-
-#: assets/js/tools/index.js:12
 #: src/tools/components/BulkUpload.js:612
 msgid "The list could not be loaded. Close and open it to try again."
 msgstr ""
 
 #. translators: %d: post ID
+#. translators: %d: post ID.
 #: assets/js/tools/index.js:13
+#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/BulkUpload.js:656
+#: src/tools/components/FVPImport.js:105
+#: src/tools/components/FVPImport.js:492
 msgid "ID %d"
 msgstr ""
 
 #: assets/js/tools/index.js:13
+#: assets/js/tools/index.js:30
 #: src/tools/components/BulkUpload.js:698
+#: src/tools/components/FVPImport.js:92
 msgid "Post"
 msgstr ""
 
@@ -2996,8 +3711,8 @@ msgid "Import CSV or TXT"
 msgstr ""
 
 #: assets/js/tools/index.js:14
-#: assets/js/tools/index.js:30
-#: src/tools/App.js:29
+#: assets/js/tools/index.js:35
+#: src/tools/App.js:30
 #: src/tools/components/BulkUpload.js:1315
 msgid "Bulk upload"
 msgstr ""
@@ -3204,8 +3919,11 @@ msgid "Replace and continue"
 msgstr ""
 
 #. translators: 1: rows checked so far, 2: rows to check
+#. translators: 1: done, 2: total.
 #: assets/js/tools/index.js:29
+#: assets/js/tools/index.js:32
 #: src/tools/components/BulkUpload.js:1037
+#: src/tools/components/FVPImport.js:329
 msgid "Checking %1$d of %2$d"
 msgstr ""
 
@@ -3215,7 +3933,11 @@ msgid "The check failed."
 msgstr ""
 
 #: assets/js/tools/index.js:29
+#: assets/js/tools/index.js:32
+#: assets/js/tools/index.js:34
 #: src/tools/components/BulkUpload.js:1807
+#: src/tools/components/FVPImport.js:396
+#: src/tools/components/FVPImport.js:464
 msgid "Download report"
 msgstr ""
 
@@ -3254,12 +3976,6 @@ msgstr ""
 #: src/tools/components/FloatingVideoForm.js:338
 #: src/tools/components/ManageFloatingVideos.js:262
 msgid "Active"
-msgstr ""
-
-#: assets/js/tools/index.js:29
-#: src/tools/components/FloatingVideoForm.js:339
-#: src/tools/components/ManageFloatingVideos.js:262
-msgid "Draft"
 msgstr ""
 
 #: assets/js/tools/index.js:29
@@ -3699,82 +4415,294 @@ msgid "Available in Pro."
 msgstr ""
 
 #: assets/js/tools/index.js:30
+#: src/tools/components/FVPImport.js:19
+msgid "Skipped"
+msgstr ""
+
+#: assets/js/tools/index.js:30
+#: src/tools/components/FVPImport.js:20
+msgid "Can't import"
+msgstr ""
+
+#: assets/js/tools/index.js:30
+#: src/tools/components/FVPImport.js:21
+msgid "Imported"
+msgstr ""
+
+#: assets/js/tools/index.js:30
+#: src/tools/components/FVPImport.js:22
+msgid "Failed"
+msgstr ""
+
+#: assets/js/tools/index.js:30
+#: src/tools/components/FVPImport.js:93
+msgid "FVP video"
+msgstr ""
+
+#: assets/js/tools/index.js:30
+#: src/tools/components/FVPImport.js:94
+msgid "Will set"
+msgstr ""
+
+#: assets/js/tools/index.js:30
+#: src/tools/components/FVPImport.js:195
+msgid "The check stopped. Check your connection and try again."
+msgstr ""
+
+#. translators: 1: number done, 2: total, 3: number imported.
+#: assets/js/tools/index.js:31
+#: src/tools/components/FVPImport.js:227
+msgid "The import stopped at %1$d of %2$d. Check your connection. The %3$d videos imported so far are kept."
+msgstr ""
+
+#: assets/js/tools/index.js:31
+#: src/tools/components/FVPImport.js:256
+msgid "Undo stopped. Check your connection and try again; it continues where it stopped."
+msgstr ""
+
+#: assets/js/tools/index.js:31
+#: assets/js/tools/index.js:35
+#: src/tools/App.js:44
+#: src/tools/components/FVPImport.js:273
+msgid "Import from Featured Video Plus"
+msgstr ""
+
+#: assets/js/tools/index.js:31
+#: src/tools/components/FVPImport.js:281
+msgid "No Featured Video Plus videos found on this site."
+msgstr ""
+
+#. translators: %d: number of posts.
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:294
+msgid "We found Featured Video Plus videos on %d post. Check them first: the check only reads, nothing changes until you click Import."
+msgid_plural "We found Featured Video Plus videos on %d posts. Check them first: the check only reads, nothing changes until you click Import."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:304
+msgid "Posts that already have an RSFV video are skipped."
+msgstr ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:305
+msgid "Featured Video Plus data is kept, so the import can be undone."
+msgstr ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:306
+msgid "Deactivate Featured Video Plus after the import, so videos don't show twice."
+msgstr ""
+
+#. translators: %d: number of posts.
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:310
+msgid "Check %d post"
+msgid_plural "Check %d posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/tools/index.js:32
+#: assets/js/tools/index.js:34
+#: src/tools/components/FVPImport.js:314
+#: src/tools/components/FVPImport.js:467
+msgid "Undo import…"
+msgstr ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:331
+msgid "Reading only. You can leave this page; nothing is saved by the check."
+msgstr ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:333
+#: src/tools/components/FVPImport.js:379
+msgid "Stop"
+msgstr ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:341
+msgid "All"
+msgstr ""
+
+#. translators: %d: number of videos.
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:353
+msgid "Import %d video"
+msgid_plural "Import %d videos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:356
+msgid "Download list"
+msgstr ""
+
+#. translators: 1: done, 2: total.
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:371
+msgid "Importing %1$d of %2$d"
+msgstr ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:376
+msgid "Left"
+msgstr ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:381
+msgid "Stopping keeps what's imported so far."
+msgstr ""
+
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:393
+msgid "Resume"
+msgstr ""
+
+#. translators: %d: number of videos.
+#: assets/js/tools/index.js:32
+#: src/tools/components/FVPImport.js:416
+msgid "Imported %d video."
+msgid_plural "Imported %d videos."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: failed, 2: left out, 3: skipped, 4: can't import.
+#: assets/js/tools/index.js:33
+#: src/tools/components/FVPImport.js:419
+msgid "%1$d failed. %2$d were left out by the check (%3$d skipped, %4$d can't import)."
+msgstr ""
+
+#: assets/js/tools/index.js:33
+#: src/tools/components/FVPImport.js:428
+msgid "Now deactivate Featured Video Plus, so videos don't show twice."
+msgstr ""
+
+#: assets/js/tools/index.js:33
+#: src/tools/components/FVPImport.js:438
+msgid "Undo the import?"
+msgstr ""
+
+#. translators: %d: number of posts.
+#: assets/js/tools/index.js:34
+#: src/tools/components/FVPImport.js:443
+msgid "This removes the featured video from the %d posts imported from Featured Video Plus. Posts whose video you changed after the import keep it. Featured Video Plus data isn't touched."
+msgstr ""
+
+#: assets/js/tools/index.js:34
+#: src/tools/components/FVPImport.js:449
+msgid "Undoing…"
+msgstr ""
+
+#: assets/js/tools/index.js:34
+#: src/tools/components/FVPImport.js:449
+msgid "Undo import"
+msgstr ""
+
+#: assets/js/tools/index.js:34
+#: src/tools/components/FVPImport.js:460
+msgid "Retry failed"
+msgstr ""
+
+#. translators: %d: number of videos.
+#: assets/js/tools/index.js:34
+#: src/tools/components/FVPImport.js:481
+msgid "Removed %d imported video."
+msgid_plural "Removed %d imported videos."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of posts.
+#: assets/js/tools/index.js:35
+#: src/tools/components/FVPImport.js:484
+msgid "%d was changed after the import, so it was kept."
+msgid_plural "%d were changed after the import, so they were kept."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/tools/index.js:35
+#: src/tools/components/FVPImport.js:500
+msgid "Check posts again"
+msgstr ""
+
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:30
 msgid "Important Note"
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:33
 msgid "If Featured Videos are not working with your theme, try selecting a supported"
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:38
 msgid "Theme Compatibility Engine"
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:40
 msgid "in Settings."
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:44
 msgid "If your theme is not listed and the issue persists, submit a request on our GitHub repository. Please note that PRO subscribers receive priority support over GitHub requests, which supports the continuous development of the plugin."
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:55
 msgid "Go to Settings"
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:63
 msgid "File a Request"
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:103
 msgid "Quick Tips"
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:107
 msgid "Click on a thumbnail to set or change the featured image."
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:113
 msgid "Use the video type dropdown to switch between self-hosted and embed videos."
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:119
 msgid "Set a poster image for self-hosted videos to display before playback."
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:125
 msgid "Search for posts by title using the search field above."
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:135
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:140
 msgid "Submit search"
 msgstr ""
 
-#: assets/js/tools/index.js:30
+#: assets/js/tools/index.js:35
 #: src/tools/components/Sidebar.js:144
 msgid "Close media modal"
 msgstr ""
 
-#: assets/js/tools/index.js:30
-#: src/tools/App.js:33
+#: assets/js/tools/index.js:35
+#: src/tools/App.js:34
 msgid "Manage Sticky Videos"
 msgstr ""
 

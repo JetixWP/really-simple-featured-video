@@ -1883,3 +1883,157 @@ body.jetixwp_page_rsfv-tools #wpcontent {
 		width: 220px;
 	}
 }
+
+/* Import from Featured Video Plus (2.1.0). */
+.rsfv-bulk-status.is-skipped {
+	color: #50575e;
+}
+
+.rsfv-fvp-bullets {
+	list-style: disc;
+	margin: 8px 0 16px 20px;
+}
+
+.rsfv-fvp-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.rsfv-fvp-progress {
+	max-width: 520px;
+	margin: 12px 0;
+}
+
+.rsfv-fvp-progress p {
+	font-weight: 600;
+	margin: 0 0 6px;
+}
+
+.rsfv-fvp-bar {
+	height: 8px;
+	background: #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.rsfv-fvp-bar span {
+	display: block;
+	height: 100%;
+	background: #008710;
+	transition: width 0.2s ease;
+}
+
+.rsfv-fvp-pill {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 99px;
+	padding: 4px 12px;
+	cursor: pointer;
+	color: #1d2327;
+	font-size: 13px;
+}
+
+.rsfv-fvp-pill:hover {
+	border-color: #8c8f94;
+}
+
+.rsfv-fvp-pill.is-active {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
+
+.rsfv-fvp-pill:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.rsfv-fvp-table td small {
+	color: #50575e;
+}
+
+.rsfv-fvp-value {
+	word-break: break-all;
+}
+
+.rsfv-fvp-host {
+	display: inline-block;
+	background: #f0f0f1;
+	border-radius: 2px;
+	padding: 0 6px;
+	font-size: 12px;
+}
+
+.rsfv-fvp-reason {
+	display: block;
+}
+
+.rsfv-fvp-pager {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 0 0 12px;
+}
+
+.rsfv-fvp-confirm {
+	background: #fcf0f1;
+	border-left: 4px solid #d63638;
+	padding: 12px 16px;
+	margin: 16px 0;
+	max-width: 640px;
+}
+
+.rsfv-fvp-confirm h3 {
+	margin-top: 0;
+}
+
+.rsfv-fvp-confirm h3:focus {
+	outline: none;
+}
+
+.rsfv-fvp .button.rsfv-fvp-undo {
+	background: #d63638;
+	border-color: #d63638;
+	color: #fff;
+}
+
+.rsfv-fvp .button.rsfv-fvp-undo:hover,
+.rsfv-fvp .button.rsfv-fvp-undo:focus {
+	background: #b32d2e;
+	border-color: #b32d2e;
+	color: #fff;
+}
+
+.rsfv-fvp .button.rsfv-fvp-undo-open {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+/* The Tools page hides .notice (other plugins' nags), so importer messages use their own box. */
+.rsfv-fvp-msg {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left-width: 4px;
+	padding: 1px 12px;
+	margin: 12px 0;
+	max-width: 760px;
+}
+
+.rsfv-fvp-msg p {
+	margin: 0.5em 0;
+}
+
+.rsfv-fvp-msg.is-success {
+	border-left-color: #00a32a;
+}
+
+.rsfv-fvp-msg.is-error {
+	border-left-color: #d63638;
+}
+
+/* Focus lands here when an import or undo finishes; the heading pattern of the undo panel. */
+.rsfv-fvp-msg:focus {
+	outline: none;
+}

@@ -168,9 +168,14 @@ final class Plugin {
 		// Product video. Free or an older RSFV PRO prints the aspect presets, never both (see Pro_Gate).
 		\RSFV\Product_Video\Aspect_Ratio::get_instance();
 		Diagnostics::get_instance();
+		\RSFV\Embeds\Load::init();
+		Video_Schema::get_instance();
 
 		// Abilities for AI agents and MCP clients; adds nothing before WordPress 6.9.
 		Abilities::get_instance();
+
+		// Video details for search; the AI button shows only with a connected provider (WordPress 7.0+).
+		Video_Details::get_instance();
 
 		if ( class_exists( 'WooCommerce' ) ) {
 			\RSFV\Product_Video\Variation_Images::get_instance();
@@ -207,6 +212,7 @@ final class Plugin {
 		// Core.
 		require_once RSFV_PLUGIN_DIR . 'includes/class-options.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-pro-gate.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/class-install-state.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Settings/class-register.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Tools/class-register.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-metabox.php';
@@ -227,9 +233,18 @@ final class Plugin {
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-aspect-ratio.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-variation-images.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-diagnostics.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-meta-cache.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-consent.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-click-to-load.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-embeds-card.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Embeds/class-load.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/class-video-schema.php';
 
 		// Abilities API (WordPress 6.9+): AI agents and MCP clients.
 		require_once RSFV_PLUGIN_DIR . 'includes/class-abilities.php';
+
+		// Video details for search and "Write video details" (2.1.0).
+		require_once RSFV_PLUGIN_DIR . 'includes/class-video-details.php';
 
 		// Plugin compatibility.
 		require_once RSFV_PLUGIN_DIR . 'includes/Compatibility/Plugins/class-base-compatibility.php';

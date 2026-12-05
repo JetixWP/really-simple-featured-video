@@ -55,6 +55,7 @@ if ( ! $tab_exists ) {
 				<form method="<?php echo esc_attr( apply_filters( 'rsfv_settings_form_method_tab_' . $current_tab, 'post' ) ); ?>" id="mainform" action="" enctype="multipart/form-data">
 					<div class="content">
 						<h1 class="screen-reader-text"><?php echo esc_html( $current_tab_label ); ?></h1>
+						<?php do_action( 'rsfv_before_settings_content', $current_tab ); ?>
 						<?php
 						do_action( 'rsfv_sections_' . $current_tab );
 

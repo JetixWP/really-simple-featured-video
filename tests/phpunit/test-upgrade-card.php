@@ -94,8 +94,13 @@ class Test_RSFV_Upgrade_Card extends RSFV_TestCase {
 			require_once RSFV_PLUGIN_DIR . 'includes/Studio/class-admin-page.php';
 		}
 
-		$page = new ReflectionClass( '\RSFV\Studio\Admin_Page' );
-		$this->assertStringNotContainsString( 'html-admin-sidebar-promo', (string) file_get_contents( $page->getFileName() ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		// Video Studio has the Limited Time Offer box (decision 26), never the dismissible card.
+		$page = ( new ReflectionClass( '\RSFV\Studio\Admin_Page' ) )->newInstanceWithoutConstructor();
+		ob_start();
+		$page->render();
+		$html = (string) ob_get_clean();
+		$this->assertStringNotContainsString( 'rsfv-upgrade-card', $html );
+		$this->assertStringNotContainsString( 'Upgrade_Card::render', (string) file_get_contents( RSFV_PLUGIN_DIR . 'includes/Studio/class-admin-page.php' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	}
 
 	public function test_tools_data_carries_the_card() {

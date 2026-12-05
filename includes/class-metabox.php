@@ -375,6 +375,27 @@ class Metabox {
 			}
 		}
 
+		// Video details for search (2.1.0). Only sent when the section shows; otherwise saved values stay.
+		$details = array(
+			'name'        => array( Video_Details::NAME_KEY, 'sanitize_text_field' ),
+			'description' => array( Video_Details::DESCRIPTION_KEY, 'sanitize_textarea_field' ),
+		);
+		foreach ( $details as $field => list( $key, $sanitize ) ) {
+			if ( ! isset( $_POST[ $key ] ) || ! is_string( $_POST[ $key ] ) ) {
+				continue;
+			}
+			$value = call_user_func( $sanitize, wp_unslash( $_POST[ $key ] ) );
+			$shown = isset( $loaded[ $field ] ) ? call_user_func( $sanitize, $loaded[ $field ] ) : '';
+			if ( self::changed_elsewhere( $post_id, $field, $loaded, $value, $shown ) ) {
+				continue;
+			}
+			if ( '' === $value ) {
+				delete_post_meta( $post_id, $key );
+			} else {
+				update_post_meta( $post_id, $key, $value );
+			}
+		}
+
 		return $post_id;
 	}
 
@@ -385,10 +406,12 @@ class Metabox {
 	 */
 	protected static function loaded_keys() {
 		return array(
-			'source' => RSFV_SOURCE_META_KEY,
-			'video'  => RSFV_META_KEY,
-			'embed'  => RSFV_EMBED_META_KEY,
-			'poster' => RSFV_POSTER_META_KEY,
+			'source'      => RSFV_SOURCE_META_KEY,
+			'video'       => RSFV_META_KEY,
+			'embed'       => RSFV_EMBED_META_KEY,
+			'poster'      => RSFV_POSTER_META_KEY,
+			'name'        => Video_Details::NAME_KEY,
+			'description' => Video_Details::DESCRIPTION_KEY,
 		);
 	}
 

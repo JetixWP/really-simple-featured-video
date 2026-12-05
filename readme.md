@@ -36,7 +36,25 @@ Then edit a post, set a video in the **Featured Video** box, and update. The vid
 Want the video somewhere else? Use the **Featured Video block** in the block editor or the Site Editor, including inside templates and Query Loops, or the `[rsfv]` shortcode.
 
 ### Vertical, square or widescreen video
-Pick the shape of your featured videos and product videos under JetixWP > Featured Video > Global > **Video Aspect Ratio**: 16:9 widescreen, 9:16 vertical for YouTube Shorts, Reels and phone videos, 1:1 square, 4:3 or 3:2. It applies sitewide. **Natural** lets self-hosted videos keep their own shape on product pages and posts; embedded videos and Shop cards stay 16:9. The setting starts at **Default (16:9)**, the box RSFV has always used, so nothing changes until you pick something else. A custom ratio, such as 21/9, is part of RSFV PRO.
+Pick the shape of your featured videos and product videos under JetixWP > Featured Video > Global > **Video Aspect Ratio**: 16:9 widescreen, 9:16 vertical for YouTube Shorts, Reels and phone videos, 1:1 square, 4:3 or 3:2. It applies sitewide. **Natural** lets self-hosted videos keep their own shape on product pages and posts; embedded videos and Shop cards stay 16:9. On sites that update, the setting starts at **Default (16:9)**, the box RSFV has always used, so nothing changes until you pick something else. New sites from 2.1.0 start at **Natural**. A custom ratio, such as 21/9, is part of RSFV PRO.
+
+### Fast, privacy-friendly video embeds
+
+YouTube, Vimeo and other video players are heavy. With **click-to-load**, RSFV shows the video's poster and a play button, and loads the player only when someone clicks. The space for the video is kept, so the page doesn't jump. It's on for new sites. On existing sites, turn it on under JetixWP > Featured Video > Global > **Click to load embedded videos**.
+
+If you use a consent plugin that supports the WP Consent API, embedded videos wait for marketing consent. Visitors see a **Load video** button; clicking it loads that one video. Self-hosted videos play as usual. It's on for new sites. On existing sites, turn it on under JetixWP > Featured Video > Global > **Wait for cookie consent**.
+
+### Video schema for Google
+
+RSFV adds VideoObject structured data for the featured video on single posts, pages and products: title, description, thumbnail, upload date and the video or embed address, plus the length when the video site provides it. If Yoast Video SEO or Rank Math PRO already outputs video schema, RSFV leaves it to them. You can turn it off under JetixWP > Featured Video > Global.
+
+To set the title and description yourself, use **Video details for search** in the Featured Video box. Leave them empty to use the video's own title and the short description or excerpt. On WordPress 7.0 or newer, with an AI provider connected under Settings > Connectors, **Write video details** drafts both for you to check and keep.
+
+Structured data helps search engines understand the video. It doesn't guarantee a video result: Google may not show product-page videos when the video isn't the main content of the page.
+
+### Moving from Featured Video Plus?
+
+Featured Video Plus was closed on WordPress.org. RSFV can import its videos: open JetixWP > Video Tools > **Import from Featured Video Plus**, check the list of what will be imported, then import. Posts that already have an RSFV video are skipped, and imported videos are marked so the import can be undone. Featured Video Plus's own data is left as it is.
 
 ### Works with my theme?
 Most likely. RSFV has a **Theme Compatibility Engine** that adapts the video to your theme. It is set to **Auto** by default and picks the engine for your active theme (child themes use their parent's engine). You can change it under JetixWP > Featured Video > General.
@@ -201,10 +219,19 @@ In the free plugin the video is the first slide and your product images follow i
 No. On the single product page the video is added as the first slide, and your product image and gallery images stay after it. On Shop and category pages the video shows in place of the product image. You can turn that off under JetixWP > Featured Video > WooCommerce.
 
 ### Will a video slow down my shop?
-Self-hosted videos load only their size, duration and first frame until someone plays them, unless autoplay is on. Embedded videos load the player of the video site (YouTube, Vimeo and others). On busy archive pages, you can turn off videos for Shop/Category pages or blog archives in the settings.
+Self-hosted videos load only their size, duration and first frame until someone plays them, unless autoplay is on. Embedded videos load the player of the video site (YouTube, Vimeo and others), unless click-to-load is on: then only a poster loads until someone clicks. On busy archive pages, you can turn off videos for Shop/Category pages or blog archives in the settings.
+
+### Why does my video show a play button before it loads?
+That's click-to-load: the video site's player loads only when someone clicks, which keeps your pages fast. To load players right away, turn it off under JetixWP > Featured Video > Global > Click to load embedded videos. Videos set to autoplay or autoplay on hover still load right away.
+
+### Does RSFV work with cookie consent plugins?
+Yes, with consent plugins that support the WP Consent API. On sites that update from an earlier version, turn it on under Global > Wait for cookie consent. Embedded videos wait for marketing consent, and visitors can load a single video with the Load video button. Self-hosted videos don't need consent because they're served from your own site. Without a consent plugin that asks for consent, videos load as usual.
+
+### Will my product videos show in Google?
+RSFV adds the video schema Google reads. Whether Google shows a video result is up to Google, and it often skips videos on product pages.
 
 ### Does updating change how videos look on my site?
-Updates keep your existing videos and settings. Version 2.0.0 makes the aspect ratio presets free, but doesn't change them: your videos keep their current shape until you pick something else. If you use RSFV PRO, your video order and aspect ratio settings carry over as they are. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
+Updates keep your existing videos and settings. Version 2.0.0 makes the aspect ratio presets free, but doesn't change them: your videos keep their current shape until you pick something else. If you use RSFV PRO, your video order and aspect ratio settings carry over as they are. Version 2.1.0 adds click-to-load and consent mode, which stay off on sites that update until you turn them on. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
 
 ### Which video sites can I embed from?
 YouTube (including Shorts), Vimeo (including unlisted links), Dailymotion, PeerTube (any instance), Bunny Stream, Wistia and Loom. Paste the link you copy from the video page or its share button. Autoplay, loop, mute and controls follow your settings where the site supports them. Loom always shows its own controls. Autoplay on hover works with self hosted videos and YouTube, Vimeo and Dailymotion embeds.
@@ -221,7 +248,12 @@ Yes, on WordPress 6.9 or newer. RSFV adds five abilities to the WordPress Abilit
 * remove a video (the file stays in your Media Library)
 * check why a video doesn't show
 
+Getting and setting a video also covers the Title and Description under Video details for search.
+
 AI tools reach them through the WordPress MCP Adapter plugin, which you install separately, or through WordPress's REST API and AI client. RSFV doesn't include an MCP server. Each call runs as the WordPress user the tool signs in as, with the same rights as editing that post by hand, so a subscriber or another author's account is refused. The abilities can't change RSFV's settings. A link is saved as given and nothing is downloaded. On WordPress older than 6.9 nothing is added. To hide the abilities from AI tools and the REST API, return false from the `rsfv_abilities_public` filter.
+
+### Does RSFV use AI?
+Only when you ask it to. With an AI provider connected under Settings > Connectors (WordPress 7.0 or newer), the Write video details button drafts the video title and description for search. RSFV has no AI service of its own, stores no keys and adds no cost; any cost comes from the provider you connected. Without a provider, the button doesn't show and everything else works the same.
 
 ### Is the Featured Video block added to my site automatically?
 No. Updating the plugin does not change any post or template. Add the block yourself where you want it, or keep using the featured image spot, shortcodes or your builder as before.
@@ -257,6 +289,12 @@ The abilities send nothing on their own. When an AI tool you connected calls one
 Video Studio runs entirely in your browser and your site. Templates, fonts and scripts are bundled with the plugin and nothing is loaded from or sent to outside servers.
 
 When you dismiss the PRO card in the settings, WordPress remembers it for your user account in its own screen settings (the wp-settings cookie and the user-settings user option), where it also keeps choices such as a folded admin menu. RSFV adds no option or table for it.
+
+When click-to-load, consent mode or video schema is on and you save a post with an embedded video, RSFV asks the video site for the video's title, length and thumbnail through its public oEmbed address (YouTube, Vimeo, Dailymotion, Loom, Wistia, or the PeerTube instance; Bunny Stream has none). Your server makes this request in the background with WP-Cron, after the save or, for videos added before 2.1.0, after the first page view; visitors' browsers are not involved. The thumbnail is saved as a file in wp-content/uploads/rsfv-posters and the facts in the post's `_rsfv_meta_cache` field. Visitors' browsers load only that local copy, and nothing loads from the video site until someone plays the video.
+
+Write video details runs only when you click it. It sends the post or product title, the product's short description or the post's excerpt, and the video's title to the AI provider connected under Settings > Connectors, through WordPress's AI client. The request also says whether it's a post or a product, gives your site's language so the draft comes back in it, and includes RSFV's fixed writing instructions. Nothing else is sent: not the main text of the post or product, and no links, user details or visitor data. That provider's terms and privacy policy apply. RSFV stores no AI keys and sends nothing to JetixWP. You see the draft first; it goes into the Title and Description fields only when you click Keep, and it's saved with the post. Nothing is sent when you open or save a post.
+
+RSFV also stores the version it was first installed with (`rsfv_install_version`), and the Featured Video Plus import marks the posts it changed (`_rsfv_imported_from`) so it can be undone. Uninstalling RSFV deletes these, the posters folder and the cached facts. The Title and Description under Video details for search are saved in the post's `_rsfv_video_name` and `_rsfv_video_description` fields. They're text you wrote, so uninstalling keeps them.
 
 ## Credits
 Video Studio uses these libraries and fonts:

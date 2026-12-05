@@ -7,7 +7,8 @@
 const { execFileSync } = require( 'child_process' );
 const path = require( 'path' );
 
-const root = path.resolve( __dirname, '../..' );
+// The folder whose wp-env is running. Defaults to this checkout; set RSFV_WP_ENV_ROOT to drive another one.
+const root = process.env.RSFV_WP_ENV_ROOT || path.resolve( __dirname, '../..' );
 
 /**
  * Run a WP-CLI command and return its output.

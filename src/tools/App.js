@@ -11,6 +11,7 @@ import ManageFeaturedVideos from './components/ManageFeaturedVideos';
 import BulkUpload from './components/BulkUpload';
 import ManageFloatingVideos from './components/ManageFloatingVideos';
 import AnalyticsReport from './components/AnalyticsReport';
+import FVPImport from './components/FVPImport';
 import Sidebar from './components/Sidebar';
 
 const App = () => {
@@ -36,6 +37,14 @@ const App = () => {
 			id: 'analytics',
 			label: __( 'Analytics', 'rsfv' ),
 		},
+		...( window.rsfvTools?.fvp?.available
+			? [
+					{
+						id: 'import',
+						label: __( 'Import from Featured Video Plus', 'rsfv' ),
+					},
+			  ]
+			: [] ),
 	] );
 
 	/**
@@ -99,6 +108,7 @@ const App = () => {
 							<ManageFloatingVideos />
 						) }
 						{ activeTab === 'analytics' && <AnalyticsReport /> }
+						{ activeTab === 'import' && <FVPImport /> }
 						{ tabs
 							.filter(
 								( tab ) =>

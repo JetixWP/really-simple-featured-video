@@ -13,6 +13,10 @@ defined( 'ABSPATH' ) || exit;
 $rsfv_pro_url     = RSFV_PLUGIN_PRO_URL . '/?utm_campaign=settings-protab&utm_source=rsfv-plugin';
 $rsfv_pricing_url = $rsfv_pro_url . '#pricing';
 $rsfv_compare_url = $rsfv_pro_url . '#compare';
+// Limited Time Offer (decisions 26 to 28): the eyebrow and the 1.5.0 button text while it shows.
+$rsfv_offer = \RSFV\Upgrade_Card::offer_is_visible();
+/* translators: %s: the offer's last day, like "January 31". */
+$rsfv_offer_text = sprintf( __( 'Limited time offer · up to 50%% off · ends %s', 'rsfv' ), \RSFV\Upgrade_Card::offer_end_label() );
 
 $rsfv_pro_features = array(
 	array(
@@ -76,10 +80,13 @@ $rsfv_pro_faqs = array(
 <div class="upgrade-content">
 
 	<section class="rsfv-pro-hero">
+		<?php if ( $rsfv_offer ) : ?>
+			<p class="rsfv-pro-eyebrow"><span class="dashicons dashicons-tag rsfv-promo-icon" aria-hidden="true"></span><?php echo esc_html( $rsfv_offer_text ); ?></p>
+		<?php endif; ?>
 		<h1 class="tab-heading"><?php esc_html_e( 'Get more out of every featured video with RSFV PRO', 'rsfv' ); ?></h1>
 		<p class="rsfv-pro-lead"><?php esc_html_e( 'Auto generate richer featured videos with Video Studio PRO, see which videos people watch and for how long, fine-tune how videos look in your store, and get help straight from the developer.', 'rsfv' ); ?></p>
 		<div class="rsfv-pro-actions">
-			<a href="<?php echo esc_url( $rsfv_pricing_url ); ?>" target="_blank" rel="noopener noreferrer" class="rsfv-button button-primary"><?php esc_html_e( 'See PRO plans', 'rsfv' ); ?></a>
+			<a href="<?php echo esc_url( $rsfv_pricing_url ); ?>" target="_blank" rel="noopener noreferrer" class="rsfv-button button-primary"><?php echo $rsfv_offer ? esc_html__( 'Get PRO from $59', 'rsfv' ) : esc_html__( 'See PRO plans', 'rsfv' ); ?></a>
 			<a href="<?php echo esc_url( $rsfv_compare_url ); ?>" target="_blank" rel="noopener noreferrer" class="rsfv-button button-secondary"><?php esc_html_e( 'Compare free vs PRO', 'rsfv' ); ?></a>
 		</div>
 		<p class="rsfv-pro-trust">

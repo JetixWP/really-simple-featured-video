@@ -10,6 +10,7 @@ namespace RSFV\Product_Video;
 defined( 'ABSPATH' ) || exit;
 
 use RSFV\Options;
+use RSFV\Install_State;
 use RSFV\Pro_Gate;
 
 /**
@@ -126,7 +127,12 @@ class Aspect_Ratio {
 	 * @return string
 	 */
 	public static function default_value() {
-		return null === Pro_Gate::pro_version() ? 'default' : 'sixteen-nine';
+		if ( null !== Pro_Gate::pro_version() ) {
+			return 'sixteen-nine';
+		}
+
+		// Sites installed on 2.1.0 or later start with Natural; older sites keep the 16:9 box.
+		return Install_State::is_new_install_since( '2.1.0' ) ? 'natural' : 'default';
 	}
 
 	/**
