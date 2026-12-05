@@ -3,7 +3,7 @@
         'name' => 'jetixwp/really-simple-featured-video',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => '4aaa63cb1fafe6f1a45e207726168ff8377a80d1',
+        'reference' => 'b9e6067c446989e2fe8edd2a1204c4cf20ff6c73',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'jetixwp/really-simple-featured-video' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => '4aaa63cb1fafe6f1a45e207726168ff8377a80d1',
+            'reference' => 'b9e6067c446989e2fe8edd2a1204c4cf20ff6c73',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
