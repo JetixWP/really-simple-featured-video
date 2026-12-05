@@ -579,7 +579,7 @@ body.jetixwp_page_rsfv-settings #wpbody-content > *:not(.wrap.rsfv):not(#screen-
 	display: inline-block;
 	margin: 0 0 12px;
 	padding: 4px 10px;
-	border-radius: 999px;
+	border-radius: 16px;
 	background: var(--jwp-wtc__color-brand-light);
 	/* Brand green is 4.39:1 on this pill at 12px; this is the nearest that passes AA (4.86:1). */
 	color: #007f0f;
