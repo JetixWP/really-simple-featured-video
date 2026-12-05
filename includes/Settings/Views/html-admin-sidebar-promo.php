@@ -4,7 +4,8 @@
  *
  * The 1.5.0 promo box, back since 2.1.0 (brief decisions 23 and 26), in the
  * places 1.5.0 showed it: the Settings sidebar on every tab, and the Video Studio
- * page sidebar. Administrators without PRO only, not dismissible. Video Tools
+ * page sidebar. Administrators without PRO only, until the offer's end date
+ * (Upgrade_Card::offer_end_date(), decision 28), not dismissible. Video Tools
  * keeps the small PRO card.
  *
  * Set $rsfv_promo_studio to true before including it from Video Studio.
@@ -24,6 +25,8 @@ $rsfv_pro_url            = 'https://jetixwp.com/plugins/really-simple-featured-v
 $rsfv_checkout_url       = 'https://checkout.freemius.com/plugin/8537/plan/37071/licenses/%s/?billing_cycle=lifetime&coupon=BLACKFRIDAY26&hide_coupon=true';
 $rsfv_checkout_single    = sprintf( $rsfv_checkout_url, '1' );
 $rsfv_checkout_unlimited = sprintf( $rsfv_checkout_url, 'unlimited' );
+/* translators: %s: the offer's last day, like "January 31". */
+$rsfv_offer_ends = sprintf( __( 'Ends %s', 'rsfv' ), \RSFV\Upgrade_Card::offer_end_label() );
 ?>
 					<div class="upgrade-box rsfv-bf">
 						<div class="rsfv-bf__deal">
@@ -32,6 +35,7 @@ $rsfv_checkout_unlimited = sprintf( $rsfv_checkout_url, 'unlimited' );
 								<span class="rsfv-bf__badge"><?php esc_html_e( 'Up to 50% off', 'rsfv' ); ?></span>
 							</p>
 							<h3 class="rsfv-bf__title"><?php esc_html_e( 'RSFV PRO for life, from $59', 'rsfv' ); ?></h3>
+							<p class="rsfv-bf__ends"><span class="dashicons dashicons-clock" aria-hidden="true"></span><?php echo esc_html( $rsfv_offer_ends ); ?></p>
 							<ul class="rsfv-bf__plans">
 								<li>
 									<a class="rsfv-bf__plan is-best" href="<?php echo esc_url( $rsfv_checkout_unlimited ); ?>" target="_blank" rel="noopener noreferrer">

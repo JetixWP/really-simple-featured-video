@@ -87,22 +87,23 @@ class Studio {
 	 */
 	public static function get_base_data() {
 		return array(
-			'restUrl'       => esc_url_raw( rest_url( REST_API::NAMESPACE . '/studio/' ) ),
-			'nonce'         => wp_create_nonce( 'wp_rest' ),
-			'runtimeUrl'    => self::asset_url( 'studio-runtime.js' ),
-			'templates'     => array_values( Registry::get_templates() ),
-			'presets'       => Registry::get_presets(),
-			'defaultPreset' => 'landscape-1080',
-			'fonts'         => Registry::get_fonts(),
-			'extensions'    => Registry::get_runtime_extensions(),
-			'maxUploadSize' => wp_max_upload_size(),
-			'isPro'         => defined( 'RSFV_PRO_VERSION' ),
+			'restUrl'        => esc_url_raw( rest_url( REST_API::NAMESPACE . '/studio/' ) ),
+			'nonce'          => wp_create_nonce( 'wp_rest' ),
+			'runtimeUrl'     => self::asset_url( 'studio-runtime.js' ),
+			'templates'      => array_values( Registry::get_templates() ),
+			'presets'        => Registry::get_presets(),
+			'defaultPreset'  => 'landscape-1080',
+			'fonts'          => Registry::get_fonts(),
+			'extensions'     => Registry::get_runtime_extensions(),
+			'maxUploadSize'  => wp_max_upload_size(),
+			'isPro'          => defined( 'RSFV_PRO_VERSION' ),
 			// PRO older than 1.40.0 has no Video Studio extras yet.
 			'proNeedsUpdate' => defined( 'RSFV_PRO_VERSION' ) && version_compare( RSFV_PRO_VERSION, '1.40.0', '<' ),
-			'pluginsUrl'    => admin_url( 'plugins.php' ),
-			'upgradeUrl'    => RSFV_PLUGIN_PRO_URL . '/#pricing',
+			'pluginsUrl'     => admin_url( 'plugins.php' ),
+			'upgradeUrl'     => RSFV_PLUGIN_PRO_URL . '/#pricing',
 			// Limited Time Offer line on the PRO templates card: administrators without PRO.
-			'showOffer'     => \RSFV\Upgrade_Card::offer_is_visible(),
+			'showOffer'      => \RSFV\Upgrade_Card::offer_is_visible(),
+			'offerEnds'      => \RSFV\Upgrade_Card::offer_end_label(),
 		);
 	}
 

@@ -851,6 +851,7 @@ const StudioModal = ( {
 						pluginsUrl={ config.pluginsUrl }
 						upgradeUrl={ config.upgradeUrl }
 						showOffer={ !! config.showOffer }
+						offerEnds={ config.offerEnds || '' }
 						thumbs={ thumbs }
 						ratio={ ratio }
 					/>

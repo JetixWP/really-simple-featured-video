@@ -934,13 +934,22 @@ body.jetixwp_page_rsfv-settings #wpbody-content > *:not(.wrap.rsfv):not(#screen-
 }
 
 .rsfv .sidebar .upgrade-box .rsfv-bf__title {
-	margin-bottom: 18px;
+	margin-bottom: 6px;
 	text-wrap: balance;
 	color: var(--rsfv-bf-text);
 	font-size: 23px;
 	font-weight: 600;
 	letter-spacing: -0.015em;
 	line-height: 1.2;
+}
+
+.rsfv .sidebar .upgrade-box .rsfv-bf__ends {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 18px;
+	color: var(--rsfv-bf-muted);
+	font-size: 13px;
 }
 
 .rsfv .sidebar .upgrade-box .rsfv-bf__deal .dashicons {

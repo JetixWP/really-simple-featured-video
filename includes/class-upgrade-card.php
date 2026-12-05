@@ -38,6 +38,13 @@ class Upgrade_Card {
 	const HIDDEN = 'hidden';
 
 	/**
+	 * Last day of the Limited Time Offer, in the site's time zone (brief decision 28).
+	 *
+	 * @var string
+	 */
+	const OFFER_END_DATE = '2027-01-31';
+
+	/**
 	 * Whether PRO is active.
 	 *
 	 * @return bool
@@ -76,7 +83,9 @@ class Upgrade_Card {
 	 * @return bool
 	 */
 	public static function offer_is_visible() {
-		$visible = ! self::has_pro() && current_user_can( 'manage_options' );
+		$visible = ! self::has_pro()
+			&& current_user_can( 'manage_options' )
+			&& wp_date( 'Y-m-d' ) <= self::offer_end_date();
 
 		/**
 		 * Filters whether the Limited Time Offer box shows in the Settings sidebar.
@@ -86,6 +95,40 @@ class Upgrade_Card {
 		 * @param bool $visible Whether the box is shown.
 		 */
 		return (bool) apply_filters( 'rsfv_show_offer_box', $visible );
+	}
+
+	/**
+	 * Last day of the offer (Y-m-d, site time zone). The offer shows through the end of that day.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @return string
+	 */
+	public static function offer_end_date() {
+		/**
+		 * Filters the last day of the Limited Time Offer.
+		 *
+		 * @since 2.1.0
+		 *
+		 * @param string $date Date as Y-m-d, in the site's time zone.
+		 */
+		$date = (string) apply_filters( 'rsfv_offer_end_date', self::OFFER_END_DATE );
+
+		return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ? $date : self::OFFER_END_DATE;
+	}
+
+	/**
+	 * The offer's last day for people, like "January 31", in the site's language.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @return string
+	 */
+	public static function offer_end_label() {
+		$end = date_create_immutable( self::offer_end_date() . ' 12:00:00', wp_timezone() );
+
+		/* translators: Date format for the offer's last day, see https://www.php.net/manual/datetime.format.php */
+		return $end ? (string) wp_date( __( 'F j', 'rsfv' ), $end->getTimestamp() ) : '';
 	}
 
 	/**

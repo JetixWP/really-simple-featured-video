@@ -46,6 +46,7 @@ const TemplateStrip = ( {
 	pluginsUrl = '',
 	upgradeUrl,
 	showOffer = false,
+	offerEnds = '',
 	thumbs = {},
 	ratio = 16 / 9,
 } ) => {
@@ -212,9 +213,13 @@ const TemplateStrip = ( {
 						</span>
 						{ showOffer && (
 							<span className="rsfv-studio-card__deal">
-								{ __(
-									'Limited time offer: up to 50% off',
-									'rsfv'
+								{ sprintf(
+									/* translators: %s: the offer's last day, like "January 31". */
+									__(
+										'Limited time offer: up to 50%% off, ends %s',
+										'rsfv'
+									),
+									offerEnds
 								) }
 							</span>
 						) }

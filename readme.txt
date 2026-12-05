@@ -350,7 +350,7 @@ Video Studio uses these libraries and fonts:
 * New: Import featured videos from Featured Video Plus in Video Tools, with a check first and an undo that keeps posts you changed since
 * Improvement: New sites start with the Natural aspect ratio, so self-hosted videos keep their own shape. Existing sites keep their setting
 * Improvement: Posters for embedded videos are saved on your site, so visitors' browsers don't contact the video site before they play
-* Change: Administrators without RSFV PRO see the RSFV PRO offer from 1.5.0 again, with prices, in the Settings and Video Studio sidebars, on the Upgrade tab and on the Video Studio templates card. It can't be dismissed, sites can hide it with the `rsfv_show_offer_box` filter, and nothing is sent anywhere unless you click its links
+* Change: Until January 31, 2027, administrators without RSFV PRO see the RSFV PRO offer from 1.5.0 again, with prices, in the Settings and Video Studio sidebars, on the Upgrade tab and on the Video Studio templates card. It can't be dismissed and hides itself after that date, sites can hide it sooner with the `rsfv_show_offer_box` filter, and nothing is sent anywhere unless you click its links
 * Fix: Product titles under embedded videos on Shop pages now line up with the others
 * Fix: Product thumbnails that RSFV outputs keep WordPress's decoding="async" attribute
 * Dev: Tests for click-to-load, consent, schema, the importer, video details and Write video details

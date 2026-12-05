@@ -1,6 +1,6 @@
 <?php
 /**
- * The Limited Time Offer in the places 1.5.0 showed its promo (2.1.0, brief decisions 23 and 26).
+ * The Limited Time Offer in the places 1.5.0 showed its promo, until its end date (2.1.0, brief decisions 23, 26 to 28).
  *
  * @package RSFV
  */
@@ -26,18 +26,29 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 	}
 
 	/**
+	 * Skip tests that need the offer on: with PRO, or after the offer's real end date.
+	 */
+	private function require_offer_period() {
+		if ( Upgrade_Card::has_pro() ) {
+			$this->markTestSkipped( 'PRO is active.' );
+		}
+		if ( wp_date( 'Y-m-d' ) > Upgrade_Card::OFFER_END_DATE ) {
+			$this->markTestSkipped( 'The offer ended on ' . Upgrade_Card::OFFER_END_DATE . '.' );
+		}
+	}
+
+	/**
 	 * Tear down.
 	 */
 	public function tear_down() {
 		remove_all_filters( 'rsfv_show_offer_box' );
+		remove_all_filters( 'rsfv_offer_end_date' );
 		unset( $GLOBALS['_updated_user_settings'] );
 		parent::tear_down();
 	}
 
 	public function test_admin_without_pro_sees_the_offer() {
-		if ( Upgrade_Card::has_pro() ) {
-			$this->markTestSkipped( 'PRO is active.' );
-		}
+		$this->require_offer_period();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
 		$html = $this->render();
@@ -49,16 +60,15 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 		$this->assertStringContainsString( 'video position in the gallery, custom aspect ratio, gallery thumbnail', $html );
 		$this->assertStringContainsString( 'Compare free vs PRO', $html );
 		$this->assertStringContainsString( 'rsfv-upgrade-founder', $html );
+		$this->assertStringContainsString( '<p class="rsfv-bf__ends"><span class="dashicons dashicons-clock" aria-hidden="true"></span>Ends January 31</p>', $html );
 
-		foreach ( array( 'Black Friday', 'Ends December', 'dashicons-clock', 'gallery order, thumbnails, aspect ratios', 'rsfv-upgrade-card__dismiss' ) as $gone ) {
+		foreach ( array( 'Black Friday', 'Ends December', 'gallery order, thumbnails, aspect ratios', 'rsfv-upgrade-card__dismiss' ) as $gone ) {
 			$this->assertStringNotContainsString( $gone, $html, $gone );
 		}
 	}
 
 	public function test_every_checkout_link_carries_the_coupon_and_prices_are_unchanged() {
-		if ( Upgrade_Card::has_pro() ) {
-			$this->markTestSkipped( 'PRO is active.' );
-		}
+		$this->require_offer_period();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
 		$html = $this->render();
@@ -78,9 +88,7 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 	}
 
 	public function test_not_dismissible_the_card_dismissal_does_not_hide_it() {
-		if ( Upgrade_Card::has_pro() ) {
-			$this->markTestSkipped( 'PRO is active.' );
-		}
+		$this->require_offer_period();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$GLOBALS['_updated_user_settings'] = array( Upgrade_Card::SETTING => Upgrade_Card::HIDDEN ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 
@@ -100,10 +108,11 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 	public function test_hidden_when_pro_is_active() {
 		// PRO can't be loaded here (it never goes in this repo's tests); its presence is what has_pro() reports.
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		add_filter( 'rsfv_offer_end_date', static fn() => '2999-12-31' );
 		$this->assertSame( ! Upgrade_Card::has_pro(), Upgrade_Card::offer_is_visible() );
 
 		$source = (string) file_get_contents( RSFV_PLUGIN_DIR . 'includes/class-upgrade-card.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		$this->assertMatchesRegularExpression( '/function offer_is_visible\(\) \{\s*\$visible = ! self::has_pro\(\) && current_user_can\( \'manage_options\' \);/', $source );
+		$this->assertMatchesRegularExpression( '/function offer_is_visible\(\) \{\s*\$visible = ! self::has_pro\(\)\s*&& current_user_can\( \'manage_options\' \)\s*&& wp_date\( \'Y-m-d\' \) <= self::offer_end_date\(\);/', $source );
 
 		add_filter( 'rsfv_show_offer_box', '__return_false' );
 		$this->assertSame( '', trim( $this->render() ) );
@@ -125,9 +134,7 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 	}
 
 	public function test_shows_on_every_settings_tab_including_upgrade() {
-		if ( Upgrade_Card::has_pro() ) {
-			$this->markTestSkipped( 'PRO is active.' );
-		}
+		$this->require_offer_period();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
 		foreach ( array( 'general', 'woocommerce', 'help', 'upgrade' ) as $tab ) {
@@ -177,9 +184,7 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 	}
 
 	public function test_video_studio_sidebar_has_the_box_with_its_campaign() {
-		if ( Upgrade_Card::has_pro() ) {
-			$this->markTestSkipped( 'PRO is active.' );
-		}
+		$this->require_offer_period();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
 		$html = $this->render_studio_page();
@@ -197,13 +202,11 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 	}
 
 	public function test_upgrade_tab_hero_eyebrow() {
-		if ( Upgrade_Card::has_pro() ) {
-			$this->markTestSkipped( 'PRO is active.' );
-		}
+		$this->require_offer_period();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
 		$html = $this->render_upgrade_tab();
-		$this->assertStringContainsString( '<p class="rsfv-pro-eyebrow"><span class="dashicons dashicons-tag rsfv-promo-icon" aria-hidden="true"></span>Limited time offer · up to 50% off</p>', $html );
+		$this->assertStringContainsString( '<p class="rsfv-pro-eyebrow"><span class="dashicons dashicons-tag rsfv-promo-icon" aria-hidden="true"></span>Limited time offer · up to 50% off · ends January 31</p>', $html );
 		$this->assertStringNotContainsString( 'Black Friday', $html );
 		$this->assertStringContainsString( '>Get PRO from $59</a>', $html );
 		$this->assertStringNotContainsString( 'See PRO plans', $html );
@@ -218,9 +221,11 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 	public function test_studio_data_turns_the_template_card_offer_on_for_admins_only() {
 		$admin  = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		$editor = self::factory()->user->create( array( 'role' => 'editor' ) );
+		add_filter( 'rsfv_offer_end_date', static fn() => '2999-12-31' );
 
 		wp_set_current_user( $admin );
 		$this->assertSame( ! Upgrade_Card::has_pro(), \RSFV\Studio\Studio::get_base_data()['showOffer'] );
+		$this->assertSame( 'December 31', \RSFV\Studio\Studio::get_base_data()['offerEnds'] );
 
 		wp_set_current_user( $editor );
 		$this->assertFalse( \RSFV\Studio\Studio::get_base_data()['showOffer'] );
@@ -232,10 +237,70 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 
 	public function test_studio_build_has_the_offer_line() {
 		$js = (string) file_get_contents( RSFV_PLUGIN_DIR . 'assets/js/studio/studio.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		$this->assertStringContainsString( 'Limited time offer: up to 50% off', $js );
+		$this->assertStringContainsString( 'Limited time offer: up to 50%% off, ends %s', $js );
+		$this->assertStringContainsString( 'offerEnds', $js );
 		$this->assertStringContainsString( 'Get the PRO deal', $js );
 		$this->assertStringContainsString( 'showOffer', $js );
 		$this->assertStringNotContainsString( 'Black Friday', $js );
 		$this->assertStringNotContainsString( 'ends December', $js );
+	}
+
+	public function test_end_date_is_january_31_2027_in_one_filterable_place() {
+		$this->assertSame( '2027-01-31', Upgrade_Card::OFFER_END_DATE );
+		$this->assertSame( '2027-01-31', Upgrade_Card::offer_end_date() );
+		$this->assertSame( 'January 31', Upgrade_Card::offer_end_label() );
+
+		add_filter( 'rsfv_offer_end_date', static fn() => '2027-03-15' );
+		$this->assertSame( '2027-03-15', Upgrade_Card::offer_end_date() );
+		$this->assertSame( 'March 15', Upgrade_Card::offer_end_label() );
+
+		remove_all_filters( 'rsfv_offer_end_date' );
+		add_filter( 'rsfv_offer_end_date', static fn() => 'soon' );
+		$this->assertSame( '2027-01-31', Upgrade_Card::offer_end_date(), 'A bad value falls back to the constant.' );
+	}
+
+	public function test_shows_through_its_last_day_in_the_site_time_zone() {
+		if ( Upgrade_Card::has_pro() ) {
+			$this->markTestSkipped( 'PRO is active.' );
+		}
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+
+		$today = wp_date( 'Y-m-d' );
+		add_filter( 'rsfv_offer_end_date', static fn() => $today );
+		$this->assertTrue( Upgrade_Card::offer_is_visible(), 'The last day still shows the offer.' );
+		$this->assertStringContainsString( 'Ends ' . wp_date( 'F j' ), $this->render() );
+	}
+
+	public function test_the_day_after_it_is_gone_everywhere() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$yesterday = wp_date( 'Y-m-d', time() - DAY_IN_SECONDS );
+		add_filter( 'rsfv_offer_end_date', static fn() => $yesterday );
+
+		$errors = array();
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler
+		set_error_handler(
+			static function ( $errno, $errstr ) use ( &$errors ) {
+				$errors[] = $errstr;
+				return true;
+			}
+		);
+		$box     = $this->render();
+		$upgrade = $this->render_upgrade_tab();
+		$studio  = $this->render_studio_page();
+		$data    = \RSFV\Studio\Studio::get_base_data();
+		restore_error_handler();
+
+		$this->assertFalse( Upgrade_Card::offer_is_visible() );
+		$this->assertSame( '', trim( $box ) );
+		$this->assertStringNotContainsString( 'rsfv-pro-eyebrow', $upgrade );
+		$this->assertStringContainsString( '>See PRO plans</a>', $upgrade );
+		$this->assertStringNotContainsString( 'Get PRO from', $upgrade );
+		$this->assertStringNotContainsString( 'rsfv-studio-sidebar', $studio );
+		$this->assertStringNotContainsString( 'BLACKFRIDAY26', $studio . $upgrade );
+		$this->assertFalse( $data['showOffer'] );
+		$this->assertSame( array(), $errors );
+
+		// The small Video Tools card doesn't depend on the offer date.
+		$this->assertSame( ! Upgrade_Card::has_pro(), Upgrade_Card::is_visible() );
 	}
 }

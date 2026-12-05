@@ -87,6 +87,12 @@ test.describe( 'PRO upgrade card', () => {
 } );
 
 test.describe( 'Limited Time Offer box', () => {
+	// The offer ends after 2027-01-31 (site time); give it a day's slack for time zones.
+	test.skip(
+		Date.now() > Date.parse( '2027-02-01T23:59:59Z' ),
+		'The Limited Time Offer has ended.'
+	);
+
 	test( 'shows once in the Settings sidebar instead of the card, with the coupon on every checkout link', async ( {
 		page,
 	} ) => {
@@ -100,6 +106,12 @@ test.describe( 'Limited Time Offer box', () => {
 			'Limited Time Offer'
 		);
 		await expect( box ).not.toContainText( /Black Friday|Ends December/ );
+		await expect( box.locator( '.rsfv-bf__ends' ) ).toHaveText(
+			'Ends January 31'
+		);
+		await expect(
+			box.locator( '.rsfv-bf__ends .dashicons-clock' )
+		).toHaveCount( 1 );
 		await expect(
 			box.locator( '.screen-reader-text', { hasText: 'Offer price' } )
 		).toHaveCount( 2 );
@@ -139,7 +151,7 @@ test.describe( 'Limited Time Offer box', () => {
 		const eyebrow = page.locator( '.rsfv-pro-hero .rsfv-pro-eyebrow' );
 		await expect( eyebrow ).toBeVisible();
 		await expect( eyebrow ).toHaveText(
-			'Limited time offer · up to 50% off'
+			'Limited time offer · up to 50% off · ends January 31'
 		);
 		await expect( eyebrow.locator( '.dashicons-tag' ) ).toHaveCount( 1 );
 		await expect(
@@ -201,7 +213,7 @@ test.describe( 'Limited Time Offer box', () => {
 		const proCard = page.locator( '.rsfv-studio-card--pro' );
 		await expect( proCard ).toBeAttached( { timeout: 20000 } );
 		await expect( proCard.locator( '.rsfv-studio-card__deal' ) ).toHaveText(
-			'Limited time offer: up to 50% off'
+			'Limited time offer: up to 50% off, ends January 31'
 		);
 		const link = proCard.getByRole( 'link', { name: /Get the PRO deal/ } );
 		await expect( link ).toHaveAttribute(
