@@ -921,6 +921,7 @@ body.jetixwp_page_rsfv-settings #wpbody-content > *:not(.wrap.rsfv):not(#screen-
 
 .rsfv .sidebar .upgrade-box .rsfv-bf__title {
 	margin-bottom: 18px;
+	text-wrap: balance;
 	color: var(--rsfv-bf-text);
 	font-size: 23px;
 	font-weight: 600;
@@ -939,6 +940,11 @@ body.jetixwp_page_rsfv-settings #wpbody-content > *:not(.wrap.rsfv):not(#screen-
 .rsfv .sidebar .upgrade-box .rsfv-bf__fine .dashicons {
 	margin-inline-end: 4px;
 	vertical-align: -2px;
+}
+
+/* Keep the last word of a feature line from sitting alone (Chrome; others ignore it). */
+.rsfv .sidebar .upgrade-box.rsfv-bf li {
+	text-wrap: pretty;
 }
 
 .rsfv .sidebar .upgrade-box .rsfv-bf__plans {
