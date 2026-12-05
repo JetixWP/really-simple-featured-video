@@ -371,6 +371,26 @@ class Test_RSFV_Video_Details extends RSFV_TestCase {
 		$this->assertSame( 'nothing', $reason( $this->draft( $this->editor ) ) );
 	}
 
+	public function test_instruction_names_only_post_or_product_and_the_locale() {
+		$page = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$sent = null;
+		add_filter(
+			'rsfv_write_video_details_pre_draft',
+			static function ( $answer, $inputs, $instruction ) use ( &$sent ) {
+				$sent = $instruction;
+				return '{"title":"T","description":"D"}';
+			},
+			10,
+			3
+		);
+
+		Video_Details::draft( get_post( $page ), Video_Details::inputs( get_post( $page ), 'A page', '' ) );
+
+		$this->assertStringContainsString( "JSON with the post's title, its excerpt", $sent );
+		$this->assertStringNotContainsString( 'page', $sent );
+		$this->assertStringContainsString( 'locale ' . get_locale(), $sent );
+	}
+
 	public function test_answer_is_cleaned_and_cut_at_the_limits() {
 		$long   = str_repeat( 'word ', 60 );
 		$parsed = Video_Details::parse( '{"title": "<b>' . $long . '</b>", "description": "“' . $long . '”"}' );

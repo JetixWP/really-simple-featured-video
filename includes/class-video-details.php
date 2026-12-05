@@ -439,13 +439,15 @@ class Video_Details {
 	 * @return string
 	 */
 	protected static function instruction( WP_Post $post ) {
-		$source = 'product' === $post->post_type ? 'short_description' : 'excerpt';
+		// Only "post" or "product" goes out, as the privacy note says; never a custom post type's name.
+		$type   = 'product' === $post->post_type ? 'product' : 'post';
+		$source = 'product' === $type ? 'short_description' : 'excerpt';
 
 		return implode(
 			"\n",
 			array(
 				'You write the title and description of a video for search engines\' video results.',
-				'The input is JSON with the ' . $post->post_type . '\'s title, its ' . $source . ' and the video\'s own title.',
+				'The input is JSON with the ' . $type . '\'s title, its ' . $source . ' and the video\'s own title.',
 				'Use only facts stated in the input. Do not add claims, prices, discounts, urgency words, emoji or hashtags.',
 				'Do not start with "In this video". Do not wrap the text in quotes.',
 				'Write in the language of the locale ' . get_locale() . '.',
