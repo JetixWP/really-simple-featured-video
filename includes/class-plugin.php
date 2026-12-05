@@ -165,6 +165,17 @@ final class Plugin {
 		$this->plugin_provider = Plugin_Provider::get_instance();
 		$this->theme_provider  = Theme_Provider::get_instance();
 
+		// Product video. Free or an older RSFV PRO prints the aspect presets, never both (see Pro_Gate).
+		\RSFV\Product_Video\Aspect_Ratio::get_instance();
+		Diagnostics::get_instance();
+
+		// Abilities for AI agents and MCP clients; adds nothing before WordPress 6.9.
+		Abilities::get_instance();
+
+		if ( class_exists( 'WooCommerce' ) ) {
+			\RSFV\Product_Video\Variation_Images::get_instance();
+		}
+
 		// Updates.
 		$this->self_updater = new Updater();
 
@@ -195,6 +206,7 @@ final class Plugin {
 	public function includes() {
 		// Core.
 		require_once RSFV_PLUGIN_DIR . 'includes/class-options.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/class-pro-gate.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Settings/class-register.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Tools/class-register.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-metabox.php';
@@ -210,6 +222,14 @@ final class Plugin {
 		require_once RSFV_PLUGIN_DIR . 'includes/Blocks/class-rest-api.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/Blocks/class-featured-video.php';
 		require_once RSFV_PLUGIN_DIR . 'includes/class-frontend.php';
+
+		// Product video: aspect presets and variation images.
+		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-aspect-ratio.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/Product_Video/class-variation-images.php';
+		require_once RSFV_PLUGIN_DIR . 'includes/class-diagnostics.php';
+
+		// Abilities API (WordPress 6.9+): AI agents and MCP clients.
+		require_once RSFV_PLUGIN_DIR . 'includes/class-abilities.php';
 
 		// Plugin compatibility.
 		require_once RSFV_PLUGIN_DIR . 'includes/Compatibility/Plugins/class-base-compatibility.php';
@@ -292,7 +312,7 @@ final class Plugin {
 			// Modified html goes here.
 			return sprintf(
 			/* translators: %1$s is a link to RSFV's plugin page, %2$s is a link to JetixWP's website, and %3$s is the existing html,. */
-				__( '%1$s is developed and maintained by %2$s. %3$s', 'wp-migrate-db' ),
+				__( '%1$s is developed and maintained by %2$s. %3$s', 'rsfv' ),
 				'<a href="https://jetixwp.com/plugins/really-simple-featured-video">Really Simple Featured Video</a>',
 				'<a href="https://jetixwp.com/" target="_blank">JetixWP Plugins</a>',
 				$html

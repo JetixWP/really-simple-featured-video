@@ -28,7 +28,7 @@ wp_set_current_user( $rsfv_admin ? $rsfv_admin->ID : 1 );
 // Start clean.
 $rsfv_old = get_posts(
 	array(
-		'post_type'      => array( 'post', 'page', 'product', 'attachment' ),
+		'post_type'      => array( 'post', 'page', 'product', 'product_variation', 'attachment' ),
 		'post_status'    => 'any',
 		'posts_per_page' => -1,
 		'meta_key'       => '_rsfv_e2e', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
@@ -91,6 +91,7 @@ $rsfv_video = rsfv_e2e_media( 'rsfv-test.mp4' );
 $rsfv_red   = rsfv_e2e_media( 'rsfv-red.jpg' );
 $rsfv_blue  = rsfv_e2e_media( 'rsfv-blue.jpg' );
 $rsfv_green = rsfv_e2e_media( 'rsfv-green.jpg' );
+$rsfv_tall  = rsfv_e2e_media( 'rsfv-vertical.mp4' );
 
 // Products.
 if ( ! class_exists( 'WC_Product_Simple' ) ) {
@@ -124,6 +125,54 @@ if ( class_exists( 'WC_Product_Simple' ) ) {
 
 		$rsfv_ids[ $rsfv_slug ] = $rsfv_id;
 	}
+
+	// Vertical (9:16) self-hosted video, for the aspect ratio presets.
+	$rsfv_product = new WC_Product_Simple();
+	$rsfv_product->set_name( 'RSFV Vertical Product' );
+	$rsfv_product->set_slug( 'rsfv-vertical-product' );
+	$rsfv_product->set_status( 'publish' );
+	$rsfv_product->set_regular_price( '19' );
+	$rsfv_product->set_image_id( $rsfv_red );
+	$rsfv_id = $rsfv_product->save();
+	update_post_meta( $rsfv_id, '_rsfv_e2e', 1 );
+	update_post_meta( $rsfv_id, 'rsfv_source', 'self' );
+	update_post_meta( $rsfv_id, 'rsfv_featured_video', $rsfv_tall );
+	$rsfv_ids['rsfv-vertical-product'] = $rsfv_id;
+
+	// Variable product: each colour has its own image, and the video is the first slide.
+	$rsfv_attribute = new WC_Product_Attribute();
+	$rsfv_attribute->set_name( 'Colour' );
+	$rsfv_attribute->set_options( array( 'Blue', 'Red' ) );
+	$rsfv_attribute->set_visible( true );
+	$rsfv_attribute->set_variation( true );
+
+	$rsfv_product = new WC_Product_Variable();
+	$rsfv_product->set_name( 'RSFV Variable Product' );
+	$rsfv_product->set_slug( 'rsfv-variable-product' );
+	$rsfv_product->set_status( 'publish' );
+	$rsfv_product->set_image_id( $rsfv_red );
+	$rsfv_product->set_gallery_image_ids( array( $rsfv_green ) );
+	$rsfv_product->set_attributes( array( $rsfv_attribute ) );
+	$rsfv_id = $rsfv_product->save();
+	update_post_meta( $rsfv_id, '_rsfv_e2e', 1 );
+	update_post_meta( $rsfv_id, 'rsfv_source', 'self' );
+	update_post_meta( $rsfv_id, 'rsfv_featured_video', $rsfv_video );
+
+	foreach ( array(
+		'Blue' => $rsfv_blue,
+		'Red'  => $rsfv_red,
+	) as $rsfv_colour => $rsfv_image ) {
+		$rsfv_variation = new WC_Product_Variation();
+		$rsfv_variation->set_parent_id( $rsfv_id );
+		$rsfv_variation->set_attributes( array( 'colour' => $rsfv_colour ) );
+		$rsfv_variation->set_regular_price( '19' );
+		$rsfv_variation->set_image_id( $rsfv_image );
+		$rsfv_variation->set_status( 'publish' );
+		$rsfv_variation_id = $rsfv_variation->save();
+		update_post_meta( $rsfv_variation_id, '_rsfv_e2e', 1 );
+	}
+	WC_Product_Variable::sync( $rsfv_id );
+	$rsfv_ids['rsfv-variable-product'] = $rsfv_id;
 }
 
 // Posts.

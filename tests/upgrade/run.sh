@@ -11,7 +11,7 @@
 # 4. Switches to this branch, runs the admin upgrade routine, saves the same pages again.
 # 5. Diffs the two sets after removing asset versions, nonces and the plugin folder name.
 #
-# Env: RSFV_UPGRADE_FROM (default 1.5.0), RSFV_UPGRADE_THEMES, WP_BASE_URL.
+# Env: RSFV_UPGRADE_FROM (default 1.6.0), RSFV_UPGRADE_THEMES, WP_BASE_URL.
 #
 # @package RSFV
 
@@ -19,7 +19,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-FROM="${RSFV_UPGRADE_FROM:-1.5.0}"
+FROM="${RSFV_UPGRADE_FROM:-1.6.0}"
 BASE="${WP_BASE_URL:-http://localhost:8888}"
 THEMES="${RSFV_UPGRADE_THEMES:-twentytwentyfive,storefront,astra,kadence,blocksy,oceanwp}"
 CACHE="tests/upgrade/.cache"
@@ -129,6 +129,8 @@ normalize() {
 		s#(id="[A-Za-z_-]*nonce[A-Za-z_-]*"[^>]*value=")[0-9a-f]{10}"#${1}X"#g;
 		s#quantity_[0-9a-f]{13}#quantity_X#g;
 		s#(ct-search-(?:results|status)-)[0-9a-f]+#${1}X#g;
+		# Storefront links the previous and next product by date; seeded products share a date, so the pick varies.
+		s#<nav class="storefront-product-pagination".*?</nav>#<nav class="storefront-product-pagination"></nav>#gs;
 	' "$1"
 }
 

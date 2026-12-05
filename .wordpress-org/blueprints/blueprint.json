@@ -100,6 +100,38 @@
 		},
 		{
 			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/latte-detail.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/latte-detail.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/latte-rose.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/latte-rose.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/latte-sage.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/latte-sage.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/latte-teal.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/latte-teal.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
 			"path": "/wordpress/wp-content/rsfv-demo/media/mug-1.jpg",
 			"data": {
 				"resource": "url",
@@ -120,6 +152,46 @@
 			"data": {
 				"resource": "url",
 				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/mug-3.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/pitcher-1.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/pitcher-1.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/pitcher-2.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/pitcher-2.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/pitcher-3.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/pitcher-3.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/pitcher-poster.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/pitcher-poster.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/rsfv-demo/media/pitcher.mp4",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/JetixWP/really-simple-featured-video/develop/demo/media/pitcher.mp4"
 			}
 		},
 		{

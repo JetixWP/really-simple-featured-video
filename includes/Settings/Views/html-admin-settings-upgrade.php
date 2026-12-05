@@ -38,17 +38,17 @@ $rsfv_pro_features = array(
 	array(
 		'icon'  => 'dashicons-cart',
 		'title' => __( 'WooCommerce gallery control', 'rsfv' ),
-		'desc'  => __( 'Pick where the video sits in the product gallery, use your own gallery thumbnail, and set one aspect ratio for every video.', 'rsfv' ),
-	),
-	array(
-		'icon'  => 'dashicons-controls-play',
-		'title' => __( 'Extended autoplay on hover', 'rsfv' ),
-		'desc'  => __( 'Preview videos on hover in shop, archive and listing pages, with finer control over how they play.', 'rsfv' ),
+		'desc'  => __( 'Pick where the video sits in the product gallery, use your own image as its gallery thumbnail, and set any aspect ratio, such as 21/9 or 4/5. The 16:9, 9:16, 1:1, 4:3 and 3:2 presets are free.', 'rsfv' ),
 	),
 	array(
 		'icon'  => 'dashicons-admin-appearance',
 		'title' => __( 'Premium and custom theme support', 'rsfv' ),
 		'desc'  => __( 'Works with more premium themes out of the box. Using something unusual? Ask and we will add support.', 'rsfv' ),
+	),
+	array(
+		'icon'  => 'dashicons-controls-play',
+		'title' => __( 'Extended autoplay on hover', 'rsfv' ),
+		'desc'  => __( 'Preview videos on hover in shop, archive and listing pages, with finer control over how they play.', 'rsfv' ),
 	),
 	array(
 		'icon'  => 'dashicons-sos',
@@ -77,7 +77,7 @@ $rsfv_pro_faqs = array(
 
 	<section class="rsfv-pro-hero">
 		<h1 class="tab-heading"><?php esc_html_e( 'Get more out of every featured video with RSFV PRO', 'rsfv' ); ?></h1>
-		<p class="rsfv-pro-lead"><?php esc_html_e( 'Auto generate richer featured videos from templates with Video Studio PRO, know which videos people watch, control exactly how they show up in your WooCommerce store, and get help directly from the developer when you need it.', 'rsfv' ); ?></p>
+		<p class="rsfv-pro-lead"><?php esc_html_e( 'Auto generate richer featured videos with Video Studio PRO, see which videos people watch and for how long, fine-tune how videos look in your store, and get help straight from the developer.', 'rsfv' ); ?></p>
 		<div class="rsfv-pro-actions">
 			<a href="<?php echo esc_url( $rsfv_pricing_url ); ?>" target="_blank" rel="noopener noreferrer" class="rsfv-button button-primary"><?php esc_html_e( 'See PRO plans', 'rsfv' ); ?></a>
 			<a href="<?php echo esc_url( $rsfv_compare_url ); ?>" target="_blank" rel="noopener noreferrer" class="rsfv-button button-secondary"><?php esc_html_e( 'Compare free vs PRO', 'rsfv' ); ?></a>
@@ -115,8 +115,8 @@ $rsfv_pro_faqs = array(
 		<p class="rsfv-pro-contact">
 			<?php
 			printf(
-				/* translators: 1: opening anchor tag, 2: closing anchor tag */
 				wp_kses(
+					/* translators: 1: opening anchor tag, 2: closing anchor tag */
 					__( 'Still unsure? Email %1$skrishna@jetixwp.com%2$s and I will personally get back to you.', 'rsfv' ),
 					array( 'a' => array( 'href' => array() ) )
 				),

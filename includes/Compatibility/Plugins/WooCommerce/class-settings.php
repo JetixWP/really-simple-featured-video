@@ -89,7 +89,7 @@ class Settings extends Settings_Page {
 						),
 						array(
 							'title'   => __( 'Featured Video Order', 'rsfv' ),
-							'desc'    => __( 'Set video order on single product page/gallery, available in the Pro version.', 'rsfv' ),
+							'desc'    => __( 'Pick where the video sits in the product gallery: first, second or last. Available in RSFV PRO.', 'rsfv' ),
 							'id'      => 'promo-global-woo-video-order',
 							'default' => 'first',
 							'type'    => 'promo-select',
@@ -109,7 +109,7 @@ class Settings extends Settings_Page {
 						),
 						array(
 							'title'   => __( 'Default Gallery Thumb', 'rsfv' ),
-							'desc'    => __( 'Set default product gallery thumb on single product page.', 'rsfv' ),
+							'desc'    => __( 'Use your own image as the video\'s thumbnail in the product gallery. Available in RSFV PRO.', 'rsfv' ),
 							'id'      => 'promo-default-woo-gallery-video-thumb',
 							'default' => RSFV_PLUGIN_URL . 'assets/images/video_frame.png',
 							'type'    => 'promo-media-image',

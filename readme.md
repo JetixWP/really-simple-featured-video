@@ -21,12 +21,12 @@ Add a video from your Media Library (MP4 and other files your site accepts), or 
 3. Upload or pick a video from your Media Library, or paste a video link. You can also set a poster image for self-hosted videos.
 4. Update the product.
 
-The video now shows as the first slide of the product gallery. Your product image and gallery images stay, right after the video. On the Shop and category pages, the video shows in place of the product image. To keep images there, turn off **Show videos at Shop/Category pages** under JetixWP > Featured Video > WooCommerce.
+The video now shows as the first slide of the product gallery, and your product image and gallery images stay after it. RSFV PRO can show it second or last instead; see the next section. On the Shop and category pages, the video shows in place of the product image. To keep images there, turn off **Show videos at Shop/Category pages** under JetixWP > Featured Video > WooCommerce.
 
 To add videos to many products at once, open JetixWP > Video Tools and use **Bulk upload**: add rows by hand, or import a CSV or TXT file.
 
 ### Video as the second gallery image
-In the free plugin the video is the first slide of the product gallery, and your product images follow it. If you want your main product image first and the video second or last, the **Featured Video Order** setting in RSFV PRO does that.
+In the free plugin the video is the first slide of the product gallery, and your product images follow it. To show your main product image first and the video second or last, use the **Featured Video Order** setting in RSFV PRO, under JetixWP > Featured Video > WooCommerce.
 
 ### Featured video instead of featured image
 Posts are turned on by default. To use featured videos on pages or custom post types, turn them on under JetixWP > Featured Video > General > Enable Post Types Support. Any post type that supports featured images can be turned on.
@@ -34,6 +34,9 @@ Posts are turned on by default. To use featured videos on pages or custom post t
 Then edit a post, set a video in the **Featured Video** box, and update. The video shows where your theme shows the featured image: on the single post, and on blog, category and tag archives. You can turn each of these on or off under JetixWP > Featured Video > Global.
 
 Want the video somewhere else? Use the **Featured Video block** in the block editor or the Site Editor, including inside templates and Query Loops, or the `[rsfv]` shortcode.
+
+### Vertical, square or widescreen video
+Pick the shape of your featured videos and product videos under JetixWP > Featured Video > Global > **Video Aspect Ratio**: 16:9 widescreen, 9:16 vertical for YouTube Shorts, Reels and phone videos, 1:1 square, 4:3 or 3:2. It applies sitewide. **Natural** lets self-hosted videos keep their own shape on product pages and posts; embedded videos and Shop cards stay 16:9. The setting starts at **Default (16:9)**, the box RSFV has always used, so nothing changes until you pick something else. A custom ratio, such as 21/9, is part of RSFV PRO.
 
 ### Works with my theme?
 Most likely. RSFV has a **Theme Compatibility Engine** that adapts the video to your theme. It is set to **Auto** by default and picks the engine for your active theme (child themes use their parent's engine). You can change it under JetixWP > Featured Video > General.
@@ -55,10 +58,15 @@ Builders and plugins:
 
 Themes without their own engine use the **Default** engine, which follows standard WordPress and WooCommerce rules. If your theme still doesn't show the video, add the Featured Video block or the `[rsfv]` shortcode where you want it, and tell us your theme in the support forum.
 
+When you're logged in and a post or product has a featured video that your theme doesn't show, RSFV tells you: you'll see **Featured video not shown** in the admin bar, with the engine in use and what to try next. Visitors never see it.
+
 RSFV PRO adds engines for more premium themes: Avada, OceanWP, Jupiter X, Uncode, Divi Builder, Konte, Lay, Bravada, Lodestar, Wellco and Avanam.
 
 ### Features
 * **WooCommerce product video** - The video goes into the product gallery on single product pages and in place of the product image on Shop and category pages.
+* **Aspect ratio presets** - 16:9, 9:16 vertical, 1:1 square, 4:3 and 3:2 sitewide, or Natural to let self-hosted videos keep their own shape.
+* **Variation images** - Picking a variation shows its image, and the video stays in the gallery.
+* **"Not shown" check for editors** - If your theme doesn't show a featured video, logged-in editors get a note in the admin bar with what to try. Visitors see nothing.
 * **Featured video for posts, pages and custom post types** - A Featured Video box on the edit screen, with an interface like the one you know from featured images.
 * **Embeds from YouTube, Vimeo, Dailymotion, PeerTube, Bunny Stream, Wistia and Loom** - Paste the link from the video page or its share button. YouTube Shorts and unlisted Vimeo links work too.
 * **Self-hosted videos** - Upload to your Media Library, with an optional poster image. Videos load only their size, duration and first frame until they play (autoplay videos load as before).
@@ -72,6 +80,7 @@ RSFV PRO adds engines for more premium themes: Avada, OceanWP, Jupiter X, Uncode
 * **Video Analytics** - Views and plays for the last 14 days. Counts stay on your site and no cookie is set.
 * **Page builders** - Elementor and Elementor Pro, Bricks, Astra Pro WooCommerce module, and Salient's WPBakery Post Loop Builder.
 * **Rollbacks** - Go back to an earlier version of the plugin from JetixWP > Featured Video > Rollbacks.
+* **Works with AI agents** - On WordPress 6.9 or newer, AI tools connected to your site (for example through the WordPress MCP Adapter plugin) can find posts with no video, add or remove one, and check why a video doesn't show, with the same rights as the user they sign in as.
 
 ### Video Studio
 Video Studio auto generates short featured videos from templates, without any outside service. Open it from the Featured Video box on any post, page or product, or from the Video Studio page (under Video Tools): pick the post type and the entry, then make its video.
@@ -111,8 +120,9 @@ RSFV PRO adds these features on top of the free plugin:
 
 * **Featured Video Order** - Put the video first, second or last in the WooCommerce product gallery.
 * **Video Studio PRO** - 20 more templates for shops, blogs, food, real estate, courses, events, local businesses and portfolios, vertical and 4K sizes, music, a brand kit, every Google Font, big uploads past your host's limit, and videos for many entries at once.
-* **Change Video Aspect Ratio** - Sitewide aspect ratio such as 16:9, 4:3, 3:2, 1:1, 9:16 or a custom ratio.
 * **Extended Video Analytics** - Longer history, watch time, completion and CSV export.
+* **Custom aspect ratio** - Any ratio you need, such as 21/9 or 4/5, on top of the free presets.
+* **Gallery video thumbnail** - Use your own image for the video's thumbnail in the product gallery.
 * **Extended Autoplay on Hover** - More control over how hover autoplay works, including screen sizes.
 * **Extended Sticky Videos** - Story layout for the Sticky Video popup, with tab bars to switch between videos.
 * **More premium theme engines** - Avada, OceanWP, Jupiter X, Uncode, Divi Builder and more, plus requests for new theme compatibility.
@@ -137,6 +147,8 @@ Delta replaces your current theme, so it is best for a new site or a planned reb
 ### I installed it and nothing happened. What do I check?
 The plugin doesn't add videos by itself. Go through these in order:
 
+If you're logged in, open a post or product that has a video and look at the admin bar. A **Featured video not shown** note there names the theme engine in use and links to these steps.
+
 1. **Set a video.** Edit a product or post and find the **Featured Video** box in the sidebar. If you can't see it, open the editor's Preferences (block editor) or Screen Options (classic editor) and turn the panel on.
 2. **Turn on the post type.** Posts are on by default, and Products too when WooCommerce is active. For pages and custom post types, go to JetixWP > Featured Video > General > Enable Post Types Support.
 3. **Check where it should show.** Blog, category and tag archives and single posts are toggled under JetixWP > Featured Video > Global. Shop and category pages for products are toggled under the WooCommerce tab.
@@ -156,6 +168,11 @@ You can still show the video:
 
 Then tell us your theme in the support forum, so we can look at adding an engine for it.
 
+### What is "Featured video not shown" in my admin bar?
+RSFV checks, in your browser after the page loads, whether the featured video of the post you're viewing is on the page. If it isn't, you see this note. Only users who can edit that post see it; visitors don't, and nothing is sent anywhere. The note shows your theme and the theme engine in use, and links to the steps that fix it: try another engine, check the post type and display settings, clear caches, or place the video with the Featured Video block or `[rsfv]`.
+
+One other note can show in the same place: **Featured video off for** a post type means the post has a video, but that post type is off under JetixWP > Featured Video > General > Enable Post Types Support.
+
 ### Which themes and page builders are supported?
 Free engines: Twenty Twenty to Twenty Twenty-Five, Storefront, Astra, Kadence, GeneratePress, Neve, Hestia, Go, Ollie, Flatsome, Divi, The7, Savoy, Electro and Woostify.
 
@@ -171,6 +188,12 @@ Also note:
 * Autoplay on hover needs a mouse, so on phones the video waits for a tap.
 * Some video sites decide autoplay themselves. Loom always shows its own controls.
 
+### Can I use a vertical (9:16) or square video?
+Yes. Under JetixWP > Featured Video > Global > Video Aspect Ratio, pick 9:16 for vertical videos such as YouTube Shorts or phone videos, or 1:1 for square. The setting applies to all featured videos and product videos. If your self-hosted videos come in different shapes, pick Natural and each one keeps its own. A custom ratio is part of RSFV PRO.
+
+### What happens when a shopper picks a variation?
+The gallery shows that variation's image, and the video stays in its own slide, so shoppers can still play it.
+
 ### Can I show the video second in the product gallery, after the main image?
 In the free plugin the video is the first slide and your product images follow it. The Featured Video Order setting in RSFV PRO puts it first, second or last.
 
@@ -181,13 +204,24 @@ No. On the single product page the video is added as the first slide, and your p
 Self-hosted videos load only their size, duration and first frame until someone plays them, unless autoplay is on. Embedded videos load the player of the video site (YouTube, Vimeo and others). On busy archive pages, you can turn off videos for Shop/Category pages or blog archives in the settings.
 
 ### Does updating change how videos look on my site?
-Updates keep your existing videos and settings. Version 1.6.0 changes the plugin page text, the upgrade card in our settings, and internal safety checks, not how videos are shown. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
+Updates keep your existing videos and settings. Version 2.0.0 makes the aspect ratio presets free, but doesn't change them: your videos keep their current shape until you pick something else. If you use RSFV PRO, your video order and aspect ratio settings carry over as they are. If something looks different after an update, you can go back to an earlier version under JetixWP > Featured Video > Rollbacks and tell us in the forum.
 
 ### Which video sites can I embed from?
 YouTube (including Shorts), Vimeo (including unlisted links), Dailymotion, PeerTube (any instance), Bunny Stream, Wistia and Loom. Paste the link you copy from the video page or its share button. Autoplay, loop, mute and controls follow your settings where the site supports them. Loom always shows its own controls. Autoplay on hover works with self hosted videos and YouTube, Vimeo and Dailymotion embeds.
 
 ### Can I upload many videos at once?
 Yes. Open Video Tools and use the Bulk upload tab. You can add files or embed links by hand, or import a CSV or TXT file. Each row needs a post. A row without a post is discarded, and its file is not uploaded.
+
+### Can AI agents manage featured videos?
+Yes, on WordPress 6.9 or newer. RSFV adds five abilities to the WordPress Abilities API, so AI tools connected to your site can:
+
+* get the featured video of a post or product
+* list posts and products that have no featured video, from the post types you turned on
+* set a video: one from your Media Library, or an https link from YouTube, Vimeo, Dailymotion, Bunny Stream, PeerTube, Loom or Wistia
+* remove a video (the file stays in your Media Library)
+* check why a video doesn't show
+
+AI tools reach them through the WordPress MCP Adapter plugin, which you install separately, or through WordPress's REST API and AI client. RSFV doesn't include an MCP server. Each call runs as the WordPress user the tool signs in as, with the same rights as editing that post by hand, so a subscriber or another author's account is refused. The abilities can't change RSFV's settings. A link is saved as given and nothing is downloaded. On WordPress older than 6.9 nothing is added. To hide the abilities from AI tools and the REST API, return false from the `rsfv_abilities_public` filter.
 
 ### Is the Featured Video block added to my site automatically?
 No. Updating the plugin does not change any post or template. Add the block yourself where you want it, or keep using the featured image spot, shortcodes or your builder as before.
@@ -217,6 +251,8 @@ RSFV PRO users can open a ticket from the [account page](https://jetixwp.com/acc
 
 ## Privacy
 Analytics stores anonymous view and play totals in your own database. It does not set a cookie, does not store IP addresses or user ids, and does not send counts to JetixWP. Free keeps 14 days of those totals. A browser tab may remember, in sessionStorage, which video was already counted during that visit.
+
+The abilities send nothing on their own. When an AI tool you connected calls one, it gets the answer, for example a post's title and its video link or Media Library ID, the same way any app signed in to your site's REST API would. What that tool does with it is up to the tool and its terms.
 
 Video Studio runs entirely in your browser and your site. Templates, fonts and scripts are bundled with the plugin and nothing is loaded from or sent to outside servers.
 

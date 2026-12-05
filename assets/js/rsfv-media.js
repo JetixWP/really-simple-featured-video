@@ -31,7 +31,7 @@
 						'select',
 						function () { // it also has "open" and "close" events.
 							var attachment = customUploader.state().get( 'selection' ).first().toJSON();
-							$( button ).removeClass( 'button' ).html( '<video controls="" src="' + attachment.url + '"></video>' ).next().val( attachment.id ).next().show();
+							$( button ).removeClass( 'button' ).html( '<video controls="" src="' + attachment.url + '"></video>' ).next().val( attachment.id ).trigger( 'change' ).next().show();
 						}
 					)
 					.open();
@@ -43,7 +43,7 @@
 				'click',
 				'.remove-video',
 				function () {
-					$( this ).hide().prev().val( '' ).prev().addClass( 'button' ).html( 'Upload Video' );
+					$( this ).hide().prev().val( '' ).trigger( 'change' ).prev().addClass( 'button' ).html( 'Upload Video' );
 					return false;
 				}
 			);
