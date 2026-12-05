@@ -48,6 +48,8 @@ If you use a consent plugin that supports the WP Consent API, embedded videos wa
 
 RSFV adds VideoObject structured data for the featured video on single posts, pages and products: title, description, thumbnail, upload date and the video or embed address, plus the length when the video site provides it. If Yoast Video SEO or Rank Math PRO already outputs video schema, RSFV leaves it to them. You can turn it off under JetixWP > Featured Video > Global.
 
+To set the title and description yourself, use **Video details for search** in the Featured Video box. Leave them empty to use the video's own title and the short description or excerpt. On WordPress 7.0 or newer, with an AI provider connected under Settings > Connectors, **Write video details** drafts both for you to check and keep.
+
 Structured data helps search engines understand the video. It doesn't guarantee a video result: Google may not show product-page videos when the video isn't the main content of the page.
 
 ### Moving from Featured Video Plus?
@@ -246,7 +248,12 @@ Yes, on WordPress 6.9 or newer. RSFV adds five abilities to the WordPress Abilit
 * remove a video (the file stays in your Media Library)
 * check why a video doesn't show
 
+Getting and setting a video also covers the Title and Description under Video details for search.
+
 AI tools reach them through the WordPress MCP Adapter plugin, which you install separately, or through WordPress's REST API and AI client. RSFV doesn't include an MCP server. Each call runs as the WordPress user the tool signs in as, with the same rights as editing that post by hand, so a subscriber or another author's account is refused. The abilities can't change RSFV's settings. A link is saved as given and nothing is downloaded. On WordPress older than 6.9 nothing is added. To hide the abilities from AI tools and the REST API, return false from the `rsfv_abilities_public` filter.
+
+### Does RSFV use AI?
+Only when you ask it to. With an AI provider connected under Settings > Connectors (WordPress 7.0 or newer), the Write video details button drafts the video title and description for search. RSFV has no AI service of its own, stores no keys and adds no cost; any cost comes from the provider you connected. Without a provider, the button doesn't show and everything else works the same.
 
 ### Is the Featured Video block added to my site automatically?
 No. Updating the plugin does not change any post or template. Add the block yourself where you want it, or keep using the featured image spot, shortcodes or your builder as before.
@@ -285,7 +292,9 @@ When you dismiss the PRO card in the settings, WordPress remembers it for your u
 
 When click-to-load, consent mode or video schema is on and you save a post with an embedded video, RSFV asks the video site for the video's title, length and thumbnail through its public oEmbed address (YouTube, Vimeo, Dailymotion, Loom, Wistia, or the PeerTube instance; Bunny Stream has none). Your server makes this request in the background with WP-Cron, after the save or, for videos added before 2.1.0, after the first page view; visitors' browsers are not involved. The thumbnail is saved as a file in wp-content/uploads/rsfv-posters and the facts in the post's `_rsfv_meta_cache` field. Visitors' browsers load only that local copy, and nothing loads from the video site until someone plays the video.
 
-RSFV also stores the version it was first installed with (`rsfv_install_version`), and the Featured Video Plus import marks the posts it changed (`_rsfv_imported_from`) so it can be undone. Uninstalling RSFV deletes these, the posters folder and the cached facts.
+Write video details runs only when you click it. It sends the post or product title, the product's short description or the post's excerpt, and the video's title to the AI provider connected under Settings > Connectors, through WordPress's AI client. That provider's terms and privacy policy apply. RSFV stores no AI keys and sends nothing to JetixWP. You see the draft first; it goes into the Title and Description fields only when you click Keep, and it's saved with the post. Nothing is sent when you open or save a post.
+
+RSFV also stores the version it was first installed with (`rsfv_install_version`), and the Featured Video Plus import marks the posts it changed (`_rsfv_imported_from`) so it can be undone. Uninstalling RSFV deletes these, the posters folder and the cached facts. The Title and Description under Video details for search are saved in the post's `_rsfv_video_name` and `_rsfv_video_description` fields. They're text you wrote, so uninstalling keeps them.
 
 ## Credits
 Video Studio uses these libraries and fonts:

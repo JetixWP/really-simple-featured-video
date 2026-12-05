@@ -32,7 +32,7 @@ module.exports = defineConfig( {
 	projects: [
 		{
 			name: 'admin',
-			testMatch: /admin(-embeds)?\.spec\.js/,
+			testMatch: /admin(-embeds|-video-details)?\.spec\.js/,
 		},
 		...themes.map( ( theme ) => ( {
 			name: `front-${ theme }`,

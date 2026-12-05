@@ -9,8 +9,50 @@
 
 	const cfg = window.rsfvVideoDetails;
 	const section = document.querySelector( '.rsfv-details' );
+	const nameInput = document.getElementById( 'rsfv-video-name' );
+	const descInput = document.getElementById( 'rsfv-video-description' );
 
-	if ( ! cfg || ! section || ! window.wp || ! window.wp.apiFetch ) {
+	if ( ! cfg || ! section || ! nameInput || ! descInput ) {
+		return;
+	}
+
+	// The block editor saves meta boxes with the post, but only counts the post as changed
+	// (Save shortcut, unsaved-changes warning) after an edit it knows about.
+	function markBlockEditorDirty( name, description ) {
+		const data = window.wp && window.wp.data;
+		const editor = data && data.select && data.select( 'core/editor' );
+
+		if (
+			! editor ||
+			typeof editor.getEditedPostAttribute !== 'function' ||
+			! editor.getCurrentPostId ||
+			! editor.getCurrentPostId()
+		) {
+			return;
+		}
+
+		const meta = editor.getEditedPostAttribute( 'meta' );
+		if (
+			meta &&
+			Object.prototype.hasOwnProperty.call( meta, '_rsfv_video_name' )
+		) {
+			data.dispatch( 'core/editor' ).editPost( {
+				meta: {
+					_rsfv_video_name: name,
+					_rsfv_video_description: description,
+				},
+			} );
+		}
+	}
+
+	function syncFields() {
+		markBlockEditorDirty( nameInput.value, descInput.value );
+	}
+
+	nameInput.addEventListener( 'input', syncFields );
+	descInput.addEventListener( 'input', syncFields );
+
+	if ( ! cfg.canWrite || ! window.wp || ! window.wp.apiFetch ) {
 		return;
 	}
 
@@ -18,10 +60,8 @@
 	const button = section.querySelector( '.rsfv-details__button' );
 	const row = section.querySelector( '.rsfv-details__write' );
 	const slot = section.querySelector( '.rsfv-details__slot' );
-	const nameInput = document.getElementById( 'rsfv-video-name' );
-	const descInput = document.getElementById( 'rsfv-video-description' );
 
-	if ( ! button || ! row || ! slot || ! nameInput || ! descInput ) {
+	if ( ! button || ! row || ! slot ) {
 		return;
 	}
 
@@ -233,34 +273,6 @@
 		window.setTimeout( function () {
 			input.classList.remove( 'is-kept' );
 		}, 2000 );
-	}
-
-	// The block editor saves meta boxes with the post, but only enables Save when the post changed.
-	function markBlockEditorDirty( name, description ) {
-		const data = window.wp.data;
-		const editor = data && data.select && data.select( 'core/editor' );
-
-		if (
-			! editor ||
-			typeof editor.getEditedPostAttribute !== 'function' ||
-			! editor.getCurrentPostId ||
-			! editor.getCurrentPostId()
-		) {
-			return;
-		}
-
-		const meta = editor.getEditedPostAttribute( 'meta' );
-		if (
-			meta &&
-			Object.prototype.hasOwnProperty.call( meta, '_rsfv_video_name' )
-		) {
-			data.dispatch( 'core/editor' ).editPost( {
-				meta: {
-					_rsfv_video_name: name,
-					_rsfv_video_description: description,
-				},
-			} );
-		}
 	}
 
 	function onKeep() {

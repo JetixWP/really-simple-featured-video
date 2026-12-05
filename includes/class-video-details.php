@@ -180,9 +180,13 @@ class Video_Details {
 
 		wp_enqueue_style( self::HANDLE, RSFV_PLUGIN_URL . 'assets/css/rsfv-video-details.css', array(), RSFV_VERSION );
 
-		if ( $can_write ) {
-			wp_enqueue_script( self::HANDLE, RSFV_PLUGIN_URL . 'assets/js/rsfv-video-details.js', array( 'wp-api-fetch', 'wp-a11y' ), RSFV_VERSION, true );
-			wp_localize_script( self::HANDLE, 'rsfvVideoDetails', self::script_data( $post ) );
+		// The block editor needs the script even without AI: it marks the post changed when the fields are typed in.
+		$screen       = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		$block_editor = $screen && method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor();
+
+		if ( $can_write || $block_editor ) {
+			wp_enqueue_script( self::HANDLE, RSFV_PLUGIN_URL . 'assets/js/rsfv-video-details.js', $can_write ? array( 'wp-api-fetch', 'wp-a11y' ) : array(), RSFV_VERSION, true );
+			wp_localize_script( self::HANDLE, 'rsfvVideoDetails', $can_write ? self::script_data( $post ) : array( 'canWrite' => false ) );
 		}
 		?>
 		<div class="rsfv-details" data-post-id="<?php echo esc_attr( $post->ID ); ?>">
@@ -228,6 +232,7 @@ class Video_Details {
 		$admin = current_user_can( 'manage_options' );
 
 		return array(
+			'canWrite'  => true,
 			'path'      => '/rsfv/v1/video-details/draft',
 			'postId'    => $post->ID,
 			'timeoutMs' => 30000,

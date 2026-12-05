@@ -36,6 +36,8 @@ class Test_RSFV_Video_Details extends RSFV_TestCase {
 	 */
 	public function set_up() {
 		parent::set_up();
+		// Core's tear_down unregisters every meta key; register ours again as init would.
+		Video_Details::get_instance()->register_meta();
 		Options::get_instance()->set( 'post_types', array( 'post' => true ) );
 		Options::get_instance()->delete( Video_Schema::OPTION );
 
@@ -119,6 +121,7 @@ class Test_RSFV_Video_Details extends RSFV_TestCase {
 	}
 
 	public function test_meta_is_registered_for_rest_with_edit_post_auth() {
+		$this->assertSame( 10, has_action( 'init', array( Video_Details::get_instance(), 'register_meta' ) ) );
 		$keys = get_registered_meta_keys( 'post', '' );
 
 		foreach ( array( Video_Details::NAME_KEY, Video_Details::DESCRIPTION_KEY ) as $key ) {
@@ -223,6 +226,22 @@ class Test_RSFV_Video_Details extends RSFV_TestCase {
 		$this->assertStringContainsString( 'from the title, excerpt and video title. Nothing changes until you click Keep.', $html );
 		$this->assertTrue( wp_script_is( Video_Details::HANDLE, 'enqueued' ) );
 		wp_dequeue_script( Video_Details::HANDLE );
+		wp_deregister_script( Video_Details::HANDLE );
+
+		// Block editor without AI: no button, but the script loads (canWrite is "": wp_localize_script casts scalars to strings) so typing marks the post changed.
+		remove_all_filters( 'rsfv_write_video_details_available' );
+		add_filter( 'rsfv_write_video_details_available', '__return_false' );
+		set_current_screen( 'post' );
+		get_current_screen()->is_block_editor( true );
+		$html = $this->section();
+		$this->assertStringNotContainsString( 'Write video details', $html );
+		$this->assertTrue( wp_script_is( Video_Details::HANDLE, 'enqueued' ) );
+		$this->assertStringContainsString( '"canWrite":""', (string) wp_scripts()->get_data( Video_Details::HANDLE, 'data' ) );
+		$this->assertSame( array(), wp_scripts()->registered[ Video_Details::HANDLE ]->deps );
+		wp_dequeue_script( Video_Details::HANDLE );
+		wp_deregister_script( Video_Details::HANDLE );
+		set_current_screen( 'front' );
+		remove_all_filters( 'rsfv_write_video_details_available' );
 
 		// Without edit rights there is no button even when a provider is there.
 		$subscriber = self::factory()->user->create( array( 'role' => 'subscriber' ) );
@@ -244,6 +263,11 @@ class Test_RSFV_Video_Details extends RSFV_TestCase {
 		Options::get_instance()->set( 'post_types', array( 'product' => true ) );
 		set_post_type( $this->post, 'product' );
 		add_filter( 'rsfv_write_video_details_available', '__return_true' );
+		// WooCommerce's product caps aren't installed in the test site; give them to the editor here.
+		$editor = get_user_by( 'id', $this->editor );
+		foreach ( array( 'edit_products', 'edit_others_products', 'edit_published_products' ) as $cap ) {
+			$editor->add_cap( $cap );
+		}
 
 		$html = $this->section();
 		$this->assertStringContainsString( 'own title and the short description.', $html );
