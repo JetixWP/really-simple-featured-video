@@ -142,6 +142,9 @@ test.describe( 'Limited Time Offer box', () => {
 			'Limited time offer · up to 50% off'
 		);
 		await expect( eyebrow.locator( '.dashicons-tag' ) ).toHaveCount( 1 );
+		await expect(
+			page.locator( '.rsfv-pro-actions .button-primary' )
+		).toHaveText( 'Get PRO from $59' );
 		await expect( page.locator( '.upgrade-content' ) ).not.toContainText(
 			/Black Friday|December/
 		);

@@ -205,9 +205,14 @@ class Test_RSFV_Offer_Box extends RSFV_TestCase {
 		$html = $this->render_upgrade_tab();
 		$this->assertStringContainsString( '<p class="rsfv-pro-eyebrow"><span class="dashicons dashicons-tag rsfv-promo-icon" aria-hidden="true"></span>Limited time offer · up to 50% off</p>', $html );
 		$this->assertStringNotContainsString( 'Black Friday', $html );
+		$this->assertStringContainsString( '>Get PRO from $59</a>', $html );
+		$this->assertStringNotContainsString( 'See PRO plans', $html );
 
 		add_filter( 'rsfv_show_offer_box', '__return_false' );
-		$this->assertStringNotContainsString( 'rsfv-pro-eyebrow', $this->render_upgrade_tab() );
+		$html = $this->render_upgrade_tab();
+		$this->assertStringNotContainsString( 'rsfv-pro-eyebrow', $html );
+		$this->assertStringContainsString( '>See PRO plans</a>', $html );
+		$this->assertStringNotContainsString( '$59', $html );
 	}
 
 	public function test_studio_data_turns_the_template_card_offer_on_for_admins_only() {
