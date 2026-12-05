@@ -67,6 +67,28 @@ class Upgrade_Card {
 	}
 
 	/**
+	 * Whether the current user should see the Limited Time Offer box in the Settings sidebar.
+	 *
+	 * Administrators without PRO. Not dismissible, so the card's dismissal doesn't hide it.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @return bool
+	 */
+	public static function offer_is_visible() {
+		$visible = ! self::has_pro() && current_user_can( 'manage_options' );
+
+		/**
+		 * Filters whether the Limited Time Offer box shows in the Settings sidebar.
+		 *
+		 * @since 2.1.0
+		 *
+		 * @param bool $visible Whether the box is shown.
+		 */
+		return (bool) apply_filters( 'rsfv_show_offer_box', $visible );
+	}
+
+	/**
 	 * Pricing page URL with a campaign tag.
 	 *
 	 * @param string $campaign Campaign name.
